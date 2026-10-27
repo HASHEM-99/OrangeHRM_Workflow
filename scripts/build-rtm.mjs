@@ -1,0 +1,107 @@
+// Builds docs/requirements-traceability.md from the requirement tables in
+// docs/PRD.md and the scope decisions in docs/rtm-scope.json, so the matrix
+// can't drift from the PRD. It fails if a REQ is missing a scope entry, or if
+// a scope entry names a REQ the PRD doesn't contain.
+//
+//   node scripts/build-rtm.mjs [--check]
+//
+// Test case IDs and execution status are added in M3/M4. When those columns
+// exist, this script must be extended to preserve them, never to overwrite them.
+
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const prd = readFileSync('docs/PRD.md', 'utf8');
+const scope = JSON.parse(readFileSync('docs/rtm-scope.json', 'utf8'));
+
+const rows = [];
+for (const line of prd.split('\n')) {
+  const m = line.match(/^\| (REQ-[A-Z]+-\d{3}|NFR-\d{3}|BR-\d{3}) \|(.*)\|\s*$/);
+  if (!m) continue;
+  const cells = m[2].split(' | ').map((c) => c.trim());
+  const id = m[1];
+  // REQ tables: Requirement | Acceptance | Source | Evidence | Priority
+  // API REQ table: Requirement | Acceptance | Source | Priority
+  // BR table: Rule | Source.   NFR table: Requirement | Source | Evidence
+  let summary = cells[0];
+  let source = '';
+  let priority = '';
+  if (id.startsWith('REQ-')) {
+    source = cells[2];
+    priority = cells.length >= 5 ? cells[4] : cells[3];
+  } else {
+    source = cells[1];
+  }
+  rows.push({ id, area: id.split('-')[id.startsWith('REQ') ? 1 : 0], summary, source, priority });
+}
+
+const ids = rows.map((r) => r.id);
+const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+const reqs = rows.filter((r) => r.id.startsWith('REQ-'));
+const missing = reqs.filter((r) => !scope.requirements[r.id]).map((r) => r.id);
+const unknown = Object.keys(scope.requirements).filter((k) => !ids.includes(k));
+const problems = [];
+if (dup.length) problems.push(`duplicate IDs: ${dup.join(', ')}`);
+if (missing.length) problems.push(`no scope entry: ${missing.join(', ')}`);
+if (unknown.length) problems.push(`scope entry not in PRD: ${unknown.join(', ')}`);
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+if (process.argv.includes('--check')) { console.log(`OK: ${reqs.length} REQ, ${rows.length - reqs.length} BR/NFR`); process.exit(0); }
+
+const short = (s) => (s.length > 90 ? `${s.slice(0, 87)}...` : s).replace(/\|/g, '/');
+const count = (pred) => reqs.filter(pred).length;
+const sc = (r) => scope.requirements[r.id];
+const prdLine = (id) => prd.split('\n').find((l) => l.startsWith(`| ${id} |`)) || '';
+const ncParts = reqs.filter((r) => /\bNC\b/.test(prdLine(r.id))).length;
+
+let out = `# Requirements Traceability Matrix (initial)
+
+| | |
+|---|---|
+| Generated from | \`docs/PRD.md\` v0.1 + \`docs/rtm-scope.json\` by \`node scripts/build-rtm.mjs\` |
+| Status | Proposed scope, awaiting the reviewer's decision (M1) |
+| Last generated | ${new Date().toISOString().slice(0, 10)} |
+
+Don't edit this file by hand. To change a scope decision, edit \`docs/rtm-scope.json\` and regenerate. Test case and result columns stay empty until M3 and M4.
+
+**Scope values:**
+- **In**: proposed for test design and execution
+- **In (needs Q-009)**: in scope, but executable only if we may create our own test data
+- **Smoke**: page-level, read-only checks only
+- **Out**: not tested, with the reason in \`docs/test-scope-proposal.md\`
+
+## Summary
+
+| | Count |
+|---|---|
+| Requirements | ${reqs.length} |
+| UI In / In (needs Q-009) / Smoke / Out | ${count((r) => sc(r).ui === 'In')} / ${count((r) => sc(r).ui === 'In (needs Q-009)')} / ${count((r) => sc(r).ui === 'Smoke')} / ${count((r) => sc(r).ui === 'Out')} |
+| Requirements with a proposed API check | ${count((r) => sc(r).api && sc(r).api !== 'Out' && sc(r).api !== '—')} |
+| Requirements whose only source is NC (wholly unverified) | ${count((r) => r.source.trim() === "NC")} |
+| Requirements with NC parts in the acceptance criteria | ${ncParts} |
+
+## Requirements
+
+| Req ID | Area | Summary | Source | Priority | UI scope | API scope | Depends on | Test cases (M3) | Result (M4) |
+|---|---|---|---|---|---|---|---|---|---|
+`;
+for (const r of reqs) {
+  const s = sc(r);
+  out += `| ${r.id} | ${r.area} | ${short(r.summary)} | ${r.source} | ${r.priority} | ${s.ui} | ${s.api || '—'} | ${s.depends || '—'} | | |\n`;
+}
+out += `
+## Business rules and non-functional requirements
+
+These are covered through the requirements that reference them. M3 maps them to test cases directly.
+
+| ID | Summary | Source | Referenced by |
+|---|---|---|---|
+`;
+for (const r of rows.filter((x) => !x.id.startsWith('REQ-'))) {
+  const refs = [];
+  for (const line of prd.split('\n')) {
+    const m = line.match(/^\| (REQ-[A-Z]+-\d{3}) \|/);
+    if (m && line.includes(r.id)) refs.push(m[1]);
+  }
+  out += `| ${r.id} | ${short(r.summary)} | ${r.source} | ${refs.join(', ') || '—'} |\n`;
+}
+writeFileSync('docs/requirements-traceability.md', out);
+console.log(`Wrote docs/requirements-traceability.md: ${reqs.length} REQ, ${rows.length - reqs.length} BR/NFR`);

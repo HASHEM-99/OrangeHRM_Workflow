@@ -1,0 +1,93 @@
+{
+  "plan": "scripts/plans/m1-01-login-dashboard.json",
+  "outDir": "evidence/m1/01-login-dashboard",
+  "startedAt": "2026-10-24T16:00:05.680Z",
+  "durationMs": 93643,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_navigate",
+      "name": "dashboard-navigate",
+      "error": false,
+      "file": "08-dashboard-navigate.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_wait_for",
+      "name": "dashboard-wait",
+      "error": false,
+      "file": "09-dashboard-wait.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_snapshot",
+      "name": "dashboard-snapshot",
+      "error": false,
+      "file": "10-dashboard-snapshot.md"
+    },
+    {
+      "step": 11,
+      "tool": "browser_take_screenshot",
+      "name": "dashboard-screenshot",
+      "error": false,
+      "file": "11-dashboard-screenshot.md"
+    },
+    {
+      "step": 12,
+      "tool": "browser_network_requests",
+      "name": "dashboard-network",
+      "error": false,
+      "file": "12-dashboard-network.md"
+    }
+  ]
+}

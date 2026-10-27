@@ -1,0 +1,144 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/time/viewEmployeeTimesheet
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f5e3]:
+  - generic:
+    - complementary [ref=f5e4]:
+      - navigation "Sidepanel" [ref=f5e5]:
+        - generic [ref=f5e6]:
+          - link [ref=f5e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f5e9]
+          - text: 
+        - generic [ref=f5e10]:
+          - generic [ref=f5e11]:
+            - generic [ref=f5e12]:
+              - textbox "Search" [ref=f5e15]
+              - button "" [ref=f5e16] [cursor=pointer]
+            - separator [ref=f5e18]
+          - list [ref=f5e19]:
+            - listitem [ref=f5e20]:
+              - link "Admin" [ref=f5e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f5e25]:
+              - link "PIM" [ref=f5e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f5e41]:
+              - link "Leave" [ref=f5e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f5e46]:
+              - link "Time" [ref=f5e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f5e54]:
+              - link "Recruitment" [ref=f5e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f5e62]:
+              - link "My Info" [ref=f5e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f5e70]:
+              - link "Performance" [ref=f5e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f5e80]:
+              - link "Dashboard" [ref=f5e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f5e85]:
+              - link "Directory" [ref=f5e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f5e90]:
+              - link "Maintenance" [ref=f5e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f5e96]:
+              - link "Claim" [ref=f5e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f5e105]:
+              - link "Buzz" [ref=f5e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f5e110]:
+      - generic [ref=f5e111]:
+        - generic [ref=f5e112]:
+          - text: 
+          - generic [ref=f5e113]:
+            - heading "Time" [level=6] [ref=f5e114]
+            - heading "/ Timesheets" [level=6] [ref=f5e115]
+        - link [ref=f5e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f5e118] [cursor=pointer]
+        - list [ref=f5e124]:
+          - listitem [ref=f5e125]:
+            - generic [ref=f5e126] [cursor=pointer]:
+              - img "profile picture" [ref=f5e127]
+              - paragraph [ref=f5e128]: manda user
+              - generic [ref=f5e129]: 
+      - navigation "Topbar Menu" [ref=f5e131]:
+        - list [ref=f5e132]:
+          - listitem [ref=f5e133] [cursor=pointer]:
+            - generic [ref=f5e134]:
+              - text: Timesheets
+              - generic [ref=f5e135]: 
+          - listitem [ref=f5e136] [cursor=pointer]:
+            - generic [ref=f5e137]:
+              - text: Attendance
+              - generic [ref=f5e138]: 
+          - listitem [ref=f5e139] [cursor=pointer]:
+            - generic [ref=f5e140]:
+              - text: Reports
+              - generic [ref=f5e141]: 
+          - listitem [ref=f5e142] [cursor=pointer]:
+            - generic [ref=f5e143]:
+              - text: Project Info
+              - generic [ref=f5e144]: 
+          - button "" [ref=f5e146] [cursor=pointer]
+  - generic [ref=f5e148]:
+    - generic [ref=f5e150]:
+      - generic [ref=f5e151]:
+        - heading "Select Employee" [level=6] [ref=f5e152]
+        - separator [ref=f5e153]
+        - generic [ref=f5e154]:
+          - generic [ref=f5e158]:
+            - generic [ref=f5e159]: Employee Name*
+            - textbox "Type for hints..." [ref=f5e164]
+          - separator [ref=f5e165]
+          - generic [ref=f5e166]:
+            - paragraph [ref=f5e167]: "* Required"
+            - button "View" [ref=f5e168] [cursor=pointer]
+      - generic [ref=f5e169]:
+        - heading "Timesheets Pending Action" [level=6] [ref=f5e171]
+        - generic [ref=f5e172]:
+          - separator [ref=f5e173]
+          - generic [ref=f5e174]: (3) Records Found
+        - table [ref=f5e177]:
+          - rowgroup [ref=f5e178]:
+            - row [ref=f5e179]:
+              - columnheader "Employee Name" [ref=f5e180]
+              - columnheader "Timesheet Period" [ref=f5e181]
+              - columnheader "Actions" [ref=f5e182]
+          - rowgroup [ref=f5e183]:
+            - row [ref=f5e185]:
+              - cell "manda akhil user" [ref=f5e186]
+              - cell "2023-16-01 - 2023-22-01" [ref=f5e188]
+              - cell [ref=f5e190]:
+                - button "View" [ref=f5e192] [cursor=pointer]
+            - row [ref=f5e194]:
+              - cell "manda akhil user" [ref=f5e195]
+              - cell "2022-15-08 - 2022-21-08" [ref=f5e197]
+              - cell [ref=f5e199]:
+                - button "View" [ref=f5e201] [cursor=pointer]
+            - row [ref=f5e203]:
+              - cell "manda akhil user" [ref=f5e204]
+              - cell "2020-14-09 - 2020-20-09" [ref=f5e206]
+              - cell [ref=f5e208]:
+                - button "View" [ref=f5e210] [cursor=pointer]
+    - generic [ref=f5e212]:
+      - paragraph [ref=f5e213]: OrangeHRM OS 5.9
+      - paragraph [ref=f5e214]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f5e215] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

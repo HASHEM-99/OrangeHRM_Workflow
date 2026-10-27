@@ -1,0 +1,338 @@
+{
+  "plan": "scripts/plans/m1-04-forms-view-only.json",
+  "outDir": "evidence/m1/04-forms-view-only",
+  "startedAt": "2026-10-24T16:18:15.442Z",
+  "durationMs": 328225,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "forgot-password-navigate",
+      "error": false,
+      "file": "01-forgot-password-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "forgot-password-wait",
+      "error": false,
+      "file": "02-forgot-password-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_wait_for",
+      "name": "forgot-password-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_snapshot",
+      "name": "forgot-password-snapshot",
+      "error": false,
+      "file": "04-forgot-password-snapshot.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_take_screenshot",
+      "name": "forgot-password-screenshot",
+      "error": false,
+      "file": "05-forgot-password-screenshot.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "06-login-navigate.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "07-login-wait.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 9,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "09-login-username.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "10-login-password.md"
+    },
+    {
+      "step": 11,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "11-login-submit.md"
+    },
+    {
+      "step": 12,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "12-login-wait-dashboard.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_navigate",
+      "name": "admin-add-user-navigate",
+      "error": false,
+      "file": "13-admin-add-user-navigate.md"
+    },
+    {
+      "step": 14,
+      "tool": "browser_wait_for",
+      "name": "admin-add-user-wait",
+      "error": false,
+      "file": "14-admin-add-user-wait.md"
+    },
+    {
+      "step": 15,
+      "tool": "browser_wait_for",
+      "name": "admin-add-user-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 16,
+      "tool": "browser_snapshot",
+      "name": "admin-add-user-snapshot",
+      "error": false,
+      "file": "16-admin-add-user-snapshot.md"
+    },
+    {
+      "step": 17,
+      "tool": "browser_take_screenshot",
+      "name": "admin-add-user-screenshot",
+      "error": false,
+      "file": "17-admin-add-user-screenshot.md"
+    },
+    {
+      "step": 18,
+      "tool": "browser_navigate",
+      "name": "pim-add-employee-navigate",
+      "error": false,
+      "file": "18-pim-add-employee-navigate.md"
+    },
+    {
+      "step": 19,
+      "tool": "browser_wait_for",
+      "name": "pim-add-employee-wait",
+      "error": false,
+      "file": "19-pim-add-employee-wait.md"
+    },
+    {
+      "step": 20,
+      "tool": "browser_wait_for",
+      "name": "pim-add-employee-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 21,
+      "tool": "browser_snapshot",
+      "name": "pim-add-employee-snapshot",
+      "error": false,
+      "file": "21-pim-add-employee-snapshot.md"
+    },
+    {
+      "step": 22,
+      "tool": "browser_take_screenshot",
+      "name": "pim-add-employee-screenshot",
+      "error": false,
+      "file": "22-pim-add-employee-screenshot.md"
+    },
+    {
+      "step": 23,
+      "tool": "browser_click",
+      "name": "pim-add-employee-toggle-login",
+      "error": false,
+      "file": "23-pim-add-employee-toggle-login.md"
+    },
+    {
+      "step": 24,
+      "tool": "browser_snapshot",
+      "name": "pim-add-employee-with-login-snapshot",
+      "error": false,
+      "file": "24-pim-add-employee-with-login-snapshot.md"
+    },
+    {
+      "step": 25,
+      "tool": "browser_navigate",
+      "name": "leave-apply-navigate",
+      "error": false,
+      "file": "25-leave-apply-navigate.md"
+    },
+    {
+      "step": 26,
+      "tool": "browser_wait_for",
+      "name": "leave-apply-wait",
+      "error": false,
+      "file": "26-leave-apply-wait.md"
+    },
+    {
+      "step": 27,
+      "tool": "browser_wait_for",
+      "name": "leave-apply-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 28,
+      "tool": "browser_snapshot",
+      "name": "leave-apply-snapshot",
+      "error": false,
+      "file": "28-leave-apply-snapshot.md"
+    },
+    {
+      "step": 29,
+      "tool": "browser_take_screenshot",
+      "name": "leave-apply-screenshot",
+      "error": false,
+      "file": "29-leave-apply-screenshot.md"
+    },
+    {
+      "step": 30,
+      "tool": "browser_navigate",
+      "name": "leave-assign-navigate",
+      "error": false,
+      "file": "30-leave-assign-navigate.md"
+    },
+    {
+      "step": 31,
+      "tool": "browser_wait_for",
+      "name": "leave-assign-wait",
+      "error": false,
+      "file": "31-leave-assign-wait.md"
+    },
+    {
+      "step": 32,
+      "tool": "browser_wait_for",
+      "name": "leave-assign-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 33,
+      "tool": "browser_snapshot",
+      "name": "leave-assign-snapshot",
+      "error": false,
+      "file": "33-leave-assign-snapshot.md"
+    },
+    {
+      "step": 34,
+      "tool": "browser_take_screenshot",
+      "name": "leave-assign-screenshot",
+      "error": false,
+      "file": "34-leave-assign-screenshot.md"
+    },
+    {
+      "step": 35,
+      "tool": "browser_navigate",
+      "name": "leave-my-leave-navigate",
+      "error": false,
+      "file": "35-leave-my-leave-navigate.md"
+    },
+    {
+      "step": 36,
+      "tool": "browser_wait_for",
+      "name": "leave-my-leave-wait",
+      "error": false,
+      "file": "36-leave-my-leave-wait.md"
+    },
+    {
+      "step": 37,
+      "tool": "browser_wait_for",
+      "name": "leave-my-leave-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 38,
+      "tool": "browser_snapshot",
+      "name": "leave-my-leave-snapshot",
+      "error": false,
+      "file": "38-leave-my-leave-snapshot.md"
+    },
+    {
+      "step": 39,
+      "tool": "browser_navigate",
+      "name": "change-password-navigate",
+      "error": false,
+      "file": "39-change-password-navigate.md"
+    },
+    {
+      "step": 40,
+      "tool": "browser_wait_for",
+      "name": "change-password-wait",
+      "error": false,
+      "file": "40-change-password-wait.md"
+    },
+    {
+      "step": 41,
+      "tool": "browser_wait_for",
+      "name": "change-password-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 42,
+      "tool": "browser_snapshot",
+      "name": "change-password-snapshot",
+      "error": false,
+      "file": "42-change-password-snapshot.md"
+    },
+    {
+      "step": 43,
+      "tool": "browser_take_screenshot",
+      "name": "change-password-screenshot",
+      "error": false,
+      "file": "43-change-password-screenshot.md"
+    },
+    {
+      "step": 44,
+      "tool": "browser_navigate",
+      "name": "recruitment-vacancies-navigate",
+      "error": false,
+      "file": "44-recruitment-vacancies-navigate.md"
+    },
+    {
+      "step": 45,
+      "tool": "browser_wait_for",
+      "name": "recruitment-vacancies-wait",
+      "error": false,
+      "file": "45-recruitment-vacancies-wait.md"
+    },
+    {
+      "step": 46,
+      "tool": "browser_wait_for",
+      "name": "recruitment-vacancies-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 47,
+      "tool": "browser_snapshot",
+      "name": "recruitment-vacancies-snapshot",
+      "error": false,
+      "file": "47-recruitment-vacancies-snapshot.md"
+    }
+  ]
+}

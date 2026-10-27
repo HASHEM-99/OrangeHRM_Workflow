@@ -1,0 +1,27 @@
+captured: 2026-10-24T15:08:16Z
+IDE: IntelliJ IDEA Community Edition 2024.3, build IC-243.21565.193
+
+== Before: plugins dir contained only keymap-vscode (Claude Code plugin NOT installed)
+
+== Attempt 1 and 2: idea64.exe installPlugins com.anthropic.code.plugin -> exit 1, java.net.SocketException: Connection reset (marketplace lookup)
+2026-10-24 18:08:04,670 [   4595]   INFO - #c.i.i.p.m.MarketplaceRequests - Error reading Marketplace file: java.net.SocketException: Connection reset (file=C:\Users\hashe\AppData\Local\JetBrains\IdeaIC2024.3\plugins\brokenPlugins.json URL=https://plugins.jetbrains.com/files/brokenPlugins.json)
+2026-10-24 18:08:04,670 [   4595]   INFO - #c.i.i.p.m.MarketplaceRequests - Can not get broken plugins file from Marketplace: Connection reset
+2026-10-24 18:08:06,143 [   6068]   INFO - #c.i.i.p.m.MarketplaceRequests - Error reading Marketplace file: java.net.SocketException: Connection reset (file=C:\Users\hashe\AppData\Local\JetBrains\IdeaIC2024.3\plugins\meta\633914.json URL=https://plugins.jetbrains.com/files/22857/633914/meta.json)
+2026-10-24 18:08:06,144 [   6069]   INFO - #c.i.o.u.i.UpdateChecker - failed to load plugins from default repository: Connection reset
+2026-10-24 18:08:06,213 [   6138]   INFO - #c.i.i.p.m.MarketplaceRequests - Error reading Marketplace file: java.net.SocketException: Connection reset (file=C:\Users\hashe\AppData\Local\JetBrains\IdeaIC2024.3\plugins\pluginsXMLIds.json URL=https://plugins.jetbrains.com/files/pluginsXMLIds.json)
+2026-10-24 18:08:06,214 [   6139]   INFO - #c.i.i.p.m.MarketplaceRequests - Cannot get plugins from Marketplace: Connection reset
+
+== Attempt 3: install from disk (JetBrains-supported method)
+source: https://plugins.jetbrains.com/pluginManager?action=download&id=com.anthropic.code.plugin&build=IC-243.21565.193
+resolved: downloads.marketplace.jetbrains.com/files/27310/907737/claude-code-jetbrains-plugin-0.1.14-beta.zip
+size: 11343522 bytes (matches marketplace listing size=11343522)
+sha256: bac67aaf4619ace1113dfecc3bc6aaf5c014db9c9682039ae9abcd106c338096
+plugin.xml: id=com.anthropic.code.plugin version=0.1.14-beta vendor=Anthropic, PBC since-build=242
+extracted to: %APPDATA%\JetBrains\IdeaIC2024.3\plugins\claude-code-jetbrains-plugin
+
+== Verification: IDE started, log line:
+2026-10-24 18:08:00,188 [    113]   INFO - #c.i.i.p.PluginManager - Loaded custom plugins: Claude Code [Beta] (0.1.14-beta), VSCode Keymap (243.21565.122)
+
+== claude CLI on PATH:
+/c/Users/hashe/AppData/Roaming/npm/claude
+2.1.278 (Claude Code)

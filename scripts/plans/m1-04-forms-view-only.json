@@ -1,0 +1,13 @@
+[
+  { "macro": "visit", "url": "/web/index.php/auth/requestPasswordResetCode", "waitText": "Reset Password", "settle": 2, "name": "forgot-password", "screenshot": true },
+  { "macro": "login" },
+  { "macro": "visit", "url": "/web/index.php/admin/saveSystemUser", "waitText": "Add User", "settle": 2, "name": "admin-add-user", "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/pim/addEmployee", "waitText": "Add Employee", "settle": 2, "name": "pim-add-employee", "screenshot": true },
+  { "tool": "browser_click", "args": { "element": "Create Login Details toggle", "target": ".oxd-switch-input" }, "name": "pim-add-employee-toggle-login" },
+  { "tool": "browser_snapshot", "args": {}, "name": "pim-add-employee-with-login-snapshot" },
+  { "macro": "visit", "url": "/web/index.php/leave/applyLeave", "waitText": "Apply Leave", "settle": 2, "name": "leave-apply", "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/leave/assignLeave", "waitText": "Assign Leave", "settle": 2, "name": "leave-assign", "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/leave/viewMyLeaveList", "waitText": "My Leave List", "settle": 2, "name": "leave-my-leave" },
+  { "macro": "visit", "url": "/web/index.php/pim/updatePassword", "waitText": "Update Password", "settle": 2, "name": "change-password", "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/recruitment/viewJobVacancy", "waitText": "Vacancies", "settle": 2, "name": "recruitment-vacancies" }
+]

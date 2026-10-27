@@ -1,0 +1,252 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/viewJobVacancy
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f9e3]:
+  - generic:
+    - complementary [ref=f9e4]:
+      - navigation "Sidepanel" [ref=f9e5]:
+        - generic [ref=f9e6]:
+          - link [ref=f9e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f9e9]
+          - text: 
+        - generic [ref=f9e10]:
+          - generic [ref=f9e11]:
+            - generic [ref=f9e12]:
+              - textbox "Search" [ref=f9e15]
+              - button "" [ref=f9e16] [cursor=pointer]
+            - separator [ref=f9e18]
+          - list [ref=f9e19]:
+            - listitem [ref=f9e20]:
+              - link "Admin" [ref=f9e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f9e25]:
+              - link "PIM" [ref=f9e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f9e41]:
+              - link "Leave" [ref=f9e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f9e46]:
+              - link "Time" [ref=f9e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f9e54]:
+              - link "Recruitment" [ref=f9e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f9e62]:
+              - link "My Info" [ref=f9e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f9e70]:
+              - link "Performance" [ref=f9e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f9e80]:
+              - link "Dashboard" [ref=f9e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f9e85]:
+              - link "Directory" [ref=f9e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f9e90]:
+              - link "Maintenance" [ref=f9e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f9e96]:
+              - link "Claim" [ref=f9e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f9e105]:
+              - link "Buzz" [ref=f9e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f9e110]:
+      - generic [ref=f9e111]:
+        - generic [ref=f9e112]:
+          - text: 
+          - heading "Recruitment" [level=6] [ref=f9e114]
+        - link [ref=f9e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f9e117] [cursor=pointer]
+        - list [ref=f9e123]:
+          - listitem [ref=f9e124]:
+            - generic [ref=f9e125] [cursor=pointer]:
+              - img "profile picture" [ref=f9e126]
+              - paragraph [ref=f9e127]: manday user
+              - generic [ref=f9e128]: 
+      - navigation "Topbar Menu" [ref=f9e130]:
+        - list [ref=f9e131]:
+          - listitem [ref=f9e132] [cursor=pointer]:
+            - link "Candidates" [ref=f9e133]:
+              - /url: "#"
+          - listitem [ref=f9e134] [cursor=pointer]:
+            - link "Vacancies" [ref=f9e135]:
+              - /url: "#"
+          - button "" [ref=f9e137] [cursor=pointer]
+  - generic [ref=f9e139]:
+    - generic [ref=f9e141]:
+      - generic [ref=f9e142]:
+        - generic [ref=f9e143]:
+          - heading "Vacancies" [level=5] [ref=f9e145]
+          - button "" [ref=f9e148] [cursor=pointer]
+        - separator [ref=f9e150]
+        - generic [ref=f9e152]:
+          - generic [ref=f9e154]:
+            - generic [ref=f9e156]:
+              - generic [ref=f9e157]: Job Title
+              - generic [ref=f9e161] [cursor=pointer]:
+                - generic [ref=f9e162]: "-- Select --"
+                - generic [ref=f9e163]: 
+            - generic [ref=f9e166]:
+              - generic [ref=f9e167]: Vacancy
+              - generic [ref=f9e171] [cursor=pointer]:
+                - generic [ref=f9e172]: "-- Select --"
+                - generic [ref=f9e173]: 
+            - generic [ref=f9e176]:
+              - generic [ref=f9e177]: Hiring Manager
+              - generic [ref=f9e181] [cursor=pointer]:
+                - generic [ref=f9e182]: "-- Select --"
+                - generic [ref=f9e183]: 
+            - generic [ref=f9e186]:
+              - generic [ref=f9e187]: Status
+              - generic [ref=f9e191] [cursor=pointer]:
+                - generic [ref=f9e192]: "-- Select --"
+                - generic [ref=f9e193]: 
+          - separator [ref=f9e195]
+          - generic [ref=f9e196]:
+            - button "Reset" [ref=f9e197] [cursor=pointer]
+            - button "Search" [ref=f9e198] [cursor=pointer]
+      - generic [ref=f9e199]:
+        - button " Add" [ref=f9e201] [cursor=pointer]:
+          - generic [ref=f9e202]: 
+          - text: Add
+        - generic [ref=f9e203]:
+          - separator [ref=f9e204]
+          - generic [ref=f9e205]: (7) Records Found
+        - table [ref=f9e208]:
+          - rowgroup [ref=f9e209]:
+            - row [ref=f9e210]:
+              - columnheader "" [ref=f9e211]:
+                - generic [ref=f9e213] [cursor=pointer]:
+                  - checkbox "" [ref=f9e214]
+                  - generic [ref=f9e215]: 
+              - columnheader "Vacancy " [ref=f9e217]:
+                - text: Vacancy
+                - generic [ref=f9e218]:
+                  - generic [ref=f9e219] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Job Title " [ref=f9e220]:
+                - text: Job Title
+                - generic [ref=f9e221]:
+                  - generic [ref=f9e222] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Hiring Manager " [ref=f9e223]:
+                - text: Hiring Manager
+                - generic [ref=f9e224]:
+                  - generic [ref=f9e225] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Status " [ref=f9e226]:
+                - text: Status
+                - generic [ref=f9e227]:
+                  - generic [ref=f9e228] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Actions" [ref=f9e229]
+          - rowgroup [ref=f9e230]:
+            - row [ref=f9e232]:
+              - cell "" [ref=f9e233]:
+                - generic [ref=f9e236] [cursor=pointer]:
+                  - checkbox "" [ref=f9e237]
+                  - generic [ref=f9e238]: 
+              - cell "Junior Account Assistant" [ref=f9e240]
+              - cell "Account Assistant" [ref=f9e242]
+              - cell "(Deleted)" [ref=f9e244]
+              - cell "Active" [ref=f9e246]
+              - cell [ref=f9e248]:
+                - generic [ref=f9e249]:
+                  - button "" [ref=f9e250] [cursor=pointer]
+                  - button "" [ref=f9e252] [cursor=pointer]
+            - row [ref=f9e255]:
+              - cell "" [ref=f9e256]:
+                - generic [ref=f9e259] [cursor=pointer]:
+                  - checkbox "" [ref=f9e260]
+                  - generic [ref=f9e261]: 
+              - cell "Payroll Administrator" [ref=f9e263]
+              - cell "Payroll Administrator" [ref=f9e265]
+              - cell "manday user" [ref=f9e267]
+              - cell "Active" [ref=f9e269]
+              - cell [ref=f9e271]:
+                - generic [ref=f9e272]:
+                  - button "" [ref=f9e273] [cursor=pointer]
+                  - button "" [ref=f9e275] [cursor=pointer]
+            - row [ref=f9e278]:
+              - cell "" [ref=f9e279]:
+                - generic [ref=f9e282] [cursor=pointer]:
+                  - checkbox "" [ref=f9e283]
+                  - generic [ref=f9e284]: 
+              - cell "Sales Representative" [ref=f9e286]
+              - cell "Sales Representative" [ref=f9e288]
+              - cell "(Deleted)" [ref=f9e290]
+              - cell "Active" [ref=f9e292]
+              - cell [ref=f9e294]:
+                - generic [ref=f9e295]:
+                  - button "" [ref=f9e296] [cursor=pointer]
+                  - button "" [ref=f9e298] [cursor=pointer]
+            - row [ref=f9e301]:
+              - cell "" [ref=f9e302]:
+                - generic [ref=f9e305] [cursor=pointer]:
+                  - checkbox "" [ref=f9e306]
+                  - generic [ref=f9e307]: 
+              - cell "Senior QA Lead" [ref=f9e309]
+              - cell "QA Lead" [ref=f9e311]
+              - cell "(Deleted)" [ref=f9e313]
+              - cell "Active" [ref=f9e315]
+              - cell [ref=f9e317]:
+                - generic [ref=f9e318]:
+                  - button "" [ref=f9e319] [cursor=pointer]
+                  - button "" [ref=f9e321] [cursor=pointer]
+            - row [ref=f9e324]:
+              - cell "" [ref=f9e325]:
+                - generic [ref=f9e328] [cursor=pointer]:
+                  - checkbox "" [ref=f9e329]
+                  - generic [ref=f9e330]: 
+              - cell "Senior Support Specialist" [ref=f9e332]
+              - cell "Support Specialist" [ref=f9e334]
+              - cell "(Deleted)" [ref=f9e336]
+              - cell "Active" [ref=f9e338]
+              - cell [ref=f9e340]:
+                - generic [ref=f9e341]:
+                  - button "" [ref=f9e342] [cursor=pointer]
+                  - button "" [ref=f9e344] [cursor=pointer]
+            - row [ref=f9e347]:
+              - cell "" [ref=f9e348]:
+                - generic [ref=f9e351] [cursor=pointer]:
+                  - checkbox "" [ref=f9e352]
+                  - generic [ref=f9e353]: 
+              - cell "Software Engineer" [ref=f9e355]
+              - cell "Software Engineer" [ref=f9e357]
+              - cell "(Deleted)" [ref=f9e359]
+              - cell "Active" [ref=f9e361]
+              - cell [ref=f9e363]:
+                - generic [ref=f9e364]:
+                  - button "" [ref=f9e365] [cursor=pointer]
+                  - button "" [ref=f9e367] [cursor=pointer]
+            - row [ref=f9e370]:
+              - cell "" [ref=f9e371]:
+                - generic [ref=f9e374] [cursor=pointer]:
+                  - checkbox "" [ref=f9e375]
+                  - generic [ref=f9e376]: 
+              - cell "test" [ref=f9e378]
+              - cell "Account Assistant" [ref=f9e380]
+              - cell "Rahul Patil" [ref=f9e382]
+              - cell "Active" [ref=f9e384]
+              - cell [ref=f9e386]:
+                - generic [ref=f9e387]:
+                  - button "" [ref=f9e388] [cursor=pointer]
+                  - button "" [ref=f9e390] [cursor=pointer]
+    - generic [ref=f9e393]:
+      - paragraph [ref=f9e394]: OrangeHRM OS 5.9
+      - paragraph [ref=f9e395]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f9e396] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

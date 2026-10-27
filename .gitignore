@@ -1,0 +1,27 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/auth-state*.json
+**/storageState*.json
+.claude/settings.local.json
+
+# Node / Playwright
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Raw MCP browser output (curated evidence is copied into evidence/mN/)
+evidence/playwright-mcp/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/workspace.xml
+.idea/shelf/
+.vscode/*
+!.vscode/extensions.json

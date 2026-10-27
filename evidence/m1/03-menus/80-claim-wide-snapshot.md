@@ -1,0 +1,220 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f8e3]:
+  - generic:
+    - complementary [ref=f8e4]:
+      - navigation "Sidepanel" [ref=f8e5]:
+        - generic [ref=f8e6]:
+          - link [ref=f8e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f8e9]
+          - text: 
+        - generic [ref=f8e10]:
+          - generic [ref=f8e11]:
+            - generic [ref=f8e12]:
+              - textbox "Search" [ref=f8e15]
+              - button "" [ref=f8e16] [cursor=pointer]
+            - separator [ref=f8e18]
+          - list [ref=f8e19]:
+            - listitem [ref=f8e20]:
+              - link "Admin" [ref=f8e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f8e25]:
+              - link "PIM" [ref=f8e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f8e41]:
+              - link "Leave" [ref=f8e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f8e46]:
+              - link "Time" [ref=f8e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f8e54]:
+              - link "Recruitment" [ref=f8e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f8e62]:
+              - link "My Info" [ref=f8e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f8e70]:
+              - link "Performance" [ref=f8e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f8e80]:
+              - link "Dashboard" [ref=f8e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f8e85]:
+              - link "Directory" [ref=f8e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f8e90]:
+              - link "Maintenance" [ref=f8e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f8e96]:
+              - link "Claim" [ref=f8e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f8e105]:
+              - link "Buzz" [ref=f8e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f8e110]:
+      - generic [ref=f8e111]:
+        - generic [ref=f8e112]:
+          - text: 
+          - heading "Claim" [level=6] [ref=f8e114]
+        - link [ref=f8e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f8e117] [cursor=pointer]
+        - list [ref=f8e123]:
+          - listitem [ref=f8e124]:
+            - generic [ref=f8e125] [cursor=pointer]:
+              - img "profile picture" [ref=f8e126]
+              - paragraph [ref=f8e127]: manday user
+              - generic [ref=f8e128]: 
+      - navigation "Topbar Menu" [ref=f8e130]:
+        - list [ref=f8e131]:
+          - listitem [ref=f8e132] [cursor=pointer]:
+            - generic [ref=f8e133]:
+              - text: Configuration
+              - generic [ref=f8e134]: 
+          - listitem [ref=f8e135] [cursor=pointer]:
+            - link "Submit Claim" [ref=f8e136]:
+              - /url: "#"
+          - listitem [ref=f8e137] [cursor=pointer]:
+            - link "My Claims" [ref=f8e138]:
+              - /url: "#"
+          - listitem [ref=f8e139] [cursor=pointer]:
+            - link "Employee Claims" [ref=f8e140]:
+              - /url: "#"
+          - listitem [ref=f8e141] [cursor=pointer]:
+            - link "Assign Claim" [ref=f8e142]:
+              - /url: "#"
+          - button "" [ref=f8e144] [cursor=pointer]
+  - generic [ref=f8e146]:
+    - generic [ref=f8e147]:
+      - generic [ref=f8e148]:
+        - generic [ref=f8e149]:
+          - heading "Employee Claims" [level=5] [ref=f8e151]
+          - button "" [ref=f8e154] [cursor=pointer]
+        - separator [ref=f8e156]
+        - generic [ref=f8e158]:
+          - generic [ref=f8e160]:
+            - generic [ref=f8e162]:
+              - generic [ref=f8e163]: Employee Name
+              - textbox "Type for hints..." [ref=f8e168]
+            - generic [ref=f8e170]:
+              - generic [ref=f8e171]: Reference Id
+              - textbox "Type for hints..." [ref=f8e176]
+            - generic [ref=f8e178]:
+              - generic [ref=f8e179]: Event Name
+              - generic [ref=f8e183] [cursor=pointer]:
+                - generic [ref=f8e184]: "-- Select --"
+                - generic [ref=f8e185]: 
+            - generic [ref=f8e188]:
+              - generic [ref=f8e189]: Status
+              - generic [ref=f8e193] [cursor=pointer]:
+                - generic [ref=f8e194]: "-- Select --"
+                - generic [ref=f8e195]: 
+          - generic [ref=f8e198]:
+            - generic [ref=f8e200]:
+              - generic [ref=f8e201]: From Date
+              - generic [ref=f8e205]:
+                - textbox "yyyy-dd-mm" [ref=f8e206]
+                - generic [ref=f8e207] [cursor=pointer]: 
+            - generic [ref=f8e209]:
+              - generic [ref=f8e210]: To Date
+              - generic [ref=f8e214]:
+                - textbox "yyyy-dd-mm" [ref=f8e215]
+                - generic [ref=f8e216] [cursor=pointer]: 
+            - generic [ref=f8e218]:
+              - generic [ref=f8e219]: Include
+              - generic [ref=f8e223] [cursor=pointer]:
+                - generic [ref=f8e224]: Current Employees Only
+                - generic [ref=f8e225]: 
+          - separator [ref=f8e227]
+          - generic [ref=f8e228]:
+            - button "Reset" [ref=f8e229] [cursor=pointer]
+            - button "Search" [ref=f8e230] [cursor=pointer]
+      - generic [ref=f8e231]:
+        - button " Assign Claim" [ref=f8e233] [cursor=pointer]:
+          - generic [ref=f8e234]: 
+          - text: Assign Claim
+        - generic [ref=f8e235]:
+          - separator [ref=f8e236]
+          - generic [ref=f8e237]: (3) Records Found
+        - table [ref=f8e240]:
+          - rowgroup [ref=f8e241]:
+            - row [ref=f8e242]:
+              - columnheader "Reference Id " [ref=f8e243]:
+                - text: Reference Id
+                - generic [ref=f8e244]:
+                  - generic [ref=f8e245] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Employee Name " [ref=f8e246]:
+                - text: Employee Name
+                - generic [ref=f8e247]:
+                  - generic [ref=f8e248] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Event Name " [ref=f8e249]:
+                - text: Event Name
+                - generic [ref=f8e250]:
+                  - generic [ref=f8e251] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Description" [ref=f8e252]
+              - columnheader "Currency" [ref=f8e253]
+              - columnheader "Submitted Date " [ref=f8e254]:
+                - text: Submitted Date
+                - generic [ref=f8e255]:
+                  - generic [ref=f8e256] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Status " [ref=f8e257]:
+                - text: Status
+                - generic [ref=f8e258]:
+                  - generic [ref=f8e259] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Amount" [ref=f8e260]
+              - columnheader "Actions" [ref=f8e261]
+          - rowgroup [ref=f8e262]:
+            - row [ref=f8e264]:
+              - cell "202307180000003" [ref=f8e265]
+              - cell "manday user" [ref=f8e267]
+              - cell "Travel Allowance" [ref=f8e269]
+              - cell [ref=f8e272]
+              - cell "Algerian Dinar" [ref=f8e273]
+              - cell "2023-18-07" [ref=f8e275]
+              - cell "Submitted" [ref=f8e277]
+              - cell "7,300.32" [ref=f8e279]
+              - cell [ref=f8e281]:
+                - button "View Details" [ref=f8e283] [cursor=pointer]
+            - row [ref=f8e285]:
+              - cell "202307180000002" [ref=f8e286]
+              - cell "manday user" [ref=f8e288]
+              - cell "Medical Reimbursement" [ref=f8e290]
+              - cell [ref=f8e293]
+              - cell "Canadian Dollar" [ref=f8e294]
+              - cell "2023-18-07" [ref=f8e296]
+              - cell "Submitted" [ref=f8e298]
+              - cell "1,250.12" [ref=f8e300]
+              - cell [ref=f8e302]:
+                - button "View Details" [ref=f8e304] [cursor=pointer]
+            - row [ref=f8e306]:
+              - cell "202307180000001" [ref=f8e307]
+              - cell "manday user" [ref=f8e309]
+              - cell "Accommodation" [ref=f8e311]
+              - cell [ref=f8e314]
+              - cell "Afghanistan Afghani" [ref=f8e315]
+              - cell [ref=f8e317]
+              - cell "Initiated" [ref=f8e318]
+              - cell "0.00" [ref=f8e320]
+              - cell [ref=f8e322]:
+                - button "View Details" [ref=f8e324] [cursor=pointer]
+    - generic [ref=f8e326]:
+      - paragraph [ref=f8e327]: OrangeHRM OS 5.9
+      - paragraph [ref=f8e328]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f8e329] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

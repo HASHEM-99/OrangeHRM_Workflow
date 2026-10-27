@@ -1,0 +1,4 @@
+[
+  { "macro": "login" },
+  { "macro": "visit", "url": "/web/index.php/dashboard/index", "waitText": "Time at Work", "name": "dashboard", "network": true, "screenshot": true }
+]

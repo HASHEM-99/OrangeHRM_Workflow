@@ -1,0 +1,14 @@
+[
+  { "macro": "login" },
+  { "macro": "visit", "url": "/web/index.php/admin/viewAdminModule", "waitText": "System Users", "settle": 3, "name": "admin", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/pim/viewPimModule", "waitText": "Employee Information", "settle": 3, "name": "pim", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/leave/viewLeaveModule", "waitText": "Leave List", "settle": 3, "name": "leave", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/time/viewTimeModule", "waitText": "Timesheets", "settle": 3, "name": "time", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/recruitment/viewRecruitmentModule", "waitText": "Candidates", "settle": 3, "name": "recruitment", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/pim/viewMyDetails", "waitText": "Personal Details", "settle": 3, "name": "my-info", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/performance/viewPerformanceModule", "waitText": "Performance", "settle": 3, "name": "performance", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/directory/viewDirectory", "waitText": "Directory", "settle": 3, "name": "directory", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/maintenance/viewMaintenanceModule", "waitText": "Maintenance", "settle": 3, "name": "maintenance", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/claim/viewClaimModule", "waitText": "Claim", "settle": 3, "name": "claim", "network": true, "screenshot": true },
+  { "macro": "visit", "url": "/web/index.php/buzz/viewBuzz", "waitText": "Buzz", "settle": 3, "name": "buzz", "network": true, "screenshot": true }
+]

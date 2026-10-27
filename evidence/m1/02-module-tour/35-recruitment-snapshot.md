@@ -1,0 +1,925 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/viewCandidates
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f6e3]:
+  - generic:
+    - complementary [ref=f6e4]:
+      - navigation "Sidepanel" [ref=f6e5]:
+        - generic [ref=f6e6]:
+          - link [ref=f6e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f6e9]
+          - text: 
+        - generic [ref=f6e10]:
+          - generic [ref=f6e11]:
+            - generic [ref=f6e12]:
+              - textbox "Search" [ref=f6e15]
+              - button "" [ref=f6e16] [cursor=pointer]
+            - separator [ref=f6e18]
+          - list [ref=f6e19]:
+            - listitem [ref=f6e20]:
+              - link "Admin" [ref=f6e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f6e25]:
+              - link "PIM" [ref=f6e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f6e41]:
+              - link "Leave" [ref=f6e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f6e46]:
+              - link "Time" [ref=f6e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f6e54]:
+              - link "Recruitment" [ref=f6e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f6e62]:
+              - link "My Info" [ref=f6e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f6e70]:
+              - link "Performance" [ref=f6e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f6e80]:
+              - link "Dashboard" [ref=f6e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f6e85]:
+              - link "Directory" [ref=f6e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f6e90]:
+              - link "Maintenance" [ref=f6e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f6e96]:
+              - link "Claim" [ref=f6e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f6e105]:
+              - link "Buzz" [ref=f6e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f6e110]:
+      - generic [ref=f6e111]:
+        - generic [ref=f6e112]:
+          - text: 
+          - heading "Recruitment" [level=6] [ref=f6e114]
+        - link [ref=f6e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f6e117] [cursor=pointer]
+        - list [ref=f6e123]:
+          - listitem [ref=f6e124]:
+            - generic [ref=f6e125] [cursor=pointer]:
+              - img "profile picture" [ref=f6e126]
+              - paragraph [ref=f6e127]: manda user
+              - generic [ref=f6e128]: 
+      - navigation "Topbar Menu" [ref=f6e130]:
+        - list [ref=f6e131]:
+          - listitem [ref=f6e132] [cursor=pointer]:
+            - link "Candidates" [ref=f6e133]:
+              - /url: "#"
+          - listitem [ref=f6e134] [cursor=pointer]:
+            - link "Vacancies" [ref=f6e135]:
+              - /url: "#"
+          - button "" [ref=f6e137] [cursor=pointer]
+  - generic [ref=f6e139]:
+    - generic [ref=f6e141]:
+      - generic [ref=f6e142]:
+        - generic [ref=f6e143]:
+          - heading "Candidates" [level=5] [ref=f6e145]
+          - button "" [ref=f6e148] [cursor=pointer]
+        - separator [ref=f6e150]
+        - generic [ref=f6e152]:
+          - generic [ref=f6e154]:
+            - generic [ref=f6e156]:
+              - generic [ref=f6e157]: Job Title
+              - generic [ref=f6e161] [cursor=pointer]:
+                - generic [ref=f6e162]: "-- Select --"
+                - generic [ref=f6e163]: 
+            - generic [ref=f6e166]:
+              - generic [ref=f6e167]: Vacancy
+              - generic [ref=f6e171] [cursor=pointer]:
+                - generic [ref=f6e172]: "-- Select --"
+                - generic [ref=f6e173]: 
+            - generic [ref=f6e176]:
+              - generic [ref=f6e177]: Hiring Manager
+              - generic [ref=f6e181] [cursor=pointer]:
+                - generic [ref=f6e182]: "-- Select --"
+                - generic [ref=f6e183]: 
+            - generic [ref=f6e186]:
+              - generic [ref=f6e187]: Status
+              - generic [ref=f6e191] [cursor=pointer]:
+                - generic [ref=f6e192]: "-- Select --"
+                - generic [ref=f6e193]: 
+          - generic [ref=f6e196]:
+            - generic [ref=f6e198]:
+              - generic [ref=f6e199]: Candidate Name
+              - textbox "Type for hints..." [ref=f6e204]
+            - generic [ref=f6e206]:
+              - generic [ref=f6e207]: Keywords
+              - textbox "Enter comma seperated words..." [ref=f6e210]
+            - generic [ref=f6e212]:
+              - generic [ref=f6e213]: Date of Application
+              - generic [ref=f6e217]:
+                - textbox "From" [ref=f6e218]
+                - generic [ref=f6e219] [cursor=pointer]: 
+            - generic [ref=f6e226]:
+              - textbox "To" [ref=f6e227]
+              - generic [ref=f6e228] [cursor=pointer]: 
+          - generic [ref=f6e232]:
+            - generic [ref=f6e233]: Method of Application
+            - generic [ref=f6e237] [cursor=pointer]:
+              - generic [ref=f6e238]: "-- Select --"
+              - generic [ref=f6e239]: 
+          - separator [ref=f6e241]
+          - generic [ref=f6e242]:
+            - button "Reset" [ref=f6e243] [cursor=pointer]
+            - button "Search" [ref=f6e244] [cursor=pointer]
+      - generic [ref=f6e245]:
+        - button " Add" [ref=f6e247] [cursor=pointer]:
+          - generic [ref=f6e248]: 
+          - text: Add
+        - generic [ref=f6e249]:
+          - separator [ref=f6e250]
+          - generic [ref=f6e251]: (60) Records Found
+        - table [ref=f6e254]:
+          - rowgroup [ref=f6e255]:
+            - row [ref=f6e256]:
+              - columnheader "" [ref=f6e257]:
+                - generic [ref=f6e259] [cursor=pointer]:
+                  - checkbox "" [ref=f6e260]
+                  - generic [ref=f6e261]: 
+              - columnheader "Vacancy " [ref=f6e263]:
+                - text: Vacancy
+                - generic [ref=f6e264]:
+                  - generic [ref=f6e265] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Candidate " [ref=f6e266]:
+                - text: Candidate
+                - generic [ref=f6e267]:
+                  - generic [ref=f6e268] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Hiring Manager " [ref=f6e269]:
+                - text: Hiring Manager
+                - generic [ref=f6e270]:
+                  - generic [ref=f6e271] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Date of Application " [ref=f6e272]:
+                - text: Date of Application
+                - generic [ref=f6e273]:
+                  - generic [ref=f6e274] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Status " [ref=f6e275]:
+                - text: Status
+                - generic [ref=f6e276]:
+                  - generic [ref=f6e277] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Actions" [ref=f6e278]
+          - rowgroup [ref=f6e279]:
+            - row [ref=f6e281]:
+              - cell "" [ref=f6e282]:
+                - generic [ref=f6e285] [cursor=pointer]:
+                  - checkbox "" [ref=f6e286]
+                  - generic [ref=f6e287]: 
+              - cell [ref=f6e289]
+              - cell "Tanmay Anderson O'Keefe" [ref=f6e290]
+              - cell "(Deleted)" [ref=f6e292]
+              - cell "2024-29-03" [ref=f6e294]
+              - cell [ref=f6e296]
+              - cell [ref=f6e297]:
+                - generic [ref=f6e298]:
+                  - button "" [ref=f6e299] [cursor=pointer]
+                  - button "" [ref=f6e301] [cursor=pointer]
+            - row [ref=f6e304]:
+              - cell "" [ref=f6e305]:
+                - generic [ref=f6e308] [cursor=pointer]:
+                  - checkbox "" [ref=f6e309]
+                  - generic [ref=f6e310]: 
+              - cell [ref=f6e312]
+              - cell "Tanmay sree Dachu" [ref=f6e313]
+              - cell "(Deleted)" [ref=f6e315]
+              - cell "2024-06-02" [ref=f6e317]
+              - cell [ref=f6e319]
+              - cell [ref=f6e320]:
+                - generic [ref=f6e321]:
+                  - button "" [ref=f6e322] [cursor=pointer]
+                  - button "" [ref=f6e324] [cursor=pointer]
+                  - button "" [ref=f6e326] [cursor=pointer]
+            - row [ref=f6e329]:
+              - cell "" [ref=f6e330]:
+                - generic [ref=f6e333] [cursor=pointer]:
+                  - checkbox "" [ref=f6e334]
+                  - generic [ref=f6e335]: 
+              - cell "Senior QA Lead" [ref=f6e337]
+              - cell "John Doe" [ref=f6e339]
+              - cell "(Deleted)" [ref=f6e341]
+              - cell "2024-06-02" [ref=f6e343]
+              - cell "Shortlisted" [ref=f6e345]
+              - cell [ref=f6e347]:
+                - generic [ref=f6e348]:
+                  - button "" [ref=f6e349] [cursor=pointer]
+                  - button "" [ref=f6e351] [cursor=pointer]
+                  - button "" [ref=f6e353] [cursor=pointer]
+            - row [ref=f6e356]:
+              - cell "" [ref=f6e357]:
+                - generic [ref=f6e360] [cursor=pointer]:
+                  - checkbox "" [ref=f6e361]
+                  - generic [ref=f6e362]: 
+              - cell "Senior QA Lead" [ref=f6e364]
+              - cell "John Doe" [ref=f6e366]
+              - cell "(Deleted)" [ref=f6e368]
+              - cell "2024-06-02" [ref=f6e370]
+              - cell "Shortlisted" [ref=f6e372]
+              - cell [ref=f6e374]:
+                - generic [ref=f6e375]:
+                  - button "" [ref=f6e376] [cursor=pointer]
+                  - button "" [ref=f6e378] [cursor=pointer]
+                  - button "" [ref=f6e380] [cursor=pointer]
+            - row [ref=f6e383]:
+              - cell "" [ref=f6e384]:
+                - generic [ref=f6e387] [cursor=pointer]:
+                  - checkbox "" [ref=f6e388]
+                  - generic [ref=f6e389]: 
+              - cell "Senior QA Lead" [ref=f6e391]
+              - cell "John Doe" [ref=f6e393]
+              - cell "(Deleted)" [ref=f6e395]
+              - cell "2024-06-02" [ref=f6e397]
+              - cell "Shortlisted" [ref=f6e399]
+              - cell [ref=f6e401]:
+                - generic [ref=f6e402]:
+                  - button "" [ref=f6e403] [cursor=pointer]
+                  - button "" [ref=f6e405] [cursor=pointer]
+                  - button "" [ref=f6e407] [cursor=pointer]
+            - row [ref=f6e410]:
+              - cell "" [ref=f6e411]:
+                - generic [ref=f6e414] [cursor=pointer]:
+                  - checkbox "" [ref=f6e415]
+                  - generic [ref=f6e416]: 
+              - cell "Senior QA Lead" [ref=f6e418]
+              - cell "John Doe" [ref=f6e420]
+              - cell "(Deleted)" [ref=f6e422]
+              - cell "2024-06-02" [ref=f6e424]
+              - cell "Shortlisted" [ref=f6e426]
+              - cell [ref=f6e428]:
+                - generic [ref=f6e429]:
+                  - button "" [ref=f6e430] [cursor=pointer]
+                  - button "" [ref=f6e432] [cursor=pointer]
+                  - button "" [ref=f6e434] [cursor=pointer]
+            - row [ref=f6e437]:
+              - cell "" [ref=f6e438]:
+                - generic [ref=f6e441] [cursor=pointer]:
+                  - checkbox "" [ref=f6e442]
+                  - generic [ref=f6e443]: 
+              - cell "Senior QA Lead" [ref=f6e445]
+              - cell "John Doe" [ref=f6e447]
+              - cell "(Deleted)" [ref=f6e449]
+              - cell "2024-06-02" [ref=f6e451]
+              - cell "Shortlisted" [ref=f6e453]
+              - cell [ref=f6e455]:
+                - generic [ref=f6e456]:
+                  - button "" [ref=f6e457] [cursor=pointer]
+                  - button "" [ref=f6e459] [cursor=pointer]
+                  - button "" [ref=f6e461] [cursor=pointer]
+            - row [ref=f6e464]:
+              - cell "" [ref=f6e465]:
+                - generic [ref=f6e468] [cursor=pointer]:
+                  - checkbox "" [ref=f6e469]
+                  - generic [ref=f6e470]: 
+              - cell "Senior QA Lead" [ref=f6e472]
+              - cell "John Doe" [ref=f6e474]
+              - cell "(Deleted)" [ref=f6e476]
+              - cell "2024-06-02" [ref=f6e478]
+              - cell "Shortlisted" [ref=f6e480]
+              - cell [ref=f6e482]:
+                - generic [ref=f6e483]:
+                  - button "" [ref=f6e484] [cursor=pointer]
+                  - button "" [ref=f6e486] [cursor=pointer]
+                  - button "" [ref=f6e488] [cursor=pointer]
+            - row [ref=f6e491]:
+              - cell "" [ref=f6e492]:
+                - generic [ref=f6e495] [cursor=pointer]:
+                  - checkbox "" [ref=f6e496]
+                  - generic [ref=f6e497]: 
+              - cell "Senior QA Lead" [ref=f6e499]
+              - cell "John Doe" [ref=f6e501]
+              - cell "(Deleted)" [ref=f6e503]
+              - cell "2024-06-02" [ref=f6e505]
+              - cell "Rejected" [ref=f6e507]
+              - cell [ref=f6e509]:
+                - generic [ref=f6e510]:
+                  - button "" [ref=f6e511] [cursor=pointer]
+                  - button "" [ref=f6e513] [cursor=pointer]
+                  - button "" [ref=f6e515] [cursor=pointer]
+            - row [ref=f6e518]:
+              - cell "" [ref=f6e519]:
+                - generic [ref=f6e522] [cursor=pointer]:
+                  - checkbox "" [ref=f6e523]
+                  - generic [ref=f6e524]: 
+              - cell "Senior QA Lead" [ref=f6e526]
+              - cell "John Doe" [ref=f6e528]
+              - cell "(Deleted)" [ref=f6e530]
+              - cell "2024-06-02" [ref=f6e532]
+              - cell "Shortlisted" [ref=f6e534]
+              - cell [ref=f6e536]:
+                - generic [ref=f6e537]:
+                  - button "" [ref=f6e538] [cursor=pointer]
+                  - button "" [ref=f6e540] [cursor=pointer]
+                  - button "" [ref=f6e542] [cursor=pointer]
+            - row [ref=f6e545]:
+              - cell "" [ref=f6e546]:
+                - generic [ref=f6e549] [cursor=pointer]:
+                  - checkbox "" [ref=f6e550]
+                  - generic [ref=f6e551]: 
+              - cell [ref=f6e553]
+              - cell "Manu K M" [ref=f6e554]
+              - cell "(Deleted)" [ref=f6e556]
+              - cell "2024-06-02" [ref=f6e558]
+              - cell [ref=f6e560]
+              - cell [ref=f6e561]:
+                - generic [ref=f6e562]:
+                  - button "" [ref=f6e563] [cursor=pointer]
+                  - button "" [ref=f6e565] [cursor=pointer]
+            - row [ref=f6e568]:
+              - cell "" [ref=f6e569]:
+                - generic [ref=f6e572] [cursor=pointer]:
+                  - checkbox "" [ref=f6e573]
+                  - generic [ref=f6e574]: 
+              - cell [ref=f6e576]
+              - cell "Manu K M" [ref=f6e577]
+              - cell "(Deleted)" [ref=f6e579]
+              - cell "2024-06-02" [ref=f6e581]
+              - cell [ref=f6e583]
+              - cell [ref=f6e584]:
+                - generic [ref=f6e585]:
+                  - button "" [ref=f6e586] [cursor=pointer]
+                  - button "" [ref=f6e588] [cursor=pointer]
+            - row [ref=f6e591]:
+              - cell "" [ref=f6e592]:
+                - generic [ref=f6e595] [cursor=pointer]:
+                  - checkbox "" [ref=f6e596]
+                  - generic [ref=f6e597]: 
+              - cell [ref=f6e599]
+              - cell "Manu K M" [ref=f6e600]
+              - cell "(Deleted)" [ref=f6e602]
+              - cell "2024-06-02" [ref=f6e604]
+              - cell [ref=f6e606]
+              - cell [ref=f6e607]:
+                - generic [ref=f6e608]:
+                  - button "" [ref=f6e609] [cursor=pointer]
+                  - button "" [ref=f6e611] [cursor=pointer]
+            - row [ref=f6e614]:
+              - cell "" [ref=f6e615]:
+                - generic [ref=f6e618] [cursor=pointer]:
+                  - checkbox "" [ref=f6e619]
+                  - generic [ref=f6e620]: 
+              - cell [ref=f6e622]
+              - cell "madhav m" [ref=f6e623]
+              - cell "(Deleted)" [ref=f6e625]
+              - cell "2024-06-02" [ref=f6e627]
+              - cell [ref=f6e629]
+              - cell [ref=f6e630]:
+                - generic [ref=f6e631]:
+                  - button "" [ref=f6e632] [cursor=pointer]
+                  - button "" [ref=f6e634] [cursor=pointer]
+            - row [ref=f6e637]:
+              - cell "" [ref=f6e638]:
+                - generic [ref=f6e641] [cursor=pointer]:
+                  - checkbox "" [ref=f6e642]
+                  - generic [ref=f6e643]: 
+              - cell [ref=f6e645]
+              - cell "madhav m" [ref=f6e646]
+              - cell "(Deleted)" [ref=f6e648]
+              - cell "2024-06-02" [ref=f6e650]
+              - cell [ref=f6e652]
+              - cell [ref=f6e653]:
+                - generic [ref=f6e654]:
+                  - button "" [ref=f6e655] [cursor=pointer]
+                  - button "" [ref=f6e657] [cursor=pointer]
+            - row [ref=f6e660]:
+              - cell "" [ref=f6e661]:
+                - generic [ref=f6e664] [cursor=pointer]:
+                  - checkbox "" [ref=f6e665]
+                  - generic [ref=f6e666]: 
+              - cell [ref=f6e668]
+              - cell "madhav m" [ref=f6e669]
+              - cell "(Deleted)" [ref=f6e671]
+              - cell "2024-06-02" [ref=f6e673]
+              - cell [ref=f6e675]
+              - cell [ref=f6e676]:
+                - generic [ref=f6e677]:
+                  - button "" [ref=f6e678] [cursor=pointer]
+                  - button "" [ref=f6e680] [cursor=pointer]
+            - row [ref=f6e683]:
+              - cell "" [ref=f6e684]:
+                - generic [ref=f6e687] [cursor=pointer]:
+                  - checkbox "" [ref=f6e688]
+                  - generic [ref=f6e689]: 
+              - cell [ref=f6e691]
+              - cell "madhav m" [ref=f6e692]
+              - cell "(Deleted)" [ref=f6e694]
+              - cell "2024-06-02" [ref=f6e696]
+              - cell [ref=f6e698]
+              - cell [ref=f6e699]:
+                - generic [ref=f6e700]:
+                  - button "" [ref=f6e701] [cursor=pointer]
+                  - button "" [ref=f6e703] [cursor=pointer]
+            - row [ref=f6e706]:
+              - cell "" [ref=f6e707]:
+                - generic [ref=f6e710] [cursor=pointer]:
+                  - checkbox "" [ref=f6e711]
+                  - generic [ref=f6e712]: 
+              - cell [ref=f6e714]
+              - cell "madhav m" [ref=f6e715]
+              - cell "(Deleted)" [ref=f6e717]
+              - cell "2024-06-02" [ref=f6e719]
+              - cell [ref=f6e721]
+              - cell [ref=f6e722]:
+                - generic [ref=f6e723]:
+                  - button "" [ref=f6e724] [cursor=pointer]
+                  - button "" [ref=f6e726] [cursor=pointer]
+            - row [ref=f6e729]:
+              - cell "" [ref=f6e730]:
+                - generic [ref=f6e733] [cursor=pointer]:
+                  - checkbox "" [ref=f6e734]
+                  - generic [ref=f6e735]: 
+              - cell [ref=f6e737]
+              - cell "madhav m" [ref=f6e738]
+              - cell "(Deleted)" [ref=f6e740]
+              - cell "2024-06-02" [ref=f6e742]
+              - cell [ref=f6e744]
+              - cell [ref=f6e745]:
+                - generic [ref=f6e746]:
+                  - button "" [ref=f6e747] [cursor=pointer]
+                  - button "" [ref=f6e749] [cursor=pointer]
+            - row [ref=f6e752]:
+              - cell "" [ref=f6e753]:
+                - generic [ref=f6e756] [cursor=pointer]:
+                  - checkbox "" [ref=f6e757]
+                  - generic [ref=f6e758]: 
+              - cell "Senior QA Lead" [ref=f6e760]
+              - cell "Gautham Raj R" [ref=f6e762]
+              - cell "(Deleted)" [ref=f6e764]
+              - cell "2024-06-02" [ref=f6e766]
+              - cell "Rejected" [ref=f6e768]
+              - cell [ref=f6e770]:
+                - generic [ref=f6e771]:
+                  - button "" [ref=f6e772] [cursor=pointer]
+                  - button "" [ref=f6e774] [cursor=pointer]
+                  - button "" [ref=f6e776] [cursor=pointer]
+            - row [ref=f6e779]:
+              - cell "" [ref=f6e780]:
+                - generic [ref=f6e783] [cursor=pointer]:
+                  - checkbox "" [ref=f6e784]
+                  - generic [ref=f6e785]: 
+              - cell "Senior QA Lead" [ref=f6e787]
+              - cell "Gautham Raj R" [ref=f6e789]
+              - cell "(Deleted)" [ref=f6e791]
+              - cell "2024-06-02" [ref=f6e793]
+              - cell "Shortlisted" [ref=f6e795]
+              - cell [ref=f6e797]:
+                - generic [ref=f6e798]:
+                  - button "" [ref=f6e799] [cursor=pointer]
+                  - button "" [ref=f6e801] [cursor=pointer]
+                  - button "" [ref=f6e803] [cursor=pointer]
+            - row [ref=f6e806]:
+              - cell "" [ref=f6e807]:
+                - generic [ref=f6e810] [cursor=pointer]:
+                  - checkbox "" [ref=f6e811]
+                  - generic [ref=f6e812]: 
+              - cell "Senior QA Lead" [ref=f6e814]
+              - cell "Gautham Raj R" [ref=f6e816]
+              - cell "(Deleted)" [ref=f6e818]
+              - cell "2024-06-02" [ref=f6e820]
+              - cell "Shortlisted" [ref=f6e822]
+              - cell [ref=f6e824]:
+                - generic [ref=f6e825]:
+                  - button "" [ref=f6e826] [cursor=pointer]
+                  - button "" [ref=f6e828] [cursor=pointer]
+                  - button "" [ref=f6e830] [cursor=pointer]
+            - row [ref=f6e833]:
+              - cell "" [ref=f6e834]:
+                - generic [ref=f6e837] [cursor=pointer]:
+                  - checkbox "" [ref=f6e838]
+                  - generic [ref=f6e839]: 
+              - cell "Senior QA Lead" [ref=f6e841]
+              - cell "Gautham Raj R" [ref=f6e843]
+              - cell "(Deleted)" [ref=f6e845]
+              - cell "2024-06-02" [ref=f6e847]
+              - cell "Shortlisted" [ref=f6e849]
+              - cell [ref=f6e851]:
+                - generic [ref=f6e852]:
+                  - button "" [ref=f6e853] [cursor=pointer]
+                  - button "" [ref=f6e855] [cursor=pointer]
+                  - button "" [ref=f6e857] [cursor=pointer]
+            - row [ref=f6e860]:
+              - cell "" [ref=f6e861]:
+                - generic [ref=f6e864] [cursor=pointer]:
+                  - checkbox "" [ref=f6e865]
+                  - generic [ref=f6e866]: 
+              - cell "Senior QA Lead" [ref=f6e868]
+              - cell "Gautham Raj R" [ref=f6e870]
+              - cell "(Deleted)" [ref=f6e872]
+              - cell "2024-06-02" [ref=f6e874]
+              - cell "Application Initiated" [ref=f6e876]
+              - cell [ref=f6e878]:
+                - generic [ref=f6e879]:
+                  - button "" [ref=f6e880] [cursor=pointer]
+                  - button "" [ref=f6e882] [cursor=pointer]
+                  - button "" [ref=f6e884] [cursor=pointer]
+            - row [ref=f6e887]:
+              - cell "" [ref=f6e888]:
+                - generic [ref=f6e891] [cursor=pointer]:
+                  - checkbox "" [ref=f6e892]
+                  - generic [ref=f6e893]: 
+              - cell "Senior QA Lead" [ref=f6e895]
+              - cell "Gautham Raj R" [ref=f6e897]
+              - cell "(Deleted)" [ref=f6e899]
+              - cell "2024-06-02" [ref=f6e901]
+              - cell "Application Initiated" [ref=f6e903]
+              - cell [ref=f6e905]:
+                - generic [ref=f6e906]:
+                  - button "" [ref=f6e907] [cursor=pointer]
+                  - button "" [ref=f6e909] [cursor=pointer]
+                  - button "" [ref=f6e911] [cursor=pointer]
+            - row [ref=f6e914]:
+              - cell "" [ref=f6e915]:
+                - generic [ref=f6e918] [cursor=pointer]:
+                  - checkbox "" [ref=f6e919]
+                  - generic [ref=f6e920]: 
+              - cell "Senior QA Lead" [ref=f6e922]
+              - cell "Gautham Raj R" [ref=f6e924]
+              - cell "(Deleted)" [ref=f6e926]
+              - cell "2024-06-02" [ref=f6e928]
+              - cell "Shortlisted" [ref=f6e930]
+              - cell [ref=f6e932]:
+                - generic [ref=f6e933]:
+                  - button "" [ref=f6e934] [cursor=pointer]
+                  - button "" [ref=f6e936] [cursor=pointer]
+                  - button "" [ref=f6e938] [cursor=pointer]
+            - row [ref=f6e941]:
+              - cell "" [ref=f6e942]:
+                - generic [ref=f6e945] [cursor=pointer]:
+                  - checkbox "" [ref=f6e946]
+                  - generic [ref=f6e947]: 
+              - cell "Senior QA Lead" [ref=f6e949]
+              - cell "Gautham Raj R" [ref=f6e951]
+              - cell "(Deleted)" [ref=f6e953]
+              - cell "2024-06-02" [ref=f6e955]
+              - cell "Rejected" [ref=f6e957]
+              - cell [ref=f6e959]:
+                - generic [ref=f6e960]:
+                  - button "" [ref=f6e961] [cursor=pointer]
+                  - button "" [ref=f6e963] [cursor=pointer]
+                  - button "" [ref=f6e965] [cursor=pointer]
+            - row [ref=f6e968]:
+              - cell "" [ref=f6e969]:
+                - generic [ref=f6e972] [cursor=pointer]:
+                  - checkbox "" [ref=f6e973]
+                  - generic [ref=f6e974]: 
+              - cell "Senior QA Lead" [ref=f6e976]
+              - cell "Gautham Raj R" [ref=f6e978]
+              - cell "(Deleted)" [ref=f6e980]
+              - cell "2024-06-02" [ref=f6e982]
+              - cell "Shortlisted" [ref=f6e984]
+              - cell [ref=f6e986]:
+                - generic [ref=f6e987]:
+                  - button "" [ref=f6e988] [cursor=pointer]
+                  - button "" [ref=f6e990] [cursor=pointer]
+                  - button "" [ref=f6e992] [cursor=pointer]
+            - row [ref=f6e995]:
+              - cell "" [ref=f6e996]:
+                - generic [ref=f6e999] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1000]
+                  - generic [ref=f6e1001]: 
+              - cell "Senior QA Lead" [ref=f6e1003]
+              - cell "Gautham Raj R" [ref=f6e1005]
+              - cell "(Deleted)" [ref=f6e1007]
+              - cell "2024-06-02" [ref=f6e1009]
+              - cell "Shortlisted" [ref=f6e1011]
+              - cell [ref=f6e1013]:
+                - generic [ref=f6e1014]:
+                  - button "" [ref=f6e1015] [cursor=pointer]
+                  - button "" [ref=f6e1017] [cursor=pointer]
+                  - button "" [ref=f6e1019] [cursor=pointer]
+            - row [ref=f6e1022]:
+              - cell "" [ref=f6e1023]:
+                - generic [ref=f6e1026] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1027]
+                  - generic [ref=f6e1028]: 
+              - cell "Senior QA Lead" [ref=f6e1030]
+              - cell "Gautham Raj R" [ref=f6e1032]
+              - cell "(Deleted)" [ref=f6e1034]
+              - cell "2024-06-02" [ref=f6e1036]
+              - cell "Shortlisted" [ref=f6e1038]
+              - cell [ref=f6e1040]:
+                - generic [ref=f6e1041]:
+                  - button "" [ref=f6e1042] [cursor=pointer]
+                  - button "" [ref=f6e1044] [cursor=pointer]
+                  - button "" [ref=f6e1046] [cursor=pointer]
+            - row [ref=f6e1049]:
+              - cell "" [ref=f6e1050]:
+                - generic [ref=f6e1053] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1054]
+                  - generic [ref=f6e1055]: 
+              - cell "Senior QA Lead" [ref=f6e1057]
+              - cell "Gautham Raj R" [ref=f6e1059]
+              - cell "(Deleted)" [ref=f6e1061]
+              - cell "2024-06-02" [ref=f6e1063]
+              - cell "Shortlisted" [ref=f6e1065]
+              - cell [ref=f6e1067]:
+                - generic [ref=f6e1068]:
+                  - button "" [ref=f6e1069] [cursor=pointer]
+                  - button "" [ref=f6e1071] [cursor=pointer]
+                  - button "" [ref=f6e1073] [cursor=pointer]
+            - row [ref=f6e1076]:
+              - cell "" [ref=f6e1077]:
+                - generic [ref=f6e1080] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1081]
+                  - generic [ref=f6e1082]: 
+              - cell "Senior QA Lead" [ref=f6e1084]
+              - cell "Gautham Raj R" [ref=f6e1086]
+              - cell "(Deleted)" [ref=f6e1088]
+              - cell "2024-06-02" [ref=f6e1090]
+              - cell "Shortlisted" [ref=f6e1092]
+              - cell [ref=f6e1094]:
+                - generic [ref=f6e1095]:
+                  - button "" [ref=f6e1096] [cursor=pointer]
+                  - button "" [ref=f6e1098] [cursor=pointer]
+                  - button "" [ref=f6e1100] [cursor=pointer]
+            - row [ref=f6e1103]:
+              - cell "" [ref=f6e1104]:
+                - generic [ref=f6e1107] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1108]
+                  - generic [ref=f6e1109]: 
+              - cell "Senior QA Lead" [ref=f6e1111]
+              - cell "Cedric C Ross." [ref=f6e1113]
+              - cell "(Deleted)" [ref=f6e1115]
+              - cell "2024-06-02" [ref=f6e1117]
+              - cell "Shortlisted" [ref=f6e1119]
+              - cell [ref=f6e1121]:
+                - generic [ref=f6e1122]:
+                  - button "" [ref=f6e1123] [cursor=pointer]
+                  - button "" [ref=f6e1125] [cursor=pointer]
+                  - button "" [ref=f6e1127] [cursor=pointer]
+            - row [ref=f6e1130]:
+              - cell "" [ref=f6e1131]:
+                - generic [ref=f6e1134] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1135]
+                  - generic [ref=f6e1136]: 
+              - cell "Senior QA Lead" [ref=f6e1138]
+              - cell "Cedric C Ross." [ref=f6e1140]
+              - cell "(Deleted)" [ref=f6e1142]
+              - cell "2024-06-02" [ref=f6e1144]
+              - cell "Shortlisted" [ref=f6e1146]
+              - cell [ref=f6e1148]:
+                - generic [ref=f6e1149]:
+                  - button "" [ref=f6e1150] [cursor=pointer]
+                  - button "" [ref=f6e1152] [cursor=pointer]
+                  - button "" [ref=f6e1154] [cursor=pointer]
+            - row [ref=f6e1157]:
+              - cell "" [ref=f6e1158]:
+                - generic [ref=f6e1161] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1162]
+                  - generic [ref=f6e1163]: 
+              - cell "Payroll Administrator" [ref=f6e1165]
+              - cell "TestFN TestMN TestLN" [ref=f6e1167]
+              - cell "manda akhil user" [ref=f6e1169]
+              - cell "2024-06-02" [ref=f6e1171]
+              - cell "Application Initiated" [ref=f6e1173]
+              - cell [ref=f6e1175]:
+                - generic [ref=f6e1176]:
+                  - button "" [ref=f6e1177] [cursor=pointer]
+                  - button "" [ref=f6e1179] [cursor=pointer]
+            - row [ref=f6e1182]:
+              - cell "" [ref=f6e1183]:
+                - generic [ref=f6e1186] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1187]
+                  - generic [ref=f6e1188]: 
+              - cell "Payroll Administrator" [ref=f6e1190]
+              - cell "TestFN TestMN TestLN" [ref=f6e1192]
+              - cell "manda akhil user" [ref=f6e1194]
+              - cell "2024-06-02" [ref=f6e1196]
+              - cell "Application Initiated" [ref=f6e1198]
+              - cell [ref=f6e1200]:
+                - generic [ref=f6e1201]:
+                  - button "" [ref=f6e1202] [cursor=pointer]
+                  - button "" [ref=f6e1204] [cursor=pointer]
+            - row [ref=f6e1207]:
+              - cell "" [ref=f6e1208]:
+                - generic [ref=f6e1211] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1212]
+                  - generic [ref=f6e1213]: 
+              - cell "Payroll Administrator" [ref=f6e1215]
+              - cell "TestFN TestMN TestLN" [ref=f6e1217]
+              - cell "manda akhil user" [ref=f6e1219]
+              - cell "2024-06-02" [ref=f6e1221]
+              - cell "Application Initiated" [ref=f6e1223]
+              - cell [ref=f6e1225]:
+                - generic [ref=f6e1226]:
+                  - button "" [ref=f6e1227] [cursor=pointer]
+                  - button "" [ref=f6e1229] [cursor=pointer]
+                  - button "" [ref=f6e1231] [cursor=pointer]
+            - row [ref=f6e1234]:
+              - cell "" [ref=f6e1235]:
+                - generic [ref=f6e1238] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1239]
+                  - generic [ref=f6e1240]: 
+              - cell "Payroll Administrator" [ref=f6e1242]
+              - cell "TestFN TestMN TestLN" [ref=f6e1244]
+              - cell "manda akhil user" [ref=f6e1246]
+              - cell "2024-06-02" [ref=f6e1248]
+              - cell "Application Initiated" [ref=f6e1250]
+              - cell [ref=f6e1252]:
+                - generic [ref=f6e1253]:
+                  - button "" [ref=f6e1254] [cursor=pointer]
+                  - button "" [ref=f6e1256] [cursor=pointer]
+                  - button "" [ref=f6e1258] [cursor=pointer]
+            - row [ref=f6e1261]:
+              - cell "" [ref=f6e1262]:
+                - generic [ref=f6e1265] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1266]
+                  - generic [ref=f6e1267]: 
+              - cell "Payroll Administrator" [ref=f6e1269]
+              - cell "TestFN TestMN TestLN" [ref=f6e1271]
+              - cell "manda akhil user" [ref=f6e1273]
+              - cell "2024-06-02" [ref=f6e1275]
+              - cell "Application Initiated" [ref=f6e1277]
+              - cell [ref=f6e1279]:
+                - generic [ref=f6e1280]:
+                  - button "" [ref=f6e1281] [cursor=pointer]
+                  - button "" [ref=f6e1283] [cursor=pointer]
+                  - button "" [ref=f6e1285] [cursor=pointer]
+            - row [ref=f6e1288]:
+              - cell "" [ref=f6e1289]:
+                - generic [ref=f6e1292] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1293]
+                  - generic [ref=f6e1294]: 
+              - cell "Payroll Administrator" [ref=f6e1296]
+              - cell "TestFN TestMN TestLN" [ref=f6e1298]
+              - cell "manda akhil user" [ref=f6e1300]
+              - cell "2024-06-02" [ref=f6e1302]
+              - cell "Application Initiated" [ref=f6e1304]
+              - cell [ref=f6e1306]:
+                - generic [ref=f6e1307]:
+                  - button "" [ref=f6e1308] [cursor=pointer]
+                  - button "" [ref=f6e1310] [cursor=pointer]
+                  - button "" [ref=f6e1312] [cursor=pointer]
+            - row [ref=f6e1315]:
+              - cell "" [ref=f6e1316]:
+                - generic [ref=f6e1319] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1320]
+                  - generic [ref=f6e1321]: 
+              - cell "Payroll Administrator" [ref=f6e1323]
+              - cell "TestFN TestMN TestLN" [ref=f6e1325]
+              - cell "manda akhil user" [ref=f6e1327]
+              - cell "2024-06-02" [ref=f6e1329]
+              - cell "Application Initiated" [ref=f6e1331]
+              - cell [ref=f6e1333]:
+                - generic [ref=f6e1334]:
+                  - button "" [ref=f6e1335] [cursor=pointer]
+                  - button "" [ref=f6e1337] [cursor=pointer]
+                  - button "" [ref=f6e1339] [cursor=pointer]
+            - row [ref=f6e1342]:
+              - cell "" [ref=f6e1343]:
+                - generic [ref=f6e1346] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1347]
+                  - generic [ref=f6e1348]: 
+              - cell [ref=f6e1350]
+              - cell "AntoAnto 09:58 AM M Varghese" [ref=f6e1351]
+              - cell "(Deleted)" [ref=f6e1353]
+              - cell "2024-06-02" [ref=f6e1355]
+              - cell [ref=f6e1357]
+              - cell [ref=f6e1358]:
+                - generic [ref=f6e1359]:
+                  - button "" [ref=f6e1360] [cursor=pointer]
+                  - button "" [ref=f6e1362] [cursor=pointer]
+            - row [ref=f6e1365]:
+              - cell "" [ref=f6e1366]:
+                - generic [ref=f6e1369] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1370]
+                  - generic [ref=f6e1371]: 
+              - cell [ref=f6e1373]
+              - cell "Anto 10:15 AM M Varghese" [ref=f6e1374]
+              - cell "(Deleted)" [ref=f6e1376]
+              - cell "2024-06-02" [ref=f6e1378]
+              - cell [ref=f6e1380]
+              - cell [ref=f6e1381]:
+                - generic [ref=f6e1382]:
+                  - button "" [ref=f6e1383] [cursor=pointer]
+                  - button "" [ref=f6e1385] [cursor=pointer]
+            - row [ref=f6e1388]:
+              - cell "" [ref=f6e1389]:
+                - generic [ref=f6e1392] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1393]
+                  - generic [ref=f6e1394]: 
+              - cell [ref=f6e1396]
+              - cell "Anto 10:20 AM M Varghese" [ref=f6e1397]
+              - cell "(Deleted)" [ref=f6e1399]
+              - cell "2024-06-02" [ref=f6e1401]
+              - cell [ref=f6e1403]
+              - cell [ref=f6e1404]:
+                - generic [ref=f6e1405]:
+                  - button "" [ref=f6e1406] [cursor=pointer]
+                  - button "" [ref=f6e1408] [cursor=pointer]
+            - row [ref=f6e1411]:
+              - cell "" [ref=f6e1412]:
+                - generic [ref=f6e1415] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1416]
+                  - generic [ref=f6e1417]: 
+              - cell [ref=f6e1419]
+              - cell "Anto 10:26 AM M Varghese" [ref=f6e1420]
+              - cell "(Deleted)" [ref=f6e1422]
+              - cell "2024-06-02" [ref=f6e1424]
+              - cell [ref=f6e1426]
+              - cell [ref=f6e1427]:
+                - generic [ref=f6e1428]:
+                  - button "" [ref=f6e1429] [cursor=pointer]
+                  - button "" [ref=f6e1431] [cursor=pointer]
+            - row [ref=f6e1434]:
+              - cell "" [ref=f6e1435]:
+                - generic [ref=f6e1438] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1439]
+                  - generic [ref=f6e1440]: 
+              - cell [ref=f6e1442]
+              - cell "Anto 10:28 AM M Varghese" [ref=f6e1443]
+              - cell "(Deleted)" [ref=f6e1445]
+              - cell "2024-06-02" [ref=f6e1447]
+              - cell [ref=f6e1449]
+              - cell [ref=f6e1450]:
+                - generic [ref=f6e1451]:
+                  - button "" [ref=f6e1452] [cursor=pointer]
+                  - button "" [ref=f6e1454] [cursor=pointer]
+            - row [ref=f6e1457]:
+              - cell "" [ref=f6e1458]:
+                - generic [ref=f6e1461] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1462]
+                  - generic [ref=f6e1463]: 
+              - cell [ref=f6e1465]
+              - cell "Anto 10:37 AM M Varghese" [ref=f6e1466]
+              - cell "(Deleted)" [ref=f6e1468]
+              - cell "2024-06-02" [ref=f6e1470]
+              - cell [ref=f6e1472]
+              - cell [ref=f6e1473]:
+                - generic [ref=f6e1474]:
+                  - button "" [ref=f6e1475] [cursor=pointer]
+                  - button "" [ref=f6e1477] [cursor=pointer]
+            - row [ref=f6e1480]:
+              - cell "" [ref=f6e1481]:
+                - generic [ref=f6e1484] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1485]
+                  - generic [ref=f6e1486]: 
+              - cell [ref=f6e1488]
+              - cell "Anto 10:40 AM M Varghese" [ref=f6e1489]
+              - cell "(Deleted)" [ref=f6e1491]
+              - cell "2024-06-02" [ref=f6e1493]
+              - cell [ref=f6e1495]
+              - cell [ref=f6e1496]:
+                - generic [ref=f6e1497]:
+                  - button "" [ref=f6e1498] [cursor=pointer]
+                  - button "" [ref=f6e1500] [cursor=pointer]
+            - row [ref=f6e1503]:
+              - cell "" [ref=f6e1504]:
+                - generic [ref=f6e1507] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1508]
+                  - generic [ref=f6e1509]: 
+              - cell "Senior QA Lead" [ref=f6e1511]
+              - cell "Murali13s Krishna7d5 Veerfa3" [ref=f6e1513]
+              - cell "(Deleted)" [ref=f6e1515]
+              - cell "2024-06-02" [ref=f6e1517]
+              - cell "Application Initiated" [ref=f6e1519]
+              - cell [ref=f6e1521]:
+                - generic [ref=f6e1522]:
+                  - button "" [ref=f6e1523] [cursor=pointer]
+                  - button "" [ref=f6e1525] [cursor=pointer]
+                  - button "" [ref=f6e1527] [cursor=pointer]
+            - row [ref=f6e1530]:
+              - cell "" [ref=f6e1531]:
+                - generic [ref=f6e1534] [cursor=pointer]:
+                  - checkbox "" [ref=f6e1535]
+                  - generic [ref=f6e1536]: 
+              - cell "Sales Representative" [ref=f6e1538]
+              - cell "Manoj Regmi" [ref=f6e1540]
+              - cell "(Deleted)" [ref=f6e1542]
+              - cell "2024-05-02" [ref=f6e1544]
+              - cell "Application Initiated" [ref=f6e1546]
+              - cell [ref=f6e1548]:
+                - generic [ref=f6e1549]:
+                  - button "" [ref=f6e1550] [cursor=pointer]
+                  - button "" [ref=f6e1552] [cursor=pointer]
+                  - button "" [ref=f6e1554] [cursor=pointer]
+        - navigation "Pagination Navigation" [ref=f6e1557]:
+          - list [ref=f6e1558]:
+            - listitem [ref=f6e1559]:
+              - button "1" [ref=f6e1560] [cursor=pointer]
+            - listitem [ref=f6e1561]:
+              - button "2" [ref=f6e1562] [cursor=pointer]
+            - listitem [ref=f6e1563]:
+              - button "" [ref=f6e1564] [cursor=pointer]
+    - generic [ref=f6e1566]:
+      - paragraph [ref=f6e1567]: OrangeHRM OS 5.9
+      - paragraph [ref=f6e1568]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f6e1569] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

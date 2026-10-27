@@ -1,0 +1,604 @@
+{
+  "plan": "scripts/plans/m1-03-menus.json",
+  "outDir": "evidence/m1/03-menus",
+  "startedAt": "2026-10-24T16:10:52.331Z",
+  "durationMs": 275039,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_resize",
+      "name": "resize",
+      "error": false,
+      "file": "08-resize.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_navigate",
+      "name": "admin-wide-navigate",
+      "error": false,
+      "file": "09-admin-wide-navigate.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_wait_for",
+      "name": "admin-wide-wait",
+      "error": false,
+      "file": "10-admin-wide-wait.md"
+    },
+    {
+      "step": 11,
+      "tool": "browser_wait_for",
+      "name": "admin-wide-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 12,
+      "tool": "browser_snapshot",
+      "name": "admin-wide-snapshot",
+      "error": false,
+      "file": "12-admin-wide-snapshot.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_click",
+      "name": "admin-menu-user-management-open",
+      "error": false,
+      "file": "13-admin-menu-user-management-open.md"
+    },
+    {
+      "step": 14,
+      "tool": "browser_snapshot",
+      "name": "admin-menu-user-management",
+      "error": false,
+      "file": "14-admin-menu-user-management.md"
+    },
+    {
+      "step": 15,
+      "tool": "browser_press_key",
+      "name": "admin-menu-user-management-close",
+      "error": false,
+      "file": "15-admin-menu-user-management-close.md"
+    },
+    {
+      "step": 16,
+      "tool": "browser_click",
+      "name": "admin-menu-job-open",
+      "error": false,
+      "file": "16-admin-menu-job-open.md"
+    },
+    {
+      "step": 17,
+      "tool": "browser_snapshot",
+      "name": "admin-menu-job",
+      "error": false,
+      "file": "17-admin-menu-job.md"
+    },
+    {
+      "step": 18,
+      "tool": "browser_press_key",
+      "name": "admin-menu-job-close",
+      "error": false,
+      "file": "18-admin-menu-job-close.md"
+    },
+    {
+      "step": 19,
+      "tool": "browser_click",
+      "name": "admin-menu-organization-open",
+      "error": false,
+      "file": "19-admin-menu-organization-open.md"
+    },
+    {
+      "step": 20,
+      "tool": "browser_snapshot",
+      "name": "admin-menu-organization",
+      "error": false,
+      "file": "20-admin-menu-organization.md"
+    },
+    {
+      "step": 21,
+      "tool": "browser_press_key",
+      "name": "admin-menu-organization-close",
+      "error": false,
+      "file": "21-admin-menu-organization-close.md"
+    },
+    {
+      "step": 22,
+      "tool": "browser_click",
+      "name": "admin-menu-qualifications-open",
+      "error": false,
+      "file": "22-admin-menu-qualifications-open.md"
+    },
+    {
+      "step": 23,
+      "tool": "browser_snapshot",
+      "name": "admin-menu-qualifications",
+      "error": false,
+      "file": "23-admin-menu-qualifications.md"
+    },
+    {
+      "step": 24,
+      "tool": "browser_press_key",
+      "name": "admin-menu-qualifications-close",
+      "error": false,
+      "file": "24-admin-menu-qualifications-close.md"
+    },
+    {
+      "step": 25,
+      "tool": "browser_click",
+      "name": "admin-menu-configuration-open",
+      "error": false,
+      "file": "25-admin-menu-configuration-open.md"
+    },
+    {
+      "step": 26,
+      "tool": "browser_snapshot",
+      "name": "admin-menu-configuration",
+      "error": false,
+      "file": "26-admin-menu-configuration.md"
+    },
+    {
+      "step": 27,
+      "tool": "browser_press_key",
+      "name": "admin-menu-configuration-close",
+      "error": false,
+      "file": "27-admin-menu-configuration-close.md"
+    },
+    {
+      "step": 28,
+      "tool": "browser_navigate",
+      "name": "pim-wide-navigate",
+      "error": false,
+      "file": "28-pim-wide-navigate.md"
+    },
+    {
+      "step": 29,
+      "tool": "browser_wait_for",
+      "name": "pim-wide-wait",
+      "error": false,
+      "file": "29-pim-wide-wait.md"
+    },
+    {
+      "step": 30,
+      "tool": "browser_wait_for",
+      "name": "pim-wide-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 31,
+      "tool": "browser_snapshot",
+      "name": "pim-wide-snapshot",
+      "error": false,
+      "file": "31-pim-wide-snapshot.md"
+    },
+    {
+      "step": 32,
+      "tool": "browser_click",
+      "name": "pim-menu-configuration-open",
+      "error": false,
+      "file": "32-pim-menu-configuration-open.md"
+    },
+    {
+      "step": 33,
+      "tool": "browser_snapshot",
+      "name": "pim-menu-configuration",
+      "error": false,
+      "file": "33-pim-menu-configuration.md"
+    },
+    {
+      "step": 34,
+      "tool": "browser_press_key",
+      "name": "pim-menu-configuration-close",
+      "error": false,
+      "file": "34-pim-menu-configuration-close.md"
+    },
+    {
+      "step": 35,
+      "tool": "browser_click",
+      "name": "pim-menu-reports-open",
+      "error": false,
+      "file": "35-pim-menu-reports-open.md"
+    },
+    {
+      "step": 36,
+      "tool": "browser_snapshot",
+      "name": "pim-menu-reports",
+      "error": false,
+      "file": "36-pim-menu-reports.md"
+    },
+    {
+      "step": 37,
+      "tool": "browser_press_key",
+      "name": "pim-menu-reports-close",
+      "error": false,
+      "file": "37-pim-menu-reports-close.md"
+    },
+    {
+      "step": 38,
+      "tool": "browser_navigate",
+      "name": "leave-wide-navigate",
+      "error": false,
+      "file": "38-leave-wide-navigate.md"
+    },
+    {
+      "step": 39,
+      "tool": "browser_wait_for",
+      "name": "leave-wide-wait",
+      "error": false,
+      "file": "39-leave-wide-wait.md"
+    },
+    {
+      "step": 40,
+      "tool": "browser_wait_for",
+      "name": "leave-wide-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 41,
+      "tool": "browser_snapshot",
+      "name": "leave-wide-snapshot",
+      "error": false,
+      "file": "41-leave-wide-snapshot.md"
+    },
+    {
+      "step": 42,
+      "tool": "browser_click",
+      "name": "leave-menu-entitlements-open",
+      "error": false,
+      "file": "42-leave-menu-entitlements-open.md"
+    },
+    {
+      "step": 43,
+      "tool": "browser_snapshot",
+      "name": "leave-menu-entitlements",
+      "error": false,
+      "file": "43-leave-menu-entitlements.md"
+    },
+    {
+      "step": 44,
+      "tool": "browser_press_key",
+      "name": "leave-menu-entitlements-close",
+      "error": false,
+      "file": "44-leave-menu-entitlements-close.md"
+    },
+    {
+      "step": 45,
+      "tool": "browser_click",
+      "name": "leave-menu-reports-open",
+      "error": false,
+      "file": "45-leave-menu-reports-open.md"
+    },
+    {
+      "step": 46,
+      "tool": "browser_snapshot",
+      "name": "leave-menu-reports",
+      "error": false,
+      "file": "46-leave-menu-reports.md"
+    },
+    {
+      "step": 47,
+      "tool": "browser_press_key",
+      "name": "leave-menu-reports-close",
+      "error": false,
+      "file": "47-leave-menu-reports-close.md"
+    },
+    {
+      "step": 48,
+      "tool": "browser_click",
+      "name": "leave-menu-configure-open",
+      "error": false,
+      "file": "48-leave-menu-configure-open.md"
+    },
+    {
+      "step": 49,
+      "tool": "browser_snapshot",
+      "name": "leave-menu-configure",
+      "error": false,
+      "file": "49-leave-menu-configure.md"
+    },
+    {
+      "step": 50,
+      "tool": "browser_press_key",
+      "name": "leave-menu-configure-close",
+      "error": false,
+      "file": "50-leave-menu-configure-close.md"
+    },
+    {
+      "step": 51,
+      "tool": "browser_navigate",
+      "name": "time-wide-navigate",
+      "error": false,
+      "file": "51-time-wide-navigate.md"
+    },
+    {
+      "step": 52,
+      "tool": "browser_wait_for",
+      "name": "time-wide-wait",
+      "error": false,
+      "file": "52-time-wide-wait.md"
+    },
+    {
+      "step": 53,
+      "tool": "browser_wait_for",
+      "name": "time-wide-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 54,
+      "tool": "browser_snapshot",
+      "name": "time-wide-snapshot",
+      "error": false,
+      "file": "54-time-wide-snapshot.md"
+    },
+    {
+      "step": 55,
+      "tool": "browser_click",
+      "name": "time-menu-timesheets-open",
+      "error": false,
+      "file": "55-time-menu-timesheets-open.md"
+    },
+    {
+      "step": 56,
+      "tool": "browser_snapshot",
+      "name": "time-menu-timesheets",
+      "error": false,
+      "file": "56-time-menu-timesheets.md"
+    },
+    {
+      "step": 57,
+      "tool": "browser_press_key",
+      "name": "time-menu-timesheets-close",
+      "error": false,
+      "file": "57-time-menu-timesheets-close.md"
+    },
+    {
+      "step": 58,
+      "tool": "browser_click",
+      "name": "time-menu-attendance-open",
+      "error": false,
+      "file": "58-time-menu-attendance-open.md"
+    },
+    {
+      "step": 59,
+      "tool": "browser_snapshot",
+      "name": "time-menu-attendance",
+      "error": false,
+      "file": "59-time-menu-attendance.md"
+    },
+    {
+      "step": 60,
+      "tool": "browser_press_key",
+      "name": "time-menu-attendance-close",
+      "error": false,
+      "file": "60-time-menu-attendance-close.md"
+    },
+    {
+      "step": 61,
+      "tool": "browser_click",
+      "name": "time-menu-reports-open",
+      "error": false,
+      "file": "61-time-menu-reports-open.md"
+    },
+    {
+      "step": 62,
+      "tool": "browser_snapshot",
+      "name": "time-menu-reports",
+      "error": false,
+      "file": "62-time-menu-reports.md"
+    },
+    {
+      "step": 63,
+      "tool": "browser_press_key",
+      "name": "time-menu-reports-close",
+      "error": false,
+      "file": "63-time-menu-reports-close.md"
+    },
+    {
+      "step": 64,
+      "tool": "browser_click",
+      "name": "time-menu-project-info-open",
+      "error": false,
+      "file": "64-time-menu-project-info-open.md"
+    },
+    {
+      "step": 65,
+      "tool": "browser_snapshot",
+      "name": "time-menu-project-info",
+      "error": false,
+      "file": "65-time-menu-project-info.md"
+    },
+    {
+      "step": 66,
+      "tool": "browser_press_key",
+      "name": "time-menu-project-info-close",
+      "error": false,
+      "file": "66-time-menu-project-info-close.md"
+    },
+    {
+      "step": 67,
+      "tool": "browser_navigate",
+      "name": "performance-wide-navigate",
+      "error": false,
+      "file": "67-performance-wide-navigate.md"
+    },
+    {
+      "step": 68,
+      "tool": "browser_wait_for",
+      "name": "performance-wide-wait",
+      "error": false,
+      "file": "68-performance-wide-wait.md"
+    },
+    {
+      "step": 69,
+      "tool": "browser_wait_for",
+      "name": "performance-wide-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 70,
+      "tool": "browser_snapshot",
+      "name": "performance-wide-snapshot",
+      "error": false,
+      "file": "70-performance-wide-snapshot.md"
+    },
+    {
+      "step": 71,
+      "tool": "browser_click",
+      "name": "performance-menu-configure-open",
+      "error": false,
+      "file": "71-performance-menu-configure-open.md"
+    },
+    {
+      "step": 72,
+      "tool": "browser_snapshot",
+      "name": "performance-menu-configure",
+      "error": false,
+      "file": "72-performance-menu-configure.md"
+    },
+    {
+      "step": 73,
+      "tool": "browser_press_key",
+      "name": "performance-menu-configure-close",
+      "error": false,
+      "file": "73-performance-menu-configure-close.md"
+    },
+    {
+      "step": 74,
+      "tool": "browser_click",
+      "name": "performance-menu-manage-reviews-open",
+      "error": false,
+      "file": "74-performance-menu-manage-reviews-open.md"
+    },
+    {
+      "step": 75,
+      "tool": "browser_snapshot",
+      "name": "performance-menu-manage-reviews",
+      "error": false,
+      "file": "75-performance-menu-manage-reviews.md"
+    },
+    {
+      "step": 76,
+      "tool": "browser_press_key",
+      "name": "performance-menu-manage-reviews-close",
+      "error": false,
+      "file": "76-performance-menu-manage-reviews-close.md"
+    },
+    {
+      "step": 77,
+      "tool": "browser_navigate",
+      "name": "claim-wide-navigate",
+      "error": false,
+      "file": "77-claim-wide-navigate.md"
+    },
+    {
+      "step": 78,
+      "tool": "browser_wait_for",
+      "name": "claim-wide-wait",
+      "error": false,
+      "file": "78-claim-wide-wait.md"
+    },
+    {
+      "step": 79,
+      "tool": "browser_wait_for",
+      "name": "claim-wide-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 80,
+      "tool": "browser_snapshot",
+      "name": "claim-wide-snapshot",
+      "error": false,
+      "file": "80-claim-wide-snapshot.md"
+    },
+    {
+      "step": 81,
+      "tool": "browser_click",
+      "name": "claim-menu-configuration-open",
+      "error": false,
+      "file": "81-claim-menu-configuration-open.md"
+    },
+    {
+      "step": 82,
+      "tool": "browser_snapshot",
+      "name": "claim-menu-configuration",
+      "error": false,
+      "file": "82-claim-menu-configuration.md"
+    },
+    {
+      "step": 83,
+      "tool": "browser_press_key",
+      "name": "claim-menu-configuration-close",
+      "error": false,
+      "file": "83-claim-menu-configuration-close.md"
+    },
+    {
+      "step": 84,
+      "tool": "browser_click",
+      "name": "user-dropdown-open",
+      "error": false,
+      "file": "84-user-dropdown-open.md"
+    },
+    {
+      "step": 85,
+      "tool": "browser_snapshot",
+      "name": "user-dropdown",
+      "error": false,
+      "file": "85-user-dropdown.md"
+    }
+  ]
+}

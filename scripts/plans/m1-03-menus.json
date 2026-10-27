@@ -1,0 +1,444 @@
+[
+ {
+  "macro": "login"
+ },
+ {
+  "tool": "browser_resize",
+  "args": {
+   "width": 1920,
+   "height": 1080
+  },
+  "name": "resize"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewAdminModule",
+  "waitText": "User Management",
+  "settle": 2,
+  "name": "admin-wide"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "User Management menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"User Management\""
+  },
+  "name": "admin-menu-user-management-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "admin-menu-user-management"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "admin-menu-user-management-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Job menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Job\""
+  },
+  "name": "admin-menu-job-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "admin-menu-job"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "admin-menu-job-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Organization menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Organization\""
+  },
+  "name": "admin-menu-organization-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "admin-menu-organization"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "admin-menu-organization-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Qualifications menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Qualifications\""
+  },
+  "name": "admin-menu-qualifications-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "admin-menu-qualifications"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "admin-menu-qualifications-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Configuration menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Configuration\""
+  },
+  "name": "admin-menu-configuration-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "admin-menu-configuration"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "admin-menu-configuration-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/viewPimModule",
+  "waitText": "Configuration",
+  "settle": 2,
+  "name": "pim-wide"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Configuration menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Configuration\""
+  },
+  "name": "pim-menu-configuration-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "pim-menu-configuration"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-menu-configuration-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Reports menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Reports\""
+  },
+  "name": "pim-menu-reports-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "pim-menu-reports"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-menu-reports-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/leave/viewLeaveModule",
+  "waitText": "Entitlements",
+  "settle": 2,
+  "name": "leave-wide"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Entitlements menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Entitlements\""
+  },
+  "name": "leave-menu-entitlements-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "leave-menu-entitlements"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "leave-menu-entitlements-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Reports menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Reports\""
+  },
+  "name": "leave-menu-reports-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "leave-menu-reports"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "leave-menu-reports-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Configure menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Configure\""
+  },
+  "name": "leave-menu-configure-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "leave-menu-configure"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "leave-menu-configure-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/time/viewTimeModule",
+  "waitText": "Timesheets",
+  "settle": 2,
+  "name": "time-wide"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Timesheets menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Timesheets\""
+  },
+  "name": "time-menu-timesheets-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "time-menu-timesheets"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "time-menu-timesheets-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Attendance menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Attendance\""
+  },
+  "name": "time-menu-attendance-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "time-menu-attendance"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "time-menu-attendance-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Reports menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Reports\""
+  },
+  "name": "time-menu-reports-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "time-menu-reports"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "time-menu-reports-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Project Info menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Project Info\""
+  },
+  "name": "time-menu-project-info-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "time-menu-project-info"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "time-menu-project-info-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/performance/viewPerformanceModule",
+  "waitText": "Configure",
+  "settle": 2,
+  "name": "performance-wide"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Configure menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Configure\""
+  },
+  "name": "performance-menu-configure-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "performance-menu-configure"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "performance-menu-configure-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Manage Reviews menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Manage Reviews\""
+  },
+  "name": "performance-menu-manage-reviews-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "performance-menu-manage-reviews"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "performance-menu-manage-reviews-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/claim/viewClaimModule",
+  "waitText": "Configuration",
+  "settle": 2,
+  "name": "claim-wide"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Configuration menu",
+   "target": "nav[aria-label=\"Topbar Menu\"] >> text=\"Configuration\""
+  },
+  "name": "claim-menu-configuration-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "nav[aria-label=\"Topbar Menu\"]"
+  },
+  "name": "claim-menu-configuration"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "claim-menu-configuration-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "User dropdown",
+   "target": ".oxd-userdropdown-tab"
+  },
+  "name": "user-dropdown-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-userdropdown"
+  },
+  "name": "user-dropdown"
+ }
+]

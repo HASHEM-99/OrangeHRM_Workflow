@@ -1,0 +1,16 @@
+captured: 2026-10-24T13:52:44Z
+v26.4.0
+11.17.0
+2.1.278 (Claude Code)
+git version 2.47.0.windows.2
+java version "21.0.3" 2024-04-16 LTS
+IntelliJ: IntelliJ IDEA Community Edition 2024.3
+Chrome: present
+Edge: present
+ms-playwright cache: b chromium-1228 chromium_headless_shell-1228 ffmpeg-1011 firefox-1532 webkit-2311 winldd-1007 
+python: not installed
+
+curl https://api.orangehrm.com/ ->
+421
+curl https://opensource-demo.orangehrmlive.com/ ->
+302 -> https://opensource-demo.orangehrmlive.com/web/index.php/auth/login

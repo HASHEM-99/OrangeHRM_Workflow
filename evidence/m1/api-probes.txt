@@ -1,0 +1,12 @@
+captured: 2026-10-24T16:02:15Z — unauthenticated GET/HEAD only
+GET https://api.orangehrm.com/ -> 421
+GET https://api.orangehrm.com/docs -> 421
+GET https://www.orangehrmlive.com/api-docs -> 421
+421 body excerpt: does not match the Server Name Indication (SNI) in use for this connection.
+GET https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/core/public/version -> {"data":{"version":"2.8.0"},"meta":[],"rels":[]}
+GET https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/pim/employees (no session) -> {"error":{"status":401,"message":"Session expired"}}
+GET https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/ -> 404
+login footer: OrangeHRM OS 5.9
+session cookie attributes: Set-Cookie: orangehrm=<REDACTED>; path=/web; secure; HttpOnly; SameSite=Lax
+OAuthServer grants @v5.9 (github raw): new AuthCodeGrant new RefreshTokenGrant 
+legacy v1 doc:  "title": "OrangeHRM Open Source : REST api docs",  "url": "https://{your-orangehrm-host}/api/v1",  "url": "https://apidocjs.com", 

@@ -1,0 +1,254 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/buzz/viewBuzz
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f12e3]:
+  - generic:
+    - complementary [ref=f12e4]:
+      - navigation "Sidepanel" [ref=f12e5]:
+        - generic [ref=f12e6]:
+          - link [ref=f12e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f12e9]
+          - text: 
+        - generic [ref=f12e10]:
+          - generic [ref=f12e11]:
+            - generic [ref=f12e12]:
+              - textbox "Search" [ref=f12e15]
+              - button "" [ref=f12e16] [cursor=pointer]
+            - separator [ref=f12e18]
+          - list [ref=f12e19]:
+            - listitem [ref=f12e20]:
+              - link "Admin" [ref=f12e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f12e25]:
+              - link "PIM" [ref=f12e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f12e41]:
+              - link "Leave" [ref=f12e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f12e46]:
+              - link "Time" [ref=f12e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f12e54]:
+              - link "Recruitment" [ref=f12e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f12e62]:
+              - link "My Info" [ref=f12e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f12e70]:
+              - link "Performance" [ref=f12e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f12e80]:
+              - link "Dashboard" [ref=f12e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f12e85]:
+              - link "Directory" [ref=f12e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f12e90]:
+              - link "Maintenance" [ref=f12e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f12e96]:
+              - link "Claim" [ref=f12e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f12e105]:
+              - link "Buzz" [ref=f12e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f12e110]:
+      - generic [ref=f12e111]:
+        - generic [ref=f12e112]:
+          - text: 
+          - heading "Buzz" [level=6] [ref=f12e114]
+        - link [ref=f12e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f12e117] [cursor=pointer]
+        - list [ref=f12e123]:
+          - listitem [ref=f12e124]:
+            - generic [ref=f12e125] [cursor=pointer]:
+              - img "profile picture" [ref=f12e126]
+              - paragraph [ref=f12e127]: manda user
+              - generic [ref=f12e128]: 
+      - navigation "Topbar Menu" [ref=f12e130]:
+        - list [ref=f12e131]:
+          - button "" [ref=f12e133] [cursor=pointer]
+  - generic [ref=f12e135]:
+    - generic [ref=f12e137]:
+      - generic [ref=f12e139]:
+        - paragraph [ref=f12e140]: Buzz Newsfeed
+        - generic [ref=f12e141]:
+          - generic [ref=f12e142]:
+            - img "profile picture" [ref=f12e144]
+            - generic [ref=f12e147]:
+              - textbox "What's on your mind?" [ref=f12e148]
+              - button "Post" [ref=f12e150] [cursor=pointer]
+          - separator [ref=f12e151]
+          - generic [ref=f12e152]:
+            - button "Share Photos" [ref=f12e153] [cursor=pointer]
+            - button "Share Video" [ref=f12e155] [cursor=pointer]
+        - generic [ref=f12e157]:
+          - button " Most Recent Posts" [ref=f12e158] [cursor=pointer]:
+            - generic [ref=f12e159]: 
+            - text: Most Recent Posts
+          - button " Most Liked Posts" [ref=f12e160] [cursor=pointer]:
+            - generic [ref=f12e161]: 
+            - text: Most Liked Posts
+          - button " Most Commented Posts" [ref=f12e162] [cursor=pointer]:
+            - generic [ref=f12e163]: 
+            - text: Most Commented Posts
+        - generic [ref=f12e164]:
+          - generic [ref=f12e166]:
+            - generic [ref=f12e167]:
+              - generic [ref=f12e168]:
+                - generic [ref=f12e169]:
+                  - img "profile picture" [ref=f12e171]
+                  - generic [ref=f12e172]:
+                    - paragraph [ref=f12e173]: manda akhil user
+                    - paragraph [ref=f12e174]: 2020-08-10 05:38 AM
+                - listitem [ref=f12e176]:
+                  - button "" [ref=f12e177] [cursor=pointer]
+              - separator [ref=f12e179]
+            - paragraph [ref=f12e182]: "Hi All; Linda has been blessed with a baby boy! Linda: With love, we welcome your dear new baby to this world. Congratulations!"
+            - generic [ref=f12e183]:
+              - generic [ref=f12e184]:
+                - img [ref=f12e186] [cursor=pointer]
+                - button "" [ref=f12e211] [cursor=pointer]
+                - button "" [ref=f12e213] [cursor=pointer]
+              - generic [ref=f12e215]:
+                - generic [ref=f12e216]:
+                  - generic [ref=f12e217]: 
+                  - paragraph [ref=f12e218]: 0 Likes
+                - generic [ref=f12e219]:
+                  - paragraph [ref=f12e220] [cursor=pointer]: 0 Comments
+                  - text: ‚
+                  - paragraph [ref=f12e221]: 0 Shares
+          - generic [ref=f12e223]:
+            - generic [ref=f12e224]:
+              - generic [ref=f12e225]:
+                - generic [ref=f12e226]:
+                  - img "profile picture" [ref=f12e228]
+                  - generic [ref=f12e229]:
+                    - paragraph [ref=f12e230]: Sania Shaheen
+                    - paragraph [ref=f12e231]: 2020-08-10 05:38 AM
+                - listitem [ref=f12e233]:
+                  - button "" [ref=f12e234] [cursor=pointer]
+              - separator [ref=f12e236]
+            - generic [ref=f12e238]:
+              - paragraph [ref=f12e239]: "World Championship: What makes the perfect snooker player? Mark Selby: Robertson has one of the best techniques in the game. It is very, very straight and he fully commits to every single shot he plays. John Higgins: Every shot is repetitive. He always keeps the same technique and cues through the ball bang straight. Barry Hawkins: Robertson is textbook with his grip and has a ramrod solid cue action, delivering it in a straight line. Honourable mentions: Shaun Murphy, Ding Junhui, Jack Lisowski."
+              - paragraph [ref=f12e240] [cursor=pointer]: Read More
+            - generic [ref=f12e241]:
+              - generic [ref=f12e242]:
+                - img [ref=f12e244] [cursor=pointer]
+                - button "" [ref=f12e247] [cursor=pointer]
+                - button "" [ref=f12e249] [cursor=pointer]
+              - generic [ref=f12e251]:
+                - generic [ref=f12e252]:
+                  - generic [ref=f12e253]: 
+                  - paragraph [ref=f12e254] [cursor=pointer]: 1 Like
+                - generic [ref=f12e255]:
+                  - paragraph [ref=f12e256] [cursor=pointer]: 0 Comments
+                  - text: ‚
+                  - paragraph [ref=f12e257]: 0 Shares
+          - generic [ref=f12e259]:
+            - generic [ref=f12e260]:
+              - generic [ref=f12e261]:
+                - generic [ref=f12e262]:
+                  - img "profile picture" [ref=f12e264]
+                  - generic [ref=f12e265]:
+                    - paragraph [ref=f12e266]: Rebecca Harmony
+                    - paragraph [ref=f12e267]: 2020-08-10 05:34 AM
+                - listitem [ref=f12e269]:
+                  - button "" [ref=f12e270] [cursor=pointer]
+              - separator [ref=f12e272]
+            - generic [ref=f12e274]:
+              - paragraph [ref=f12e275]: Throwback Thursdays!!
+              - generic [ref=f12e278] [cursor=pointer]
+            - generic [ref=f12e280]:
+              - generic [ref=f12e281]:
+                - img [ref=f12e283] [cursor=pointer]
+                - button "" [ref=f12e308] [cursor=pointer]
+                - button "" [ref=f12e310] [cursor=pointer]
+              - generic [ref=f12e312]:
+                - generic [ref=f12e313]:
+                  - generic [ref=f12e314]: 
+                  - paragraph [ref=f12e315]: 0 Likes
+                - generic [ref=f12e316]:
+                  - paragraph [ref=f12e317] [cursor=pointer]: 0 Comments
+                  - text: ‚
+                  - paragraph [ref=f12e318]: 0 Shares
+          - generic [ref=f12e320]:
+            - generic [ref=f12e321]:
+              - generic [ref=f12e322]:
+                - generic [ref=f12e323]:
+                  - img "profile picture" [ref=f12e325]
+                  - generic [ref=f12e326]:
+                    - paragraph [ref=f12e327]: Russel Hamilton
+                    - paragraph [ref=f12e328]: 2020-08-10 05:33 AM
+                - listitem [ref=f12e330]:
+                  - button "" [ref=f12e331] [cursor=pointer]
+              - separator [ref=f12e333]
+            - paragraph [ref=f12e336]: Live SIMPLY Dream BIG Be GREATFULL Give LOVE Laugh LOT.......
+            - generic [ref=f12e337]:
+              - generic [ref=f12e338]:
+                - img [ref=f12e340] [cursor=pointer]
+                - button "" [ref=f12e365] [cursor=pointer]
+                - button "" [ref=f12e367] [cursor=pointer]
+              - generic [ref=f12e369]:
+                - generic [ref=f12e370]:
+                  - generic [ref=f12e371]: 
+                  - paragraph [ref=f12e372] [cursor=pointer]: 2 Likes
+                - generic [ref=f12e373]:
+                  - paragraph [ref=f12e374] [cursor=pointer]: 0 Comments
+                  - text: ‚
+                  - paragraph [ref=f12e375]: 0 Shares
+      - generic [ref=f12e377]:
+        - paragraph [ref=f12e378]: Upcoming Anniversaries
+        - generic [ref=f12e379]:
+          - generic [ref=f12e380]:
+            - generic [ref=f12e381]:
+              - img "profile picture" [ref=f12e383]
+              - generic [ref=f12e384]:
+                - paragraph [ref=f12e385]: Peter Anderson
+                - paragraph [ref=f12e386]: Chief Financial Officer
+            - generic [ref=f12e387]:
+              - img "year celebration" [ref=f12e388]
+              - generic [ref=f12e389]:
+                - paragraph [ref=f12e390]: "35"
+                - paragraph [ref=f12e391]: Years
+                - paragraph [ref=f12e392]: Nov 13
+          - generic [ref=f12e393]:
+            - generic [ref=f12e394]:
+              - img "profile picture" [ref=f12e396]
+              - generic [ref=f12e397]:
+                - paragraph [ref=f12e398]: Sania Shaheen
+                - paragraph [ref=f12e399]: Customer Success Manager
+            - generic [ref=f12e400]:
+              - img "year celebration" [ref=f12e401]
+              - generic [ref=f12e402]:
+                - paragraph [ref=f12e403]: "11"
+                - paragraph [ref=f12e404]: Years
+                - paragraph [ref=f12e405]: Oct 27
+          - generic [ref=f12e406]:
+            - generic [ref=f12e407]:
+              - img "profile picture" [ref=f12e409]
+              - generic [ref=f12e410]:
+                - paragraph [ref=f12e411]: Sara Tencrady
+                - paragraph [ref=f12e412]: Payroll Administrator
+            - generic [ref=f12e413]:
+              - img "year celebration" [ref=f12e414]
+              - generic [ref=f12e415]:
+                - paragraph [ref=f12e416]: "11"
+                - paragraph [ref=f12e417]: Years
+                - paragraph [ref=f12e418]: Oct 29
+    - generic [ref=f12e419]:
+      - paragraph [ref=f12e420]: OrangeHRM OS 5.9
+      - paragraph [ref=f12e421]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f12e422] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```
