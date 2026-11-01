@@ -1,0 +1,39 @@
+{
+  "_source": "m2-deep-exploration/evidence/04-api-gets (probe subunits), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/subunits",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": 1,
+          "name": "OrangeHRM",
+          "unitId": "",
+          "description": "",
+          "level": 0,
+          "left": 1,
+          "right": 32
+        },
+        {
+          "id": 2,
+          "name": "Administration",
+          "unitId": "100",
+          "description": "IVS",
+          "level": 1,
+          "left": 2,
+          "right": 3
+        }
+      ],
+      "meta": [],
+      "rels": [],
+      "_note": "data trimmed to 2 records for the example"
+    }
+  }
+}

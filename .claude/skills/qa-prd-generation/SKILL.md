@@ -13,28 +13,45 @@ Turn verified knowledge of the application into requirements that test design ca
 ## Required inputs
 | Input | Location | Required state |
 |---|---|---|
-| Application inventory | `docs/application-inventory.md` | Complete, self-reviewed |
-| Exploration evidence | `evidence/m1/` | Present, redacted |
+| Application inventory | `m1-exploration-prd/docs/application-inventory.md` | Complete, self-reviewed |
+| Exploration evidence | `m1-exploration-prd/evidence/` | Present, redacted |
 | Official documentation findings | URLs cited in the inventory | Fetched, not remembered |
-| Writing rules | `references/writing-rules.md` (this skill) | **Mandatory** |
-| Decisions and open items | `docs/logs/decision-log.md` | Read |
+| Writing rules | "Writing rules" section below (this skill) | **Mandatory** |
+| Decisions and open items | `project/logs/decision-log.md` | Read |
 
-On a `revise` run, also read the reviewer's comments in `docs/logs/review-log.md`, and keep every decision the reviewer has already made.
+On a `revise` run, also read the reviewer's comments in `project/logs/review-log.md`, and keep every decision the reviewer has already made.
 
 ## Expected outputs
 | Output | Location |
 |---|---|
-| PRD | `docs/PRD.md` |
-| Initial traceability matrix | `docs/requirements-traceability.md` |
-| Proposed test scope (UI and API) | `docs/test-scope-proposal.md` |
+| PRD | `m1-exploration-prd/docs/PRD.md` |
+| Initial traceability matrix | `m1-exploration-prd/docs/requirements-traceability.md` |
+| Proposed test scope (UI and API) | `m1-exploration-prd/docs/test-scope-proposal.md` |
 
 ## Writing rules
-Read and follow `references/writing-rules.md` (the reviewer's rules, verbatim) for every document this skill writes. In short:
-- Write like an experienced QA engineer: plain, specific, and useful to developers, testers, and product owners.
-- No generic intros, recap paragraphs, closing summaries, or corporate polish.
-- Use paragraphs, tables, or lists as the content needs. Don't default to long bullet lists.
-- Never invent features, rules, flows, or expected results.
-- Keep confirmed findings, assumptions, open questions, and unverified behavior visibly apart.
+These are the reviewer's rules (2026-10-24), verbatim. They apply to every document this skill writes. The original is saved in `m1-exploration-prd/prompts/01-prd-writing-rules.md`.
+
+> Write in clear, natural, professional English, as an experienced QA engineer would.
+>
+> Keep the writing practical, specific, and easy for developers, testers, and product owners to understand.
+>
+> Avoid generic AI-style introductions, repetitive summaries, unnecessary conclusions, and overly polished corporate language.
+>
+> Do not force every section into long bullet lists. Use paragraphs, tables, or lists only when they improve readability.
+>
+> Base all findings and requirements on actual application behavior, available evidence, and provided documentation.
+>
+> Never invent features, business rules, user flows, or expected results.
+>
+> Clearly distinguish confirmed findings from assumptions, open questions, and unverified behavior.
+>
+> Use realistic examples and precise terminology relevant to the application.
+>
+> Keep the level of detail appropriate for the task. Avoid unnecessary verbosity.
+>
+> Review the final document for clarity, consistency, repetition, and unsupported claims before saving it.
+>
+> Prioritize accuracy and useful QA insights over making the document look impressive.
 
 ## Requirement conventions
 - **IDs:**
@@ -67,13 +84,13 @@ Read and follow `references/writing-rules.md` (the reviewer's rules, verbatim) f
 ## Instructions
 1. Read the inputs. List the gaps before writing.
 2. Draft the requirements from evidence. Each requirement points to an inventory row, an evidence file, or an official URL.
-3. Draft `docs/requirements-traceability.md`. Columns: Req ID, Area, Summary, Source status, Evidence, Proposed in scope (UI/API/No), Test cases (filled in M3), Status.
-4. Draft `docs/test-scope-proposal.md`:
+3. Draft `m1-exploration-prd/docs/requirements-traceability.md`. Columns: Req ID, Area, Summary, Source status, Evidence, Proposed in scope (UI/API/No), Test cases (filled in M3), Status.
+4. Draft `m1-exploration-prd/docs/test-scope-proposal.md`:
    - UI scope and API scope by area, each item In or Out with a reason
    - test types per area, data strategy, and risks
    - **items the reviewer must decide**
 5. **Self-review pass.** Re-read every document against the writing rules and the checklist below. Remove repetition and any claim without a source. Write down what you removed or downgraded.
-6. Update `docs/progress.md` and the logs. Report using the six-item milestone format, then STOP.
+6. Update `project/progress.md` and the logs. Report using the six-item milestone format, then STOP.
 
 ## Quality checklist
 - [ ] Every REQ/BR/NFR has a source status and evidence or a URL

@@ -1,0 +1,22 @@
+{
+  "_source": "m2-deep-exploration/evidence/04-api-gets (probe localization), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/localization",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "language": "en_US",
+        "dateFormat": "Y-d-m"
+      },
+      "meta": [],
+      "rels": []
+    }
+  }
+}

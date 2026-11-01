@@ -26,10 +26,10 @@ It's project-independent. Wherever it says "the project's instructions", read th
 | Input | Typical location | Required state |
 |---|---|---|
 | Project URL (application under test, and the API base URL if API calls support the UI tests) | Project instructions | Known and reachable |
-| PRD | e.g. `docs/PRD.md` | Reviewed or approved |
-| Exploration findings | e.g. `docs/exploration-findings.md` | Reviewed or approved |
-| Test design CSV | e.g. `test-data/test-cases.csv` | Approved, with `Priority`, `Valid in Scope`, `Needs Automation` and a way to tell API cases apart |
-| Test data strategy | e.g. `docs/test-data-plan.md` | Approved items only |
+| PRD | e.g. `m1-exploration-prd/docs/PRD.md` | Reviewed or approved |
+| Exploration findings | e.g. `m2-deep-exploration/docs/exploration-findings.md` | Reviewed or approved |
+| Test design CSV | e.g. `m3-test-design/test-data/test-cases.csv` | Approved, with `Priority`, `Valid in Scope`, `Needs Automation` and a way to tell API cases apart |
+| Test data strategy | e.g. `m3-test-design/docs/test-data-plan.md` | Approved items only |
 | Project configuration and rules | `CLAUDE.md`, `.env.example`, any `package.json` / `playwright.config.*`, decision log | Read before planning |
 | Previous execution results (if any) | e.g. manual results CSV, defect list | For comparison only; never copied as automation results |
 
@@ -44,11 +44,11 @@ It's project-independent. Wherever it says "the project's instructions", read th
 |---|---|
 | Selection summary, plus the script that produced it | `docs/automation-selection.md`, `scripts/…/select-cases.*` |
 | Automation plan | `docs/automation-plan.md` |
-| Automation code | `tests/` (specs, page objects, fixtures, support, data), `playwright.config.ts`, `tsconfig.json` |
+| Automation code | `m5-automation/automation/` (specs, page objects, fixtures, support, data), `playwright.config.ts`, `tsconfig.json` |
 | Run output | `test-results/<runId>/`, `playwright-report/<runId>/` (raw, git-ignored), JSON results |
 | Failure handoff (one per run with failures) | `reports/automation/<runId>/failure-handoff.md` |
-| Results CSV | `reports/automation-results.csv` |
-| HTML execution report | `reports/automation-execution.html`, through `generate-qa-report` where suitable |
+| Results CSV | `m5-automation/reports/automation-results.csv` |
+| HTML execution report | `m5-automation/reports/automation-execution.html`, through `generate-qa-report` where suitable |
 | Traceability | The project's traceability matrix, plus automation columns |
 
 ## Approval gates
@@ -132,7 +132,7 @@ Write the plan. Then stop at G2.
 
 ```
 playwright.config.ts   baseURL from env, projects, reporters, trace/screenshot policy, per-run output folders
-tests/
+m5-automation/automation/
   setup/               authentication (saved session state, git-ignored)
   fixtures/            page objects, API helpers, run id, created-record tracker, cleanup
   pages/               one page object per screen or major component
@@ -205,7 +205,7 @@ Execution uses Claude Code as the agent, IntelliJ IDEA as the development and ex
 ### 6. Implement (`implement`, after G2)
 
 - Write page objects first, then fixtures, then specs, one feature at a time.
-- Keep test data in `tests/data/` or builders. Assertions use the CSV's expected results exactly; **don't soften them** for automation.
+- Keep test data in `m5-automation/automation/data/` or builders. Assertions use the CSV's expected results exactly; **don't soften them** for automation.
 - **If an expected result is marked "Needs confirmation"** or similar:
   - don't invent a value
   - either record the observed value as an annotation (`test.info().annotations`) without asserting it, or ask the reviewer
@@ -260,7 +260,7 @@ For every Failed or Blocked test, write an entry in `failure-handoff.md` for thi
 
 ### 9. Report (`report`)
 
-Produce `reports/automation-execution.html`. Generate it again after a healing session, so it reflects the healing log. It must show:
+Produce `m5-automation/reports/automation-execution.html`. Generate it again after a healing session, so it reflects the healing log. It must show:
 - the project, environment (URL, browser, versions) and execution date and time (UTC)
 - the total selected cases, and counts of Passed, Failed, Skipped and Blocked (and Not Executed if any)
 - per case: ID, title, status, expected result, actual result, failure details, evidence links (screenshots, traces, logs)
@@ -281,7 +281,7 @@ Produce `reports/automation-execution.html`. Generate it again after a healing s
 - If the wrapper replaces text, make it write a manifest proving the result lines weren't altered.
 - If the reporting skill isn't available or isn't suitable, generate a self-contained HTML page with the same content and say why.
 
-Also export `reports/automation-results.csv` (one row per selected case) from the same JSON and healing log, so the report and the CSV can't disagree.
+Also export `m5-automation/reports/automation-results.csv` (one row per selected case) from the same JSON and healing log, so the report and the CSV can't disagree.
 
 ### 10. Traceability and quality review (`verify`)
 

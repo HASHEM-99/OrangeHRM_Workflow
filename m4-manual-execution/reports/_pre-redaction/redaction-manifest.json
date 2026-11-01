@@ -1,0 +1,58 @@
+{
+ "at": "2026-10-31T13:00:36.725Z",
+ "approval": "R5.1 (reviewer): redacted copies used in the M4 reports; originals kept",
+ "substitutions": [
+  [
+   "TC-AUTH-002_admin-logs-out_PASS.png",
+   "TC-AUTH-002_admin-logs-out_PASS.redacted.png"
+  ]
+ ],
+ "logs_modified": false,
+ "files": [
+  {
+   "file": "m4-manual-execution/reports/20261029-233547_Admin-M4-Valid-Cases.md",
+   "changed": true,
+   "references_swapped": 1,
+   "sha256_before": "89a3eda61f00ec1ceac4f96b4380cbca8e7f7b952c2846fd7171db6eddb21416",
+   "sha256_after": "dbbff508b2b91e85502ef6e24e086777fb20771c97284be1fcf72eefb3d170d4",
+   "backup": "m4-manual-execution/reports/_pre-redaction/20261029-233547_Admin-M4-Valid-Cases.md"
+  },
+  {
+   "file": "m4-manual-execution/reports/20261029-233547_Admin-M4-Valid-Cases.html",
+   "changed": true,
+   "references_swapped": 1,
+   "sha256_before": "ed950aef30b95eac699d08c8c80bc5e845fc220fbedbb8c0ad87850c9db73c88",
+   "sha256_after": "e8545ed877e9450d78b854108f16311f6a2b0bbda9b427e7c4303a22f370c17a",
+   "backup": "m4-manual-execution/reports/_pre-redaction/20261029-233547_Admin-M4-Valid-Cases.html"
+  },
+  {
+   "file": "m4-manual-execution/reports/20261029-233547_Admin-M4-Valid-Cases_TimeBreakdown.html",
+   "changed": false
+  },
+  {
+   "file": "m4-manual-execution/reports/aborted-20261029-231216_Admin-M4-Valid-Cases.md",
+   "changed": true,
+   "references_swapped": 1,
+   "sha256_before": "3e6a8ed54580e9b44ae918c4319917adfcdf546019d1df63de79253ed20abcdf",
+   "sha256_after": "ff027a01c0b387285a2e78314a4a97dce11a739914e8dcde1480ee9ecd6310aa",
+   "backup": "m4-manual-execution/reports/_pre-redaction/aborted-20261029-231216_Admin-M4-Valid-Cases.md"
+  },
+  {
+   "file": "m4-manual-execution/reports/aborted-20261029-232000_Admin-M4-Valid-Cases.md",
+   "changed": true,
+   "references_swapped": 1,
+   "sha256_before": "2d918e6fcef3175fb5ce261d9d9387dbfa733e6ff76d20301b324f0c8d25b64a",
+   "sha256_after": "15e925504cb8beeb70468acedbee47577c48bd6e17c06c6a6e252e441386f305",
+   "backup": "m4-manual-execution/reports/_pre-redaction/aborted-20261029-232000_Admin-M4-Valid-Cases.md"
+  },
+  {
+   "file": "m4-manual-execution/reports/dryrun-20261029-221550_Admin-M4-Valid-Cases.md",
+   "changed": true,
+   "references_swapped": 1,
+   "sha256_before": "7f69509acf963eca4b2c097b9a0781ca2c0e049d981ee26c53218989e70636e8",
+   "sha256_after": "ef2b1932f3be201fc1715b15b4f12abf592beee438c938a412939c9b3528ba09",
+   "backup": "m4-manual-execution/reports/_pre-redaction/dryrun-20261029-221550_Admin-M4-Valid-Cases.md"
+  }
+ ],
+ "note": "The run logs still reference the original screenshot path (the logs are the unchanged source of truth). The original image is kept unchanged and git-ignored."
+}

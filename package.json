@@ -2,7 +2,7 @@
   "name": "orangehrm-admin-qa",
   "version": "0.1.0",
   "private": true,
-  "description": "M5 Playwright UI automation for the OrangeHRM Admin module (see docs/m5-automation-plan.md)",
+  "description": "M5 Playwright UI automation for the OrangeHRM Admin module (see m5-automation/docs/m5-automation-plan.md)",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "list": "playwright test --list"

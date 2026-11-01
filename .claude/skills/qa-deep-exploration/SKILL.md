@@ -13,9 +13,9 @@ Turn the approved scope into verified knowledge that test design (M3) can rely o
 ## Required inputs
 | Input | Location | Required state |
 |---|---|---|
-| Approval to start M2 + scope decision | `docs/logs/review-log.md`, `docs/logs/decision-log.md` | Logged (for this project: D-019 Admin-only, D-020 no data changes) |
-| PRD and inventory | `docs/PRD.md`, `docs/application-inventory.md` | M1 versions |
-| Playwright MCP | `.mcp.json`; tools loaded in the session, or `scripts/mcp-run.mjs` | Verified |
+| Approval to start M2 + scope decision | `project/logs/review-log.md`, `project/logs/decision-log.md` | Logged (for this project: D-019 Admin-only, D-020 no data changes) |
+| PRD and inventory | `m1-exploration-prd/docs/PRD.md`, `m1-exploration-prd/docs/application-inventory.md` | M1 versions |
+| Playwright MCP | `.mcp.json`; tools loaded in the session, or `project/scripts/mcp-run.mjs` | Verified |
 | Official source tag matching the AUT version | `https://github.com/orangehrm/orangehrm/tree/v5.9` | Version confirmed on the login page |
 
 Stop and ask if the scope decision is missing or if a step would need data changes that haven't been approved.
@@ -23,19 +23,19 @@ Stop and ask if the scope decision is missing or if a step would need data chang
 ## Expected outputs
 | Output | Location |
 |---|---|
-| Plans (reusable) | `scripts/plans/m2-*.json` |
-| UI evidence (snapshots, screenshots, API lists, response bodies) | `evidence/m2/<NN>-<run>/` |
-| Source extracts with line-linked citations | `evidence/m2/source/` |
-| API probes (unauthenticated and authenticated, sanitized) | `evidence/m2/api-probes/` |
-| Findings | `docs/exploration-findings.md` |
-| API endpoint inventory | `docs/api-endpoint-inventory.md` |
-| Dependency map (table + diagram) | `docs/admin-dependency-map.md` |
-| Sanitized request/response examples | `api/examples/*.json` |
-| Test data needs proposal (no execution) | `docs/test-data-proposal.md` |
-| Updated scope, PRD, RTM | `docs/test-scope-proposal.md`, `docs/PRD.md`, `docs/rtm-scope.json` → `docs/requirements-traceability.md` |
+| Plans (reusable) | `m2-deep-exploration/plans/m2-*.json` |
+| UI evidence (snapshots, screenshots, API lists, response bodies) | `m2-deep-exploration/evidence/<NN>-<run>/` |
+| Source extracts with line-linked citations | `m2-deep-exploration/evidence/source/` |
+| API probes (unauthenticated and authenticated, sanitized) | `m2-deep-exploration/evidence/api-probes/` |
+| Findings | `m2-deep-exploration/docs/exploration-findings.md` |
+| API endpoint inventory | `m2-deep-exploration/docs/api-endpoint-inventory.md` |
+| Dependency map (table + diagram) | `m2-deep-exploration/docs/admin-dependency-map.md` |
+| Sanitized request/response examples | `m2-deep-exploration/api-examples/*.json` |
+| Test data needs proposal (no execution) | `m2-deep-exploration/docs/test-data-proposal.md` |
+| Updated scope, PRD, RTM | `m1-exploration-prd/docs/test-scope-proposal.md`, `m1-exploration-prd/docs/PRD.md`, `m2-deep-exploration/docs/rtm-scope.json` → `m1-exploration-prd/docs/requirements-traceability.md` |
 
 ## Instructions
-1. Read `docs/progress.md` and the decision log. Write down the scope boundary and the data rule in one line each before starting.
+1. Read `project/progress.md` and the decision log. Write down the scope boundary and the data rule in one line each before starting.
 2. **List the module's surface from official source.** Use the plugin's `config/routes.yaml` for pages and API paths. This is a checklist of what to visit, not proof of behavior.
 3. **UI pass (read-only).** For every page in the list: navigate, wait for content (`browser_wait_for`), snapshot, screenshot, and record the API calls with their response bodies (`visit` macro with `bodies: true`). Add/edit forms are opened, never saved.
 4. **Validation pass (read-only).** Trigger client-side validation without submitting: type and clear a required field, type over-length values, and type values that already exist (uniqueness checks are GETs). Never click Save/Submit/Delete/Confirm. Capture the exact message text.
@@ -51,8 +51,8 @@ Stop and ask if the scope decision is missing or if a step would need data chang
    Label each link Proven (UI), Proven (source), Partially proven, or Not found. Never draw a link without one of these.
 7. **Regression risks.** Derive them only from proven dependencies and delete/update behavior. State the trigger, the affected area, and the evidence.
 8. **Test data proposal.** List the scenarios that need data, the minimal data set, why, its isolation (`QA_AI_` prefix), cleanup, and the residual risk. Do **not** create anything.
-9. Update the PRD (new or changed requirements with sources), `rtm-scope.json`, and regenerate the RTM (`node scripts/build-rtm.mjs`).
-10. Self-review against the checklist, log the decisions and experiments, update `docs/progress.md`, and report with the six-item milestone report. Then STOP.
+9. Update the PRD (new or changed requirements with sources), `rtm-scope.json`, and regenerate the RTM (`node m2-deep-exploration/scripts/build-rtm.mjs`).
+10. Self-review against the checklist, log the decisions and experiments, update `project/progress.md`, and report with the six-item milestone report. Then STOP.
 
 ## Rules specific to this stage
 - **Read-only on the shared demo** unless a specific data action is approved (D-020). Opening a form is fine. Saving it is not.
@@ -71,4 +71,4 @@ Stop and ask if the scope decision is missing or if a step would need data chang
 - [ ] Secret scan clean (`grep` for password, cookie, token, Authorization)
 - [ ] PRD, rtm-scope.json, and RTM are consistent (`build-rtm.mjs --check` passes)
 - [ ] Unresolved questions are listed with an owner and the milestone that needs the answer
-- [ ] Writing follows `.claude/skills/qa-prd-generation/references/writing-rules.md`
+- [ ] Writing follows the writing rules in `.claude/skills/qa-prd-generation/SKILL.md`

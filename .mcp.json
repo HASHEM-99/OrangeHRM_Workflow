@@ -12,7 +12,7 @@
         "chrome",
         "--isolated",
         "--output-dir",
-        "evidence/playwright-mcp"
+        ".playwright-mcp"
       ]
     },
     "postman": {

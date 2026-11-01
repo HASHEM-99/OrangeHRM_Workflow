@@ -1,0 +1,15 @@
+# EXP-037 (TC-ADM-148), run 20261101T134209Z: failure summary from local, git-ignored sources (results.json, error-context.md).
+# No credential is reproduced here: the error-context page snapshot was the demo login page, which displays the demo credentials.
+
+TC-ADM-148 started 2026-11-01T14:00:12.607Z; status failed.
+Failing step: precondition "create R-22 linked to R-20", userForm.gotoAdd() (tests/specs/data/30-ess-user-lifecycle.spec.ts:135)
+Error: expect(locator).toBeVisible() failed; Locator: getByRole('heading', { name: 'Add User', exact: true }); Timeout 10000 ms; element(s) not found.
+Page at failure (error-context.md, checked for these elements only): heading "Login" [level=5], textbox "Username", button "Login" (the login page).
+
+data-teardown started 2026-11-01T14:00:33.316Z; status failed.
+cleanup annotation: employee #305 and subunit #19 reported "already gone" (an unreadable list counts as gone: known limitation, docs/m5-automation-summary.md section 7)
+sweep-after annotation: every list read returned HTTP 401 (/admin/job-titles, /admin/pay-grades, /admin/employment-statuses, /admin/job-categories, /admin/work-shifts, /admin/locations, /admin/skills, /admin/educations, /admin/licenses, ...)
+
+Related evidence (read-only, after a fresh Admin login through the setup project):
+- run-20261101T134209Z-demo-reset-evidence-1402Z.json: 14:02:47Z employees 95, highest empNumber 166, users 4; at 13:24:47Z: 192 employees, empNumbers up to 280
+- run-20261101T134209Z-cleanup-check-1402Z.json: 14:02:29Z no QA_AI_ employee, user, sub unit, job title, employment status, job category or location; no employee with Id QAFO0Q9

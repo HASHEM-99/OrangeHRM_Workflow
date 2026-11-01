@@ -1,0 +1,4 @@
+# EXP-036 (TC-ADM-144), run 20261101T134209Z: sub unit write requests from the local trace (method, status, duration only; request and response bodies were not recorded in the trace).
+13:58:19.503 POST 200 220ms /index.php/api/v2/admin/subunits
+13:58:28.204 PUT 422 209ms /index.php/api/v2/admin/subunits/19
+750 requests
