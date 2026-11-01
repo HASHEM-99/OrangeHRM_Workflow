@@ -1,0 +1,233 @@
+
+Running 31 tests using 1 worker
+
+  ok  1 [setup] › tests\setup\auth.setup.ts:8:6 › authenticate as Admin (19.5s)
+  ok  2 [readonly] › tests\specs\readonly\auth.spec.ts:8:5 › TC-AUTH-001 Admin logs in with valid credentials (10.7s)
+  ok  3 [readonly] › tests\specs\readonly\auth.spec.ts:21:5 › TC-AUTH-002 Admin logs out from the user menu (20.0s)
+  ok  4 [readonly] › tests\specs\readonly\dependencies.spec.ts:21:5 › TC-ADM-140 Job title options in PIM, Recruitment, Performance and Directory match Admin's list (19.0s)
+  ok  5 [readonly] › tests\specs\readonly\dependencies.spec.ts:28:5 › TC-ADM-141 Employment status, job category, sub unit and location options match Admin (29.2s)
+  ok  6 [readonly] › tests\specs\readonly\dependencies.spec.ts:44:5 › TC-ADM-142 Pay grade, skill, membership and nationality options in PIM match Admin (15.5s)
+  ok  7 [readonly] › tests\specs\readonly\job-titles.spec.ts:8:5 › TC-ADM-044 Existing job title is flagged as already existing (11.6s)
+  ok  8 [readonly] › tests\specs\readonly\navigation.spec.ts:5:5 › TC-NAV-001 Admin entry in the side panel opens System Users (35.5s)
+  ok  9 [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page (10.3s)
+  ok 10 [readonly] › tests\specs\readonly\navigation.spec.ts:43:5 › TC-NAV-003 Every Admin page opens and loads its data (25.7s)
+  x  11 [readonly] › tests\specs\readonly\system-users.spec.ts:7:5 › TC-ADM-001 System Users page shows its filters, columns and record count (20.7s)
+  x  12 [readonly] › tests\specs\readonly\system-users.spec.ts:42:5 › TC-ADM-002 Searching by an exact username returns only that user (20.7s)
+  ok 13 [readonly] › tests\specs\readonly\system-users.spec.ts:52:5 › TC-ADM-009 Add User form shows the six required fields (9.7s)
+  ok 14 [readonly] › tests\specs\readonly\system-users.spec.ts:81:7 › Add User validation (typing only, never saved) › TC-ADM-010 Username shorter than 5 characters is rejected (48.2s)
+  ok 15 [readonly] › tests\specs\readonly\system-users.spec.ts:86:7 › Add User validation (typing only, never saved) › TC-ADM-011 Username longer than 40 characters is rejected (11.9s)
+  ok 16 [readonly] › tests\specs\readonly\system-users.spec.ts:92:7 › Add User validation (typing only, never saved) › TC-ADM-013 Existing username is flagged whatever its letter case (18.1s)
+  ok 17 [readonly] › tests\specs\readonly\system-users.spec.ts:100:7 › Add User validation (typing only, never saved) › TC-ADM-015 Password shorter than 7 characters is rejected by the form (7.4s)
+  ok 18 [readonly] › tests\specs\readonly\system-users.spec.ts:106:7 › Add User validation (typing only, never saved) › TC-ADM-016 Password without a number is rejected by the form (10.2s)
+  ok 19 [readonly] › tests\specs\readonly\system-users.spec.ts:110:7 › Add User validation (typing only, never saved) › TC-ADM-017 Password containing a space is rejected by the form (7.8s)
+  x  20 [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field (19.7s)
+  ok 21 [data-setup] › tests\setup\data.setup.ts:8:6 › pre-run sweep and run prefix (4.5s)
+  ok 22 [data] › tests\specs\data\10-job-title.spec.ts:11:5 › TC-ADM-041 Admin creates, renames and deletes a job title (18.8s)
+  x  23 [data] › tests\specs\data\10-job-title.spec.ts:33:5 › TC-ADM-143 New, renamed and deleted job title is reflected in the other modules (1.1m)
+  x  24 [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave (1.8m)
+  ok 25 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:39:5 › TC-ADM-012 Admin creates an ESS user for our own employee (11.6s)
+  ok 26 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:62:5 › TC-AUTH-004 Disabled user cannot log in, and can again after being re-enabled (26.2s)
+  ok 27 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:87:5 › TC-ADM-030 ESS user has no Admin entry in the side panel (8.7s)
+  ok 28 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:96:5 › TC-ADM-031 ESS user is denied Admin pages opened by URL (20.2s)
+  ok 29 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:112:5 › TC-ADM-025 Admin deletes our ESS user (10.9s)
+  ok 30 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:132:5 › TC-ADM-148 Deleting our employee in PIM removes their system user from Admin (16.2s)
+  ok 31 [data-teardown] › tests\setup\data.teardown.ts:8:9 › cleanup by id and final sweep (5.0s)
+
+
+  1) [readonly] › tests\specs\readonly\system-users.spec.ts:7:5 › TC-ADM-001 System Users page shows its filters, columns and record count 
+
+    TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event "response"
+
+       at pages\SystemUsersPage.ts:17
+
+      15 |   /** Opens the page and returns the list response the page itself loaded. */
+      16 |   async goto(): Promise<any> {
+    > 17 |     const resp = this.page.waitForResponse(isUserList);
+         |                            ^
+      18 |     await this.page.goto(`${APP}/admin/viewSystemUsers`);
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:17:28)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:8:28
+
+    Error: page.goto: Test ended.
+    Call log:
+      - navigating to "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers", waiting until "load"
+
+
+       at pages\SystemUsersPage.ts:18
+
+      16 |   async goto(): Promise<any> {
+      17 |     const resp = this.page.waitForResponse(isUserList);
+    > 18 |     await this.page.goto(`${APP}/admin/viewSystemUsers`);
+         |                     ^
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+      21 |     await expect(recordLabel(this.page).first()).toBeVisible();
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:18:21)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:8:28
+
+    Error Context: test-results\20261101T123748Z\output\specs-readonly-system-user-7a808-rs-columns-and-record-count-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261101T123748Z\output\specs-readonly-system-user-7a808-rs-columns-and-record-count-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261101T123748Z\output\specs-readonly-system-user-7a808-rs-columns-and-record-count-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [readonly] › tests\specs\readonly\system-users.spec.ts:42:5 › TC-ADM-002 Searching by an exact username returns only that user 
+
+    TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event "response"
+
+       at pages\SystemUsersPage.ts:17
+
+      15 |   /** Opens the page and returns the list response the page itself loaded. */
+      16 |   async goto(): Promise<any> {
+    > 17 |     const resp = this.page.waitForResponse(isUserList);
+         |                            ^
+      18 |     await this.page.goto(`${APP}/admin/viewSystemUsers`);
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:17:28)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:43:15
+
+    Error: page.goto: Test ended.
+    Call log:
+      - navigating to "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers", waiting until "load"
+
+
+       at pages\SystemUsersPage.ts:18
+
+      16 |   async goto(): Promise<any> {
+      17 |     const resp = this.page.waitForResponse(isUserList);
+    > 18 |     await this.page.goto(`${APP}/admin/viewSystemUsers`);
+         |                     ^
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+      21 |     await expect(recordLabel(this.page).first()).toBeVisible();
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:18:21)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:43:15
+
+    Error Context: test-results\20261101T123748Z\output\specs-readonly-system-user-ca7ff-name-returns-only-that-user-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261101T123748Z\output\specs-readonly-system-user-ca7ff-name-returns-only-that-user-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261101T123748Z\output\specs-readonly-system-user-ca7ff-name-returns-only-that-user-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field 
+
+    Error: Confirm Password: Required
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.oxd-input-group').filter({ has: locator('label').filter({ hasText: /^Confirm Password\*?$/ }) }).locator('.oxd-input-field-error-message')
+    Expected: "Required"
+    Received: "Passwords do not match"
+    Timeout:  10000ms
+
+    Call log:
+      - Confirm Password: Required locator('.oxd-input-group').filter({ has: locator('label').filter({ hasText: /^Confirm Password\*?$/ }) }).locator('.oxd-input-field-error-message') with timeout 10000ms
+      - waiting for locator('.oxd-input-group').filter({ has: locator('label').filter({ hasText: /^Confirm Password\*?$/ }) }).locator('.oxd-input-field-error-message')
+        23 × locator resolved to <span data-v-7b563373="" data-v-957b4417="" class="oxd-text oxd-text--span oxd-input-field-error-message oxd-input-group__message">Passwords do not match</span>
+           - unexpected value "Passwords do not match"
+
+
+      122 |   await expect(page).toHaveURL(/\/admin\/saveSystemUser$/);
+      123 |   for (const f of ['User Role', 'Employee Name', 'Status', 'Username', 'Password', 'Confirm Password']) {
+    > 124 |     await expect(fieldMessage(page, f), `${f}: Required`).toHaveText('Required');
+          |                                                           ^
+      125 |   }
+      126 |   await users.goto();
+      127 |   expect(await recordCount(page), 'user count unchanged').toBe(before);
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:124:59
+
+    Error Context: test-results\20261101T123748Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261101T123748Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261101T123748Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [data] › tests\specs\data\10-job-title.spec.ts:33:5 › TC-ADM-143 New, renamed and deleted job title is reflected in the other modules › after delete: Recruitment Add Vacancy Job Title 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Add Vacancy', { exact: true }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Add Vacancy', { exact: true }).first() with timeout 10000ms
+      - waiting for getByText('Add Vacancy', { exact: true }).first()
+
+
+       at pages\DropdownProbe.ts:20
+
+      18 |     // Most page titles are a heading role, but some (e.g. "Add Key Performance Indicator") render as a
+      19 |     // <p> (EXP-014); text match works for both without weakening the check.
+    > 20 |     await expect(this.page.getByText(p.heading, { exact: true }).first()).toBeVisible();
+         |                                                                           ^
+      21 |     await formReady(this.page);
+      22 |     if (p.opener) { await p.opener(this.page).click(); await formReady(this.page); }
+      23 |     return readOptions(this.page, p.label);
+        at DropdownProbe.options (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\DropdownProbe.ts:20:75)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\DropdownProbe.ts:33:19
+        at DropdownProbe.checkOffered (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\DropdownProbe.ts:32:7)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\10-job-title.spec.ts:49:3
+
+    Error Context: test-results\20261101T123748Z\output\specs-data-10-job-title-TC-23389-lected-in-the-other-modules-data\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261101T123748Z\output\specs-data-10-job-title-TC-23389-lected-in-the-other-modules-data\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261101T123748Z\output\specs-data-10-job-title-TC-23389-lected-in-the-other-modules-data\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave › subunit 
+
+    Error: sub unit renamed (dialog stayed in its loading state; known lead: DEF-001)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "QA_AI_1101a_Unit_Ed"
+    Received: "QA_AI_1101a_Unit"
+
+      46 |
+      47 |     const closed = await org.rename(name, renamed);
+    > 48 |     expect((await stored(unit!.id))?.name, `sub unit renamed (dialog ${closed ? 'closed' : 'stayed in its loading state'}; known lead: DEF-001)`).toBe(renamed);
+         |                                                                                                                                                   ^
+      49 |     await probe.checkOffered('subunit after rename', unitPlaces, [renamed], [name]);
+      50 |
+      51 |     await org.delete(renamed);
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\20-reference-propagation.spec.ts:48:147
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\20-reference-propagation.spec.ts:35:3
+
+    Error Context: test-results\20261101T123748Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261101T123748Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261101T123748Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [readonly] › tests\specs\readonly\system-users.spec.ts:7:5 › TC-ADM-001 System Users page shows its filters, columns and record count 
+    [readonly] › tests\specs\readonly\system-users.spec.ts:42:5 › TC-ADM-002 Searching by an exact username returns only that user 
+    [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field 
+    [data] › tests\specs\data\10-job-title.spec.ts:33:5 › TC-ADM-143 New, renamed and deleted job title is reflected in the other modules 
+    [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave 
+  26 passed (11.6m)

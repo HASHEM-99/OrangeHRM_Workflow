@@ -1,0 +1,16 @@
+# browser_evaluate
+
+args: {"function":"async () => { const r = await fetch('/web/index.php/api/v2/admin/users/999999', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users/999999', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"}
+
+### Result
+"{\"request\":\"GET /api/v2/admin/users/999999\",\"status\":404,\"body\":\"{\\\"error\\\":{\\\"status\\\":\\\"404\\\",\\\"message\\\":\\\"Record Not Found\\\"}}\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r = await fetch(\'/web/index.php/api/v2/admin/users/999999\', { method: \'GET\', headers: { Accept: \'application/json\' } }); const t = await r.text(); return JSON.stringify({ request: \'GET /api/v2/admin/users/999999\', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + \'...[truncated]\' : t }); }');
+```
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
+- Page Title: OrangeHRM
+- Console: 5 errors, 0 warnings
+### Events
+- New console entries: evidence\playwright-mcp\console-2026-10-29T13-01-31-737Z.log#L6

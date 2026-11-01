@@ -1,0 +1,27 @@
+{
+  "_source": "evidence/m2/04-api-gets (probe email-configuration), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/email-configuration",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "mailType": "sendmail",
+        "sentAs": "admin@mail.com",
+        "smtpHost": null,
+        "smtpPort": null,
+        "smtpUsername": null,
+        "smtpAuthType": null,
+        "smtpSecurityType": "none"
+      },
+      "meta": [],
+      "rels": []
+    }
+  }
+}

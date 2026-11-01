@@ -1,0 +1,132 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f162e3]:
+  - generic:
+    - complementary [ref=f162e4]:
+      - navigation "Sidepanel" [ref=f162e5]:
+        - generic [ref=f162e6]:
+          - link [ref=f162e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f162e9]
+          - text: 
+        - generic [ref=f162e10]:
+          - generic [ref=f162e11]:
+            - generic [ref=f162e12]:
+              - textbox "Search" [ref=f162e15]
+              - button "" [ref=f162e16] [cursor=pointer]
+            - separator [ref=f162e18]
+          - list [ref=f162e19]:
+            - listitem [ref=f162e20]:
+              - link "Leave" [ref=f162e21] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f162e25]:
+              - link "Time" [ref=f162e26] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f162e33]:
+              - link "My Info" [ref=f162e34] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f162e41]:
+              - link "Performance" [ref=f162e42] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f162e51]:
+              - link "Dashboard" [ref=f162e52] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f162e56]:
+              - link "Directory" [ref=f162e57] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f162e61]:
+              - link "Claim" [ref=f162e62] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f162e70]:
+              - link "Buzz" [ref=f162e71] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f162e75]:
+      - generic [ref=f162e76]:
+        - generic [ref=f162e77]:
+          - text: 
+          - heading "Dashboard" [level=6] [ref=f162e79]
+        - list [ref=f162e81]:
+          - listitem [ref=f162e82]:
+            - generic [ref=f162e83] [cursor=pointer]:
+              - img "profile picture" [ref=f162e84]
+              - paragraph [ref=f162e85]: QA_AI_1030a Employee
+              - generic [ref=f162e86]: 
+      - navigation "Topbar Menu" [ref=f162e88]:
+        - list [ref=f162e89]:
+          - button "" [ref=f162e91] [cursor=pointer]
+  - generic [ref=f162e93]:
+    - generic [ref=f162e95]:
+      - generic [ref=f162e97]:
+        - generic [ref=f162e99]:
+          - generic [ref=f162e100]: 
+          - paragraph [ref=f162e101]: Time at Work
+        - separator [ref=f162e102]
+        - generic [ref=f162e104]:
+          - generic [ref=f162e105]:
+            - img "profile picture" [ref=f162e107]
+            - generic [ref=f162e108]:
+              - paragraph [ref=f162e109]: Not Punched In
+              - paragraph
+          - generic [ref=f162e110]:
+            - generic [ref=f162e111]: 0h 0m Today
+            - button "" [ref=f162e112] [cursor=pointer]
+          - separator [ref=f162e114]
+          - generic [ref=f162e115]:
+            - generic [ref=f162e116]:
+              - paragraph [ref=f162e117]: This Week
+              - paragraph [ref=f162e118]: Oct 26 - Nov 01
+            - generic [ref=f162e119]:
+              - generic [ref=f162e120]: 
+              - paragraph [ref=f162e121]: 0h 0m
+      - generic [ref=f162e125]:
+        - generic [ref=f162e127]:
+          - generic [ref=f162e128]: 
+          - paragraph [ref=f162e129]: My Actions
+        - separator [ref=f162e130]
+        - generic [ref=f162e132]:
+          - img "No Content" [ref=f162e133]
+          - paragraph [ref=f162e134]: No Pending Actions to Perform
+      - generic [ref=f162e136]:
+        - generic [ref=f162e138]:
+          - generic [ref=f162e139]: 
+          - paragraph [ref=f162e140]: Quick Launch
+        - separator [ref=f162e141]
+        - generic [ref=f162e143]:
+          - generic [ref=f162e144]:
+            - button "Apply Leave" [ref=f162e145] [cursor=pointer]
+            - generic "Apply Leave" [ref=f162e148]:
+              - paragraph [ref=f162e149]: Apply Leave
+          - generic [ref=f162e150]:
+            - button "My Leave" [ref=f162e151] [cursor=pointer]
+            - generic "My Leave" [ref=f162e156]:
+              - paragraph [ref=f162e157]: My Leave
+          - generic [ref=f162e158]:
+            - button "My Timesheet" [ref=f162e159] [cursor=pointer]
+            - generic "My Timesheet" [ref=f162e162]:
+              - paragraph [ref=f162e163]: My Timesheet
+      - generic [ref=f162e165]:
+        - generic [ref=f162e167]:
+          - generic [ref=f162e168]: 
+          - paragraph [ref=f162e169]: Buzz Latest Posts
+        - separator [ref=f162e170]
+      - generic [ref=f162e174]:
+        - paragraph [ref=f162e180]: Employees on Leave Today
+        - separator [ref=f162e181]
+        - generic [ref=f162e183]:
+          - img "No Content" [ref=f162e184]
+          - paragraph [ref=f162e185]: No Employees are on Leave Today
+    - generic [ref=f162e186]:
+      - paragraph [ref=f162e187]: OrangeHRM OS 5.9
+      - paragraph [ref=f162e188]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f162e189] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

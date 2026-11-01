@@ -1,0 +1,234 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f173e3]:
+  - generic:
+    - complementary [ref=f173e4]:
+      - navigation "Sidepanel" [ref=f173e5]:
+        - generic [ref=f173e6]:
+          - link [ref=f173e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f173e9]
+          - text: 
+        - generic [ref=f173e10]:
+          - generic [ref=f173e11]:
+            - generic [ref=f173e12]:
+              - textbox "Search" [ref=f173e15]
+              - button "" [ref=f173e16] [cursor=pointer]
+            - separator [ref=f173e18]
+          - list [ref=f173e19]:
+            - listitem [ref=f173e20]:
+              - link "Admin" [ref=f173e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f173e25]:
+              - link "PIM" [ref=f173e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f173e41]:
+              - link "Leave" [ref=f173e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f173e46]:
+              - link "Time" [ref=f173e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f173e54]:
+              - link "Recruitment" [ref=f173e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f173e62]:
+              - link "My Info" [ref=f173e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f173e70]:
+              - link "Performance" [ref=f173e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f173e80]:
+              - link "Dashboard" [ref=f173e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f173e85]:
+              - link "Directory" [ref=f173e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f173e90]:
+              - link "Maintenance" [ref=f173e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f173e96]:
+              - link "Claim" [ref=f173e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f173e105]:
+              - link "Buzz" [ref=f173e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f173e110]:
+      - generic [ref=f173e111]:
+        - generic [ref=f173e112]:
+          - text: 
+          - heading "Dashboard" [level=6] [ref=f173e114]
+        - link [ref=f173e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f173e117] [cursor=pointer]
+        - list [ref=f173e123]:
+          - listitem [ref=f173e124]:
+            - generic [ref=f173e125] [cursor=pointer]:
+              - img "profile picture" [ref=f173e126]
+              - paragraph [ref=f173e127]: No Name Game
+              - generic [ref=f173e128]: 
+      - navigation "Topbar Menu" [ref=f173e130]:
+        - list [ref=f173e131]:
+          - button "" [ref=f173e133] [cursor=pointer]
+  - generic [ref=f173e135]:
+    - generic [ref=f173e137]:
+      - generic [ref=f173e139]:
+        - generic [ref=f173e141]:
+          - generic [ref=f173e142]: 
+          - paragraph [ref=f173e143]: Time at Work
+        - separator [ref=f173e144]
+        - generic [ref=f173e211]:
+          - generic [ref=f173e212]:
+            - img "profile picture" [ref=f173e214]
+            - generic [ref=f173e215]:
+              - paragraph [ref=f173e216]: Punched In
+              - paragraph [ref=f173e217]: "Punched In: Today at 02:03 PM (GMT 0)"
+          - generic [ref=f173e218]:
+            - generic [ref=f173e219]: 0h 42m Today
+            - button "" [ref=f173e220] [cursor=pointer]
+          - separator [ref=f173e222]
+          - generic [ref=f173e223]:
+            - generic [ref=f173e224]:
+              - paragraph [ref=f173e225]: This Week
+              - paragraph [ref=f173e226]: Oct 26 - Nov 01
+            - generic [ref=f173e227]:
+              - generic [ref=f173e228]: 
+              - paragraph [ref=f173e229]: 0h 22m
+      - generic [ref=f173e148]:
+        - generic [ref=f173e150]:
+          - generic [ref=f173e151]: 
+          - paragraph [ref=f173e152]: My Actions
+        - separator [ref=f173e153]
+        - generic [ref=f173e232]:
+          - generic [ref=f173e233]:
+            - button [ref=f173e234] [cursor=pointer]
+            - paragraph [ref=f173e240] [cursor=pointer]: (1) Pending Self Review
+          - generic [ref=f173e241]:
+            - button [ref=f173e242] [cursor=pointer]
+            - paragraph [ref=f173e251] [cursor=pointer]: (1) Candidate to Interview
+      - generic [ref=f173e159]:
+        - generic [ref=f173e161]:
+          - generic [ref=f173e162]: 
+          - paragraph [ref=f173e163]: Quick Launch
+        - separator [ref=f173e164]
+        - generic [ref=f173e253]:
+          - generic [ref=f173e254]:
+            - button "Assign Leave" [ref=f173e255] [cursor=pointer]
+            - generic "Assign Leave" [ref=f173e258]:
+              - paragraph [ref=f173e259]: Assign Leave
+          - generic [ref=f173e260]:
+            - button "Leave List" [ref=f173e261] [cursor=pointer]
+            - generic "Leave List" [ref=f173e268]:
+              - paragraph [ref=f173e269]: Leave List
+          - generic [ref=f173e270]:
+            - button "Timesheets" [ref=f173e271] [cursor=pointer]
+            - generic "Timesheets" [ref=f173e277]:
+              - paragraph [ref=f173e278]: Timesheets
+          - generic [ref=f173e279]:
+            - button "Apply Leave" [ref=f173e280] [cursor=pointer]
+            - generic "Apply Leave" [ref=f173e283]:
+              - paragraph [ref=f173e284]: Apply Leave
+          - generic [ref=f173e285]:
+            - button "My Leave" [ref=f173e286] [cursor=pointer]
+            - generic "My Leave" [ref=f173e291]:
+              - paragraph [ref=f173e292]: My Leave
+          - generic [ref=f173e293]:
+            - button "My Timesheet" [ref=f173e294] [cursor=pointer]
+            - generic "My Timesheet" [ref=f173e297]:
+              - paragraph [ref=f173e298]: My Timesheet
+      - generic [ref=f173e168]:
+        - generic [ref=f173e170]:
+          - generic [ref=f173e171]: 
+          - paragraph [ref=f173e172]: Buzz Latest Posts
+        - separator [ref=f173e173]
+        - generic [ref=f173e300]:
+          - generic [ref=f173e301]:
+            - generic [ref=f173e302] [cursor=pointer]:
+              - img "profile picture" [ref=f173e304]
+              - generic [ref=f173e305]:
+                - paragraph [ref=f173e306]: No Name Only Game
+                - paragraph [ref=f173e307]: 2026-30-10 03:33 PM
+            - separator [ref=f173e308]
+            - paragraph [ref=f173e309]: Automated test post from TC-50
+          - generic [ref=f173e310]:
+            - generic [ref=f173e311] [cursor=pointer]:
+              - img "profile picture" [ref=f173e313]
+              - generic [ref=f173e314]:
+                - paragraph [ref=f173e315]: No Name Only Game
+                - paragraph [ref=f173e316]: 2026-30-10 03:30 PM
+            - separator [ref=f173e317]
+            - paragraph [ref=f173e318]: test
+          - generic [ref=f173e319]:
+            - generic [ref=f173e320] [cursor=pointer]:
+              - img "profile picture" [ref=f173e322]
+              - generic [ref=f173e323]:
+                - paragraph [ref=f173e324]: No Name Only Game
+                - paragraph [ref=f173e325]: 2026-30-10 03:28 PM
+            - separator [ref=f173e326]
+            - paragraph [ref=f173e327]: Automation Test post - 9876543212
+          - generic [ref=f173e328]:
+            - generic [ref=f173e329] [cursor=pointer]:
+              - img "profile picture" [ref=f173e331]
+              - generic [ref=f173e332]:
+                - paragraph [ref=f173e333]: No Name Only Game
+                - paragraph [ref=f173e334]: 2026-30-10 02:56 PM
+            - separator [ref=f173e335]
+            - paragraph [ref=f173e336]: Automation Test Post - 1793364991018
+          - generic [ref=f173e337]:
+            - generic [ref=f173e338] [cursor=pointer]:
+              - img "profile picture" [ref=f173e340]
+              - generic [ref=f173e341]:
+                - paragraph [ref=f173e342]: No Name Only Game
+                - paragraph [ref=f173e343]: 2026-30-10 02:51 PM
+            - separator [ref=f173e344]
+            - paragraph [ref=f173e345]: Automation Status Update [UVFRnW] at 2026-10-30 18:21:46
+      - generic [ref=f173e177]:
+        - generic [ref=f173e178]:
+          - paragraph [ref=f173e183]: Employees on Leave Today
+          - generic [ref=f173e184] [cursor=pointer]: 
+        - separator [ref=f173e185]
+        - generic [ref=f173e347]:
+          - img "No Content" [ref=f173e348]
+          - paragraph [ref=f173e349]: No Employees are on Leave Today
+      - generic [ref=f173e189]:
+        - generic [ref=f173e191]:
+          - generic [ref=f173e192]: 
+          - paragraph [ref=f173e193]: Employee Distribution by Sub Unit
+        - separator [ref=f173e194]
+        - list [ref=f173e354]:
+          - listitem [ref=f173e355] [cursor=pointer]:
+            - generic "Engineering" [ref=f173e357]
+          - listitem [ref=f173e358] [cursor=pointer]:
+            - generic "Human Resources" [ref=f173e360]
+          - listitem [ref=f173e361] [cursor=pointer]:
+            - generic "Administration" [ref=f173e363]
+          - listitem [ref=f173e364] [cursor=pointer]:
+            - generic "Client Services" [ref=f173e366]
+          - listitem [ref=f173e367] [cursor=pointer]:
+            - generic "Unassigned" [ref=f173e369]
+      - generic [ref=f173e198]:
+        - generic [ref=f173e200]:
+          - generic [ref=f173e201]: 
+          - paragraph [ref=f173e202]: Employee Distribution by Location
+        - separator [ref=f173e203]
+        - list [ref=f173e374]:
+          - listitem [ref=f173e375] [cursor=pointer]:
+            - generic "Texas R&D" [ref=f173e377]
+          - listitem [ref=f173e378] [cursor=pointer]:
+            - generic "New York Sales Office" [ref=f173e380]
+          - listitem [ref=f173e381] [cursor=pointer]:
+            - generic "Unassigned" [ref=f173e383]
+    - generic [ref=f173e206]:
+      - paragraph [ref=f173e207]: OrangeHRM OS 5.9
+      - paragraph [ref=f173e208]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f173e209] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

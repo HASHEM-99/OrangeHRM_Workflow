@@ -1,0 +1,187 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f204e2]:
+  - generic [ref=f204e3]:
+    - generic:
+      - complementary [ref=f204e4]:
+        - navigation "Sidepanel" [ref=f204e5]:
+          - generic [ref=f204e6]:
+            - link [ref=f204e7] [cursor=pointer]:
+              - /url: https://www.orangehrm.com/
+              - img "client brand banner" [ref=f204e9]
+            - text: 
+          - generic [ref=f204e10]:
+            - generic [ref=f204e11]:
+              - generic [ref=f204e12]:
+                - textbox "Search" [ref=f204e15]
+                - button "" [ref=f204e16] [cursor=pointer]
+              - separator [ref=f204e18]
+            - list [ref=f204e19]:
+              - listitem [ref=f204e20]:
+                - link "Admin" [ref=f204e21] [cursor=pointer]:
+                  - /url: /web/index.php/admin/viewAdminModule
+              - listitem [ref=f204e25]:
+                - link "PIM" [ref=f204e26] [cursor=pointer]:
+                  - /url: /web/index.php/pim/viewPimModule
+              - listitem [ref=f204e41]:
+                - link "Leave" [ref=f204e42] [cursor=pointer]:
+                  - /url: /web/index.php/leave/viewLeaveModule
+              - listitem [ref=f204e46]:
+                - link "Time" [ref=f204e47] [cursor=pointer]:
+                  - /url: /web/index.php/time/viewTimeModule
+              - listitem [ref=f204e54]:
+                - link "Recruitment" [ref=f204e55] [cursor=pointer]:
+                  - /url: /web/index.php/recruitment/viewRecruitmentModule
+              - listitem [ref=f204e62]:
+                - link "My Info" [ref=f204e63] [cursor=pointer]:
+                  - /url: /web/index.php/pim/viewMyDetails
+              - listitem [ref=f204e70]:
+                - link "Performance" [ref=f204e71] [cursor=pointer]:
+                  - /url: /web/index.php/performance/viewPerformanceModule
+              - listitem [ref=f204e80]:
+                - link "Dashboard" [ref=f204e81] [cursor=pointer]:
+                  - /url: /web/index.php/dashboard/index
+              - listitem [ref=f204e85]:
+                - link "Directory" [ref=f204e86] [cursor=pointer]:
+                  - /url: /web/index.php/directory/viewDirectory
+              - listitem [ref=f204e90]:
+                - link "Maintenance" [ref=f204e91] [cursor=pointer]:
+                  - /url: /web/index.php/maintenance/viewMaintenanceModule
+              - listitem [ref=f204e96]:
+                - link "Claim" [ref=f204e97] [cursor=pointer]:
+                  - /url: /web/index.php/claim/viewClaimModule
+              - listitem [ref=f204e105]:
+                - link "Buzz" [ref=f204e106] [cursor=pointer]:
+                  - /url: /web/index.php/buzz/viewBuzz
+      - banner [ref=f204e110]:
+        - generic [ref=f204e111]:
+          - generic [ref=f204e112]:
+            - text: 
+            - generic [ref=f204e113]:
+              - heading "Admin" [level=6] [ref=f204e114]
+              - heading "/ User Management" [level=6] [ref=f204e115]
+          - link [ref=f204e117]:
+            - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+            - button "Upgrade" [ref=f204e118] [cursor=pointer]
+          - list [ref=f204e124]:
+            - listitem [ref=f204e125]:
+              - generic [ref=f204e126] [cursor=pointer]:
+                - img "profile picture" [ref=f204e127]
+                - paragraph [ref=f204e128]: Muhammad Rehman
+                - generic [ref=f204e129]: 
+        - navigation "Topbar Menu" [ref=f204e131]:
+          - list [ref=f204e132]:
+            - listitem [ref=f204e133] [cursor=pointer]:
+              - generic [ref=f204e134]:
+                - text: User Management
+                - generic [ref=f204e135]: 
+            - listitem [ref=f204e136] [cursor=pointer]:
+              - generic [ref=f204e137]:
+                - text: Job
+                - generic [ref=f204e138]: 
+            - listitem [ref=f204e139] [cursor=pointer]:
+              - generic [ref=f204e140]:
+                - text: Organization
+                - generic [ref=f204e141]: 
+            - listitem [ref=f204e142] [cursor=pointer]:
+              - generic [ref=f204e143]:
+                - text: Qualifications
+                - generic [ref=f204e144]: 
+            - listitem [ref=f204e145] [cursor=pointer]:
+              - link "Nationalities" [ref=f204e146]:
+                - /url: "#"
+            - listitem [ref=f204e147] [cursor=pointer]:
+              - link "Corporate Branding" [ref=f204e148]:
+                - /url: "#"
+            - listitem [ref=f204e149] [cursor=pointer]:
+              - generic [ref=f204e150]:
+                - text: Configuration
+                - generic [ref=f204e151]: 
+            - button "" [ref=f204e153] [cursor=pointer]
+    - generic [ref=f204e155]:
+      - generic [ref=f204e157]:
+        - generic [ref=f204e158]:
+          - generic [ref=f204e159]:
+            - heading "System Users" [level=5] [ref=f204e161]
+            - button "" [ref=f204e164] [cursor=pointer]
+          - separator [ref=f204e166]
+          - generic [ref=f204e168]:
+            - generic [ref=f204e170]:
+              - generic [ref=f204e172]:
+                - generic [ref=f204e173]: Username
+                - textbox [ref=f204e176]: QA_AI_1030a_ess
+              - generic [ref=f204e178]:
+                - generic [ref=f204e179]: User Role
+                - generic [ref=f204e183] [cursor=pointer]:
+                  - generic [ref=f204e184]: "-- Select --"
+                  - generic [ref=f204e185]: 
+              - generic [ref=f204e188]:
+                - generic [ref=f204e189]: Employee Name
+                - textbox "Type for hints..." [ref=f204e194]
+              - generic [ref=f204e196]:
+                - generic [ref=f204e197]: Status
+                - generic [ref=f204e201] [cursor=pointer]:
+                  - generic [ref=f204e202]: "-- Select --"
+                  - generic [ref=f204e203]: 
+            - separator [ref=f204e205]
+            - generic [ref=f204e206]:
+              - button "Reset" [ref=f204e207] [cursor=pointer]
+              - button "Search" [active] [ref=f204e208] [cursor=pointer]
+        - generic [ref=f204e209]:
+          - button " Add" [ref=f204e211] [cursor=pointer]:
+            - generic [ref=f204e212]: 
+            - text: Add
+          - generic [ref=f204e592]:
+            - separator [ref=f204e593]
+            - generic [ref=f204e594]: No Records Found
+          - table [ref=f204e218]:
+            - rowgroup [ref=f204e596]:
+              - row [ref=f204e597]:
+                - columnheader "" [ref=f204e598]:
+                  - generic [ref=f204e600] [cursor=pointer]:
+                    - checkbox "" [ref=f204e601]
+                    - generic [ref=f204e602]: 
+                - columnheader "Username " [ref=f204e604]:
+                  - text: Username
+                  - generic [ref=f204e605]:
+                    - generic [ref=f204e606] [cursor=pointer]: 
+                    - text:  
+                - columnheader "User Role " [ref=f204e607]:
+                  - text: User Role
+                  - generic [ref=f204e608]:
+                    - generic [ref=f204e609] [cursor=pointer]: 
+                    - text:  
+                - columnheader "Employee Name " [ref=f204e610]:
+                  - text: Employee Name
+                  - generic [ref=f204e611]:
+                    - generic [ref=f204e612] [cursor=pointer]: 
+                    - text:  
+                - columnheader "Status " [ref=f204e613]:
+                  - text: Status
+                  - generic [ref=f204e614]:
+                    - generic [ref=f204e615] [cursor=pointer]: 
+                    - text:  
+                - columnheader "Actions" [ref=f204e616]
+            - rowgroup
+      - generic [ref=f204e588]:
+        - paragraph [ref=f204e589]: OrangeHRM OS 5.9
+        - paragraph [ref=f204e590]:
+          - text: © 2005 - 2026
+          - link "OrangeHRM, Inc" [ref=f204e591] [cursor=pointer]:
+            - /url: http://www.orangehrm.com
+          - text: . All rights reserved.
+  - generic [ref=f204e618] [cursor=pointer]:
+    - generic [ref=f204e619]:
+      - generic [ref=f204e620]: 
+      - generic [ref=f204e623]:
+        - paragraph [ref=f204e624]: Info
+        - paragraph [ref=f204e625]: No Records Found
+    - button "×" [ref=f204e627]
+```

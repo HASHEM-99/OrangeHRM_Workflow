@@ -47,3 +47,78 @@ Records tool trials, verification attempts, and (from M5) healing experiments. F
 - **Module tour:** `browser_wait_for "Maintenance"` timed out.
 - **Investigation:** the snapshot shows `/maintenance/purgeEmployee` with an **Administrator Access** re-authentication form. The page never shows the word "Maintenance" before re-authentication.
 - **Conclusion:** the wait text was wrong. This is not an application issue. The form was not submitted. Recorded as REQ-MAINT-001 / BR-012.
+
+## EXP-005: Playwright MCP used directly in the session (M2, 2026-10-29)
+
+- **Goal:** Check whether the project MCP server now works inside Claude Code. On 2026-10-28 it timed out at startup (Q-015).
+- **Result:** The `mcp__playwright__*` tools loaded. `browser_navigate` to the login page and `browser_close` worked. This **closes M-1 and Q-015** for this session.
+- **Decision (D-024, proposed):** direct tools for interactive checks; `scripts/mcp-run.mjs` for the repeatable bulk captures (same server and flags).
+
+## EXP-006: Dependency dropdowns empty on the Admin's own record (M2, 2026-10-29)
+
+- **Run** `m2-03-admin-dependencies`: the PIM Job tab dropdown snapshots for employee 7 returned nothing, and the Salary "Add" click failed.
+- **Investigation:** employee 7 is the logged-in Admin's own record. Its Job tab renders values as text with disabled inputs (self-record restriction), so there are no dropdowns to open. This isn't an application defect.
+- **Change:** re-captured on employee 116 (`m2-05`). The Salary "Add" selector matched two buttons (Salary and Attachments). It was fixed with `>> nth=0` (`m2-05b`).
+- **Result:** all 6 dropdowns captured. They match the Admin lists.
+
+## EXP-007: Benign step errors in the Admin page capture (M2, 2026-10-29)
+
+- `login-submit`: the click succeeded, but waiting for the navigation exceeded 5 s on a slow response. The next step reached the Dashboard.
+- `social-auth-wait`: the wait text "Providers" was wrong. The heading is "Provider List". The snapshot was still captured.
+- **Lesson:** take wait texts from the observed headings, and treat a slow demo as an environmental factor.
+
+## EXP-008: Validation plan generator bugs caught before running (M2, 2026-10-29)
+
+- **Found before execution:**
+  - The Education label is "Level" and the Work Shift label is "Shift Name", not "Name".
+  - A scripted edit broke the label regex escaping (`\*` collapsed to `*`).
+  - The edit also left an undefined variable in the Location cases.
+- **Fix:** label-aware cases, a corrected regex (`label:text-matches("^Name\*?$")`), and explicit `field('Name')` for Location. Checked by printing the generated selector before the run.
+- **Run:** 62 cases, 0 step errors.
+
+## EXP-009: Option comparison false differences (M2, 2026-10-29)
+
+- **The first comparison reported mismatches:** job titles 32 vs 34, employment statuses 7 vs 6, skills 24 vs 22, subunits 1 vs 16.
+- **Investigation:**
+  - Job titles were added by visitors between the captures. PIM's own API response at that moment matched exactly.
+  - The employment status was deleted by a visitor in the same window.
+  - Employee 7 already had 2 of the skills, which the form excludes.
+  - Subunits come back as a tree, and my script read only the top level.
+- **Fix:** the script flattens trees, and each difference is explained in `option-comparison.md`. **None are defects.**
+- **Lesson:** compare against the API response captured at the same moment, never against an earlier list.
+
+## EXP-010: Read-only exploration of the Needs Review cases (M3, 2026-10-29)
+
+- **Goal:** more information for the reviewer's decisions on the 34 `Valid in Scope = Needs Review` cases. No test case was executed or given a verdict.
+- **Method:**
+  - three runner plans (`scripts/plans/m3-01…03`): page views, GET-only fetches, the Structure Edit switch (a UI mode, turned off again), and typing one password without saving
+  - two research agents, one on the v5.9 source and one on the official docs
+  - I re-checked the decisive claims myself (demo mode, termination, delete guards, root guard, two doc quotes)
+- **Observed, not caused by us:** typing the password makes the form itself call `POST /api/v2/auth/public/validation/password`. It validates only and stores nothing; M2 typing triggered the same call.
+- **Results:** `docs/needs-review-decision-brief.md` (N-1 to N-15). Q-018 is answered: the demo runs in demo mode.
+- **Data impact:** none. No Save, no delete, no setting changed.
+
+## EXP-011: M4 execution harness and environment issues (2026-10-29/30)
+
+- **Harness defects found and fixed during execution:**
+  - row counting and icon-cell parsing; HTML-escaped API text
+  - dropdown `:text-is` (matches the smallest element)
+  - checkbox visibility through ancestors (a false PASS was caught and its run aborted)
+  - group B browser never logged in
+  - form-value and loading waits (OXD forms ignore Save while loading)
+  - the 5-second MCP wait cap
+  - currency option label
+  - Change Password checkbox selector
+  - tree delete icon `bi-trash-fill`
+  - a JSONL rewrite that could truncate the log on a full disk
+- **Environment issues:**
+  - scheduled demo resets at about 00:00 and 12:00 UTC (sessions dropped, data reverted)
+  - the test PC slept
+  - network errors (`net::ERR_ABORTED`)
+  - C: drive full
+  - low memory (600 MB free)
+- **Outcome:** one confirmed application defect (DEF-001); three test-design corrections proposed. Full history: `docs/m4-execution-summary.md` §3.
+
+## Where later experiments are recorded (note added 2026-11-01, R5.26)
+
+This log ends at **EXP-011**. From M5, healing experiments continue the same `EXP-NNN` numbering in **`docs/healing-experiments.md`**, starting at **EXP-012** (D-050). That file is read by `scripts/m5/build-report.mjs` and `scripts/m5/build-index.mjs`, so it stays where it is. The entries above are unchanged.

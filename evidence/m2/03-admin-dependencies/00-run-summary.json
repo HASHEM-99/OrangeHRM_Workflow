@@ -1,0 +1,1199 @@
+{
+  "plan": "scripts/plans/m2-03-admin-dependencies.json",
+  "outDir": "evidence/m2/03-admin-dependencies",
+  "startedAt": "2026-10-29T12:44:55.721Z",
+  "durationMs": 622009,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_resize",
+      "name": "resize",
+      "error": false,
+      "file": "08-resize.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_navigate",
+      "name": "pim-list-navigate",
+      "error": false,
+      "file": "09-pim-list-navigate.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_wait_for",
+      "name": "pim-list-wait",
+      "error": false,
+      "file": "10-pim-list-wait.md"
+    },
+    {
+      "step": 11,
+      "tool": "browser_wait_for",
+      "name": "pim-list-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 12,
+      "tool": "browser_snapshot",
+      "name": "pim-list-snapshot",
+      "error": false,
+      "file": "12-pim-list-snapshot.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_network_requests",
+      "name": "pim-list-network",
+      "error": false,
+      "file": "13-pim-list-network.md"
+    },
+    {
+      "step": 14,
+      "tool": "browser_network_request",
+      "name": "pim-list-body-pim_employees",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 15,
+      "tool": "browser_network_request",
+      "name": "pim-list-body-admin_employment_statuses",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 16,
+      "tool": "browser_network_request",
+      "name": "pim-list-body-admin_job_titles",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 17,
+      "tool": "browser_network_request",
+      "name": "pim-list-body-admin_subunits",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 18,
+      "tool": "browser_click",
+      "name": "pim-list-empstatus-open",
+      "error": false,
+      "file": "18-pim-list-empstatus-open.md"
+    },
+    {
+      "step": 19,
+      "tool": "browser_snapshot",
+      "name": "pim-list-empstatus-options",
+      "error": false,
+      "file": "19-pim-list-empstatus-options.md"
+    },
+    {
+      "step": 20,
+      "tool": "browser_press_key",
+      "name": "pim-list-empstatus-close",
+      "error": false,
+      "file": "20-pim-list-empstatus-close.md"
+    },
+    {
+      "step": 21,
+      "tool": "browser_click",
+      "name": "pim-list-jobtitle-open",
+      "error": false,
+      "file": "21-pim-list-jobtitle-open.md"
+    },
+    {
+      "step": 22,
+      "tool": "browser_snapshot",
+      "name": "pim-list-jobtitle-options",
+      "error": false,
+      "file": "22-pim-list-jobtitle-options.md"
+    },
+    {
+      "step": 23,
+      "tool": "browser_press_key",
+      "name": "pim-list-jobtitle-close",
+      "error": false,
+      "file": "23-pim-list-jobtitle-close.md"
+    },
+    {
+      "step": 24,
+      "tool": "browser_click",
+      "name": "pim-list-subunit-open",
+      "error": false,
+      "file": "24-pim-list-subunit-open.md"
+    },
+    {
+      "step": 25,
+      "tool": "browser_snapshot",
+      "name": "pim-list-subunit-options",
+      "error": false,
+      "file": "25-pim-list-subunit-options.md"
+    },
+    {
+      "step": 26,
+      "tool": "browser_press_key",
+      "name": "pim-list-subunit-close",
+      "error": false,
+      "file": "26-pim-list-subunit-close.md"
+    },
+    {
+      "step": 27,
+      "tool": "browser_navigate",
+      "name": "pim-job-navigate",
+      "error": false,
+      "file": "27-pim-job-navigate.md"
+    },
+    {
+      "step": 28,
+      "tool": "browser_wait_for",
+      "name": "pim-job-wait",
+      "error": false,
+      "file": "28-pim-job-wait.md"
+    },
+    {
+      "step": 29,
+      "tool": "browser_wait_for",
+      "name": "pim-job-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 30,
+      "tool": "browser_snapshot",
+      "name": "pim-job-snapshot",
+      "error": false,
+      "file": "30-pim-job-snapshot.md"
+    },
+    {
+      "step": 31,
+      "tool": "browser_network_requests",
+      "name": "pim-job-network",
+      "error": false,
+      "file": "31-pim-job-network.md"
+    },
+    {
+      "step": 32,
+      "tool": "browser_network_request",
+      "name": "pim-job-body-admin_job_titles_23_specification",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 33,
+      "tool": "browser_click",
+      "name": "pim-job-jobtitle-open",
+      "error": false,
+      "file": "33-pim-job-jobtitle-open.md"
+    },
+    {
+      "step": 34,
+      "tool": "browser_snapshot",
+      "name": "pim-job-jobtitle-options",
+      "error": true,
+      "file": "34-pim-job-jobtitle-options.md"
+    },
+    {
+      "step": 35,
+      "tool": "browser_press_key",
+      "name": "pim-job-jobtitle-close",
+      "error": false,
+      "file": "35-pim-job-jobtitle-close.md"
+    },
+    {
+      "step": 36,
+      "tool": "browser_click",
+      "name": "pim-job-empstatus-open",
+      "error": false,
+      "file": "36-pim-job-empstatus-open.md"
+    },
+    {
+      "step": 37,
+      "tool": "browser_snapshot",
+      "name": "pim-job-empstatus-options",
+      "error": true,
+      "file": "37-pim-job-empstatus-options.md"
+    },
+    {
+      "step": 38,
+      "tool": "browser_press_key",
+      "name": "pim-job-empstatus-close",
+      "error": false,
+      "file": "38-pim-job-empstatus-close.md"
+    },
+    {
+      "step": 39,
+      "tool": "browser_click",
+      "name": "pim-job-jobcategory-open",
+      "error": false,
+      "file": "39-pim-job-jobcategory-open.md"
+    },
+    {
+      "step": 40,
+      "tool": "browser_snapshot",
+      "name": "pim-job-jobcategory-options",
+      "error": true,
+      "file": "40-pim-job-jobcategory-options.md"
+    },
+    {
+      "step": 41,
+      "tool": "browser_press_key",
+      "name": "pim-job-jobcategory-close",
+      "error": false,
+      "file": "41-pim-job-jobcategory-close.md"
+    },
+    {
+      "step": 42,
+      "tool": "browser_click",
+      "name": "pim-job-subunit-open",
+      "error": false,
+      "file": "42-pim-job-subunit-open.md"
+    },
+    {
+      "step": 43,
+      "tool": "browser_snapshot",
+      "name": "pim-job-subunit-options",
+      "error": true,
+      "file": "43-pim-job-subunit-options.md"
+    },
+    {
+      "step": 44,
+      "tool": "browser_press_key",
+      "name": "pim-job-subunit-close",
+      "error": false,
+      "file": "44-pim-job-subunit-close.md"
+    },
+    {
+      "step": 45,
+      "tool": "browser_click",
+      "name": "pim-job-location-open",
+      "error": false,
+      "file": "45-pim-job-location-open.md"
+    },
+    {
+      "step": 46,
+      "tool": "browser_snapshot",
+      "name": "pim-job-location-options",
+      "error": true,
+      "file": "46-pim-job-location-options.md"
+    },
+    {
+      "step": 47,
+      "tool": "browser_press_key",
+      "name": "pim-job-location-close",
+      "error": false,
+      "file": "47-pim-job-location-close.md"
+    },
+    {
+      "step": 48,
+      "tool": "browser_navigate",
+      "name": "pim-personal-navigate",
+      "error": false,
+      "file": "48-pim-personal-navigate.md"
+    },
+    {
+      "step": 49,
+      "tool": "browser_wait_for",
+      "name": "pim-personal-wait",
+      "error": false,
+      "file": "49-pim-personal-wait.md"
+    },
+    {
+      "step": 50,
+      "tool": "browser_wait_for",
+      "name": "pim-personal-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 51,
+      "tool": "browser_snapshot",
+      "name": "pim-personal-snapshot",
+      "error": false,
+      "file": "51-pim-personal-snapshot.md"
+    },
+    {
+      "step": 52,
+      "tool": "browser_network_requests",
+      "name": "pim-personal-network",
+      "error": false,
+      "file": "52-pim-personal-network.md"
+    },
+    {
+      "step": 53,
+      "tool": "browser_click",
+      "name": "pim-personal-nationality-open",
+      "error": false,
+      "file": "53-pim-personal-nationality-open.md"
+    },
+    {
+      "step": 54,
+      "tool": "browser_snapshot",
+      "name": "pim-personal-nationality-options",
+      "error": false,
+      "file": "54-pim-personal-nationality-options.md"
+    },
+    {
+      "step": 55,
+      "tool": "browser_press_key",
+      "name": "pim-personal-nationality-close",
+      "error": false,
+      "file": "55-pim-personal-nationality-close.md"
+    },
+    {
+      "step": 56,
+      "tool": "browser_navigate",
+      "name": "pim-salary-navigate",
+      "error": false,
+      "file": "56-pim-salary-navigate.md"
+    },
+    {
+      "step": 57,
+      "tool": "browser_wait_for",
+      "name": "pim-salary-wait",
+      "error": false,
+      "file": "57-pim-salary-wait.md"
+    },
+    {
+      "step": 58,
+      "tool": "browser_wait_for",
+      "name": "pim-salary-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 59,
+      "tool": "browser_snapshot",
+      "name": "pim-salary-snapshot",
+      "error": false,
+      "file": "59-pim-salary-snapshot.md"
+    },
+    {
+      "step": 60,
+      "tool": "browser_network_requests",
+      "name": "pim-salary-network",
+      "error": false,
+      "file": "60-pim-salary-network.md"
+    },
+    {
+      "step": 61,
+      "tool": "browser_click",
+      "name": "pim-salary-add-open",
+      "error": true,
+      "file": "61-pim-salary-add-open.md"
+    },
+    {
+      "step": 62,
+      "tool": "browser_wait_for",
+      "name": "pim-salary-add-settle",
+      "error": false,
+      "file": "62-pim-salary-add-settle.md"
+    },
+    {
+      "step": 63,
+      "tool": "browser_click",
+      "name": "pim-salary-paygrade-open",
+      "error": true,
+      "file": "63-pim-salary-paygrade-open.md"
+    },
+    {
+      "step": 64,
+      "tool": "browser_snapshot",
+      "name": "pim-salary-paygrade-options",
+      "error": true,
+      "file": "64-pim-salary-paygrade-options.md"
+    },
+    {
+      "step": 65,
+      "tool": "browser_press_key",
+      "name": "pim-salary-paygrade-close",
+      "error": false,
+      "file": "65-pim-salary-paygrade-close.md"
+    },
+    {
+      "step": 66,
+      "tool": "browser_network_requests",
+      "name": "pim-salary-add-network",
+      "error": false,
+      "file": "66-pim-salary-add-network.md"
+    },
+    {
+      "step": 67,
+      "tool": "browser_navigate",
+      "name": "pim-qualifications-navigate",
+      "error": false,
+      "file": "67-pim-qualifications-navigate.md"
+    },
+    {
+      "step": 68,
+      "tool": "browser_wait_for",
+      "name": "pim-qualifications-wait",
+      "error": false,
+      "file": "68-pim-qualifications-wait.md"
+    },
+    {
+      "step": 69,
+      "tool": "browser_wait_for",
+      "name": "pim-qualifications-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 70,
+      "tool": "browser_snapshot",
+      "name": "pim-qualifications-snapshot",
+      "error": false,
+      "file": "70-pim-qualifications-snapshot.md"
+    },
+    {
+      "step": 71,
+      "tool": "browser_network_requests",
+      "name": "pim-qualifications-network",
+      "error": false,
+      "file": "71-pim-qualifications-network.md"
+    },
+    {
+      "step": 72,
+      "tool": "browser_click",
+      "name": "pim-qual-skill-add-open",
+      "error": false,
+      "file": "72-pim-qual-skill-add-open.md"
+    },
+    {
+      "step": 73,
+      "tool": "browser_wait_for",
+      "name": "pim-qual-skill-add-settle",
+      "error": false,
+      "file": "73-pim-qual-skill-add-settle.md"
+    },
+    {
+      "step": 74,
+      "tool": "browser_click",
+      "name": "pim-qual-skill-open",
+      "error": false,
+      "file": "74-pim-qual-skill-open.md"
+    },
+    {
+      "step": 75,
+      "tool": "browser_snapshot",
+      "name": "pim-qual-skill-options",
+      "error": false,
+      "file": "75-pim-qual-skill-options.md"
+    },
+    {
+      "step": 76,
+      "tool": "browser_press_key",
+      "name": "pim-qual-skill-close",
+      "error": false,
+      "file": "76-pim-qual-skill-close.md"
+    },
+    {
+      "step": 77,
+      "tool": "browser_network_requests",
+      "name": "pim-qualifications-add-network",
+      "error": false,
+      "file": "77-pim-qualifications-add-network.md"
+    },
+    {
+      "step": 78,
+      "tool": "browser_navigate",
+      "name": "pim-memberships-navigate",
+      "error": false,
+      "file": "78-pim-memberships-navigate.md"
+    },
+    {
+      "step": 79,
+      "tool": "browser_wait_for",
+      "name": "pim-memberships-wait",
+      "error": false,
+      "file": "79-pim-memberships-wait.md"
+    },
+    {
+      "step": 80,
+      "tool": "browser_wait_for",
+      "name": "pim-memberships-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 81,
+      "tool": "browser_snapshot",
+      "name": "pim-memberships-snapshot",
+      "error": false,
+      "file": "81-pim-memberships-snapshot.md"
+    },
+    {
+      "step": 82,
+      "tool": "browser_network_requests",
+      "name": "pim-memberships-network",
+      "error": false,
+      "file": "82-pim-memberships-network.md"
+    },
+    {
+      "step": 83,
+      "tool": "browser_click",
+      "name": "pim-memb-add-open",
+      "error": false,
+      "file": "83-pim-memb-add-open.md"
+    },
+    {
+      "step": 84,
+      "tool": "browser_wait_for",
+      "name": "pim-memb-add-settle",
+      "error": false,
+      "file": "84-pim-memb-add-settle.md"
+    },
+    {
+      "step": 85,
+      "tool": "browser_click",
+      "name": "pim-memb-membership-open",
+      "error": false,
+      "file": "85-pim-memb-membership-open.md"
+    },
+    {
+      "step": 86,
+      "tool": "browser_snapshot",
+      "name": "pim-memb-membership-options",
+      "error": false,
+      "file": "86-pim-memb-membership-options.md"
+    },
+    {
+      "step": 87,
+      "tool": "browser_press_key",
+      "name": "pim-memb-membership-close",
+      "error": false,
+      "file": "87-pim-memb-membership-close.md"
+    },
+    {
+      "step": 88,
+      "tool": "browser_network_requests",
+      "name": "pim-memberships-add-network",
+      "error": false,
+      "file": "88-pim-memberships-add-network.md"
+    },
+    {
+      "step": 89,
+      "tool": "browser_navigate",
+      "name": "pim-add-employee-navigate",
+      "error": false,
+      "file": "89-pim-add-employee-navigate.md"
+    },
+    {
+      "step": 90,
+      "tool": "browser_wait_for",
+      "name": "pim-add-employee-wait",
+      "error": false,
+      "file": "90-pim-add-employee-wait.md"
+    },
+    {
+      "step": 91,
+      "tool": "browser_wait_for",
+      "name": "pim-add-employee-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 92,
+      "tool": "browser_snapshot",
+      "name": "pim-add-employee-snapshot",
+      "error": false,
+      "file": "92-pim-add-employee-snapshot.md"
+    },
+    {
+      "step": 93,
+      "tool": "browser_network_requests",
+      "name": "pim-add-employee-network",
+      "error": false,
+      "file": "93-pim-add-employee-network.md"
+    },
+    {
+      "step": 94,
+      "tool": "browser_click",
+      "name": "pim-add-login-toggle",
+      "error": false,
+      "file": "94-pim-add-login-toggle.md"
+    },
+    {
+      "step": 95,
+      "tool": "browser_type",
+      "name": "pim-add-username-type",
+      "error": false,
+      "file": "95-pim-add-username-type.md"
+    },
+    {
+      "step": 96,
+      "tool": "browser_press_key",
+      "name": "pim-add-username-tab",
+      "error": false,
+      "file": "96-pim-add-username-tab.md"
+    },
+    {
+      "step": 97,
+      "tool": "browser_wait_for",
+      "name": "pim-add-username-settle",
+      "error": false,
+      "file": "97-pim-add-username-settle.md"
+    },
+    {
+      "step": 98,
+      "tool": "browser_snapshot",
+      "name": "pim-add-username-form",
+      "error": false,
+      "file": "98-pim-add-username-form.md"
+    },
+    {
+      "step": 99,
+      "tool": "browser_network_requests",
+      "name": "pim-add-username-network",
+      "error": false,
+      "file": "99-pim-add-username-network.md"
+    },
+    {
+      "step": 100,
+      "tool": "browser_navigate",
+      "name": "directory-navigate",
+      "error": false,
+      "file": "100-directory-navigate.md"
+    },
+    {
+      "step": 101,
+      "tool": "browser_wait_for",
+      "name": "directory-wait",
+      "error": false,
+      "file": "101-directory-wait.md"
+    },
+    {
+      "step": 102,
+      "tool": "browser_wait_for",
+      "name": "directory-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 103,
+      "tool": "browser_snapshot",
+      "name": "directory-snapshot",
+      "error": false,
+      "file": "103-directory-snapshot.md"
+    },
+    {
+      "step": 104,
+      "tool": "browser_network_requests",
+      "name": "directory-network",
+      "error": false,
+      "file": "104-directory-network.md"
+    },
+    {
+      "step": 105,
+      "tool": "browser_click",
+      "name": "directory-jobtitle-open",
+      "error": false,
+      "file": "105-directory-jobtitle-open.md"
+    },
+    {
+      "step": 106,
+      "tool": "browser_snapshot",
+      "name": "directory-jobtitle-options",
+      "error": false,
+      "file": "106-directory-jobtitle-options.md"
+    },
+    {
+      "step": 107,
+      "tool": "browser_press_key",
+      "name": "directory-jobtitle-close",
+      "error": false,
+      "file": "107-directory-jobtitle-close.md"
+    },
+    {
+      "step": 108,
+      "tool": "browser_click",
+      "name": "directory-location-open",
+      "error": false,
+      "file": "108-directory-location-open.md"
+    },
+    {
+      "step": 109,
+      "tool": "browser_snapshot",
+      "name": "directory-location-options",
+      "error": false,
+      "file": "109-directory-location-options.md"
+    },
+    {
+      "step": 110,
+      "tool": "browser_press_key",
+      "name": "directory-location-close",
+      "error": false,
+      "file": "110-directory-location-close.md"
+    },
+    {
+      "step": 111,
+      "tool": "browser_navigate",
+      "name": "recruitment-add-vacancy-navigate",
+      "error": false,
+      "file": "111-recruitment-add-vacancy-navigate.md"
+    },
+    {
+      "step": 112,
+      "tool": "browser_wait_for",
+      "name": "recruitment-add-vacancy-wait",
+      "error": false,
+      "file": "112-recruitment-add-vacancy-wait.md"
+    },
+    {
+      "step": 113,
+      "tool": "browser_wait_for",
+      "name": "recruitment-add-vacancy-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 114,
+      "tool": "browser_snapshot",
+      "name": "recruitment-add-vacancy-snapshot",
+      "error": false,
+      "file": "114-recruitment-add-vacancy-snapshot.md"
+    },
+    {
+      "step": 115,
+      "tool": "browser_network_requests",
+      "name": "recruitment-add-vacancy-network",
+      "error": false,
+      "file": "115-recruitment-add-vacancy-network.md"
+    },
+    {
+      "step": 116,
+      "tool": "browser_network_request",
+      "name": "recruitment-add-vacancy-body-admin_job_titles",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 117,
+      "tool": "browser_click",
+      "name": "recruitment-vacancy-jobtitle-open",
+      "error": false,
+      "file": "117-recruitment-vacancy-jobtitle-open.md"
+    },
+    {
+      "step": 118,
+      "tool": "browser_snapshot",
+      "name": "recruitment-vacancy-jobtitle-options",
+      "error": false,
+      "file": "118-recruitment-vacancy-jobtitle-options.md"
+    },
+    {
+      "step": 119,
+      "tool": "browser_press_key",
+      "name": "recruitment-vacancy-jobtitle-close",
+      "error": false,
+      "file": "119-recruitment-vacancy-jobtitle-close.md"
+    },
+    {
+      "step": 120,
+      "tool": "browser_navigate",
+      "name": "performance-add-kpi-navigate",
+      "error": false,
+      "file": "120-performance-add-kpi-navigate.md"
+    },
+    {
+      "step": 121,
+      "tool": "browser_wait_for",
+      "name": "performance-add-kpi-wait",
+      "error": false,
+      "file": "121-performance-add-kpi-wait.md"
+    },
+    {
+      "step": 122,
+      "tool": "browser_wait_for",
+      "name": "performance-add-kpi-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 123,
+      "tool": "browser_snapshot",
+      "name": "performance-add-kpi-snapshot",
+      "error": false,
+      "file": "123-performance-add-kpi-snapshot.md"
+    },
+    {
+      "step": 124,
+      "tool": "browser_network_requests",
+      "name": "performance-add-kpi-network",
+      "error": false,
+      "file": "124-performance-add-kpi-network.md"
+    },
+    {
+      "step": 125,
+      "tool": "browser_network_request",
+      "name": "performance-add-kpi-body-admin_job_titles",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 126,
+      "tool": "browser_click",
+      "name": "performance-kpi-jobtitle-open",
+      "error": false,
+      "file": "126-performance-kpi-jobtitle-open.md"
+    },
+    {
+      "step": 127,
+      "tool": "browser_snapshot",
+      "name": "performance-kpi-jobtitle-options",
+      "error": false,
+      "file": "127-performance-kpi-jobtitle-options.md"
+    },
+    {
+      "step": 128,
+      "tool": "browser_press_key",
+      "name": "performance-kpi-jobtitle-close",
+      "error": false,
+      "file": "128-performance-kpi-jobtitle-close.md"
+    },
+    {
+      "step": 129,
+      "tool": "browser_navigate",
+      "name": "leave-list-navigate",
+      "error": false,
+      "file": "129-leave-list-navigate.md"
+    },
+    {
+      "step": 130,
+      "tool": "browser_wait_for",
+      "name": "leave-list-wait",
+      "error": false,
+      "file": "130-leave-list-wait.md"
+    },
+    {
+      "step": 131,
+      "tool": "browser_wait_for",
+      "name": "leave-list-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 132,
+      "tool": "browser_snapshot",
+      "name": "leave-list-snapshot",
+      "error": false,
+      "file": "132-leave-list-snapshot.md"
+    },
+    {
+      "step": 133,
+      "tool": "browser_network_requests",
+      "name": "leave-list-network",
+      "error": false,
+      "file": "133-leave-list-network.md"
+    },
+    {
+      "step": 134,
+      "tool": "browser_click",
+      "name": "leave-list-subunit-open",
+      "error": false,
+      "file": "134-leave-list-subunit-open.md"
+    },
+    {
+      "step": 135,
+      "tool": "browser_snapshot",
+      "name": "leave-list-subunit-options",
+      "error": false,
+      "file": "135-leave-list-subunit-options.md"
+    },
+    {
+      "step": 136,
+      "tool": "browser_press_key",
+      "name": "leave-list-subunit-close",
+      "error": false,
+      "file": "136-leave-list-subunit-close.md"
+    },
+    {
+      "step": 137,
+      "tool": "browser_navigate",
+      "name": "dashboard-navigate",
+      "error": false,
+      "file": "137-dashboard-navigate.md"
+    },
+    {
+      "step": 138,
+      "tool": "browser_wait_for",
+      "name": "dashboard-wait",
+      "error": false,
+      "file": "138-dashboard-wait.md"
+    },
+    {
+      "step": 139,
+      "tool": "browser_wait_for",
+      "name": "dashboard-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 140,
+      "tool": "browser_snapshot",
+      "name": "dashboard-snapshot",
+      "error": false,
+      "file": "140-dashboard-snapshot.md"
+    },
+    {
+      "step": 141,
+      "tool": "browser_network_requests",
+      "name": "dashboard-network",
+      "error": false,
+      "file": "141-dashboard-network.md"
+    },
+    {
+      "step": 142,
+      "tool": "browser_network_request",
+      "name": "dashboard-body-dashboard_employees_time_at_work",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 143,
+      "tool": "browser_network_request",
+      "name": "dashboard-body-dashboard_employees_action_summary",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 144,
+      "tool": "browser_network_request",
+      "name": "dashboard-body-dashboard_shortcuts",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 145,
+      "tool": "browser_network_request",
+      "name": "dashboard-body-dashboard_employees_leaves",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 146,
+      "tool": "browser_network_request",
+      "name": "dashboard-body-dashboard_employees_subunit",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 147,
+      "tool": "browser_network_request",
+      "name": "dashboard-body-dashboard_employees_locations",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 148,
+      "tool": "browser_navigate",
+      "name": "admin-users-roles-navigate",
+      "error": false,
+      "file": "148-admin-users-roles-navigate.md"
+    },
+    {
+      "step": 149,
+      "tool": "browser_wait_for",
+      "name": "admin-users-roles-wait",
+      "error": false,
+      "file": "149-admin-users-roles-wait.md"
+    },
+    {
+      "step": 150,
+      "tool": "browser_wait_for",
+      "name": "admin-users-roles-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 151,
+      "tool": "browser_snapshot",
+      "name": "admin-users-roles-snapshot",
+      "error": false,
+      "file": "151-admin-users-roles-snapshot.md"
+    },
+    {
+      "step": 152,
+      "tool": "browser_network_requests",
+      "name": "admin-users-roles-network",
+      "error": false,
+      "file": "152-admin-users-roles-network.md"
+    },
+    {
+      "step": 153,
+      "tool": "browser_network_request",
+      "name": "admin-users-roles-body-admin_users",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 154,
+      "tool": "browser_click",
+      "name": "admin-users-role-open",
+      "error": false,
+      "file": "154-admin-users-role-open.md"
+    },
+    {
+      "step": 155,
+      "tool": "browser_snapshot",
+      "name": "admin-users-role-options",
+      "error": false,
+      "file": "155-admin-users-role-options.md"
+    },
+    {
+      "step": 156,
+      "tool": "browser_press_key",
+      "name": "admin-users-role-close",
+      "error": false,
+      "file": "156-admin-users-role-close.md"
+    },
+    {
+      "step": 157,
+      "tool": "browser_click",
+      "name": "admin-users-status-open",
+      "error": false,
+      "file": "157-admin-users-status-open.md"
+    },
+    {
+      "step": 158,
+      "tool": "browser_snapshot",
+      "name": "admin-users-status-options",
+      "error": false,
+      "file": "158-admin-users-status-options.md"
+    },
+    {
+      "step": 159,
+      "tool": "browser_press_key",
+      "name": "admin-users-status-close",
+      "error": false,
+      "file": "159-admin-users-status-close.md"
+    },
+    {
+      "step": 160,
+      "tool": "browser_navigate",
+      "name": "admin-adduser-roles-navigate",
+      "error": false,
+      "file": "160-admin-adduser-roles-navigate.md"
+    },
+    {
+      "step": 161,
+      "tool": "browser_wait_for",
+      "name": "admin-adduser-roles-wait",
+      "error": false,
+      "file": "161-admin-adduser-roles-wait.md"
+    },
+    {
+      "step": 162,
+      "tool": "browser_wait_for",
+      "name": "admin-adduser-roles-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 163,
+      "tool": "browser_snapshot",
+      "name": "admin-adduser-roles-snapshot",
+      "error": false,
+      "file": "163-admin-adduser-roles-snapshot.md"
+    },
+    {
+      "step": 164,
+      "tool": "browser_network_requests",
+      "name": "admin-adduser-roles-network",
+      "error": false,
+      "file": "164-admin-adduser-roles-network.md"
+    },
+    {
+      "step": 165,
+      "tool": "browser_click",
+      "name": "admin-adduser-role-open",
+      "error": false,
+      "file": "165-admin-adduser-role-open.md"
+    },
+    {
+      "step": 166,
+      "tool": "browser_snapshot",
+      "name": "admin-adduser-role-options",
+      "error": false,
+      "file": "166-admin-adduser-role-options.md"
+    },
+    {
+      "step": 167,
+      "tool": "browser_press_key",
+      "name": "admin-adduser-role-close",
+      "error": false,
+      "file": "167-admin-adduser-role-close.md"
+    },
+    {
+      "step": 168,
+      "tool": "browser_navigate",
+      "name": "logout",
+      "error": false,
+      "file": "168-logout.md"
+    },
+    {
+      "step": 169,
+      "tool": "browser_wait_for",
+      "name": "logout-wait",
+      "error": false,
+      "file": "169-logout-wait.md"
+    },
+    {
+      "step": 170,
+      "tool": "browser_network_requests",
+      "name": "login-branding-requests",
+      "error": false,
+      "file": "170-login-branding-requests.md"
+    }
+  ]
+}

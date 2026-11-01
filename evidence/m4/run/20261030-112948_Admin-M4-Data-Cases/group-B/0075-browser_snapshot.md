@@ -1,0 +1,506 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewJobTitleList
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f13e183]:
+  - row [ref=f13e185]:
+    - cell "" [ref=f13e186]:
+      - generic [ref=f13e189] [cursor=pointer]:
+        - checkbox "" [ref=f13e190]
+        - generic [ref=f13e191]: 
+    - cell "sd" [ref=f13e193]
+    - cell [ref=f13e195]
+    - cell [ref=f13e196]:
+      - generic [ref=f13e197]:
+        - button "" [ref=f13e198] [cursor=pointer]
+        - button "" [ref=f13e200] [cursor=pointer]
+  - row [ref=f13e203]:
+    - cell "" [ref=f13e204]:
+      - generic [ref=f13e207] [cursor=pointer]:
+        - checkbox "" [ref=f13e208]
+        - generic [ref=f13e209]: 
+    - cell "2b0cbcedca3c" [ref=f13e211]
+    - cell [ref=f13e213]
+    - cell [ref=f13e214]:
+      - generic [ref=f13e215]:
+        - button "" [ref=f13e216] [cursor=pointer]
+        - button "" [ref=f13e218] [cursor=pointer]
+  - row [ref=f13e221]:
+    - cell "" [ref=f13e222]:
+      - generic [ref=f13e225] [cursor=pointer]:
+        - checkbox "" [ref=f13e226]
+        - generic [ref=f13e227]: 
+    - cell "491bfbe81ea6" [ref=f13e229]
+    - cell [ref=f13e231]
+    - cell [ref=f13e232]:
+      - generic [ref=f13e233]:
+        - button "" [ref=f13e234] [cursor=pointer]
+        - button "" [ref=f13e236] [cursor=pointer]
+  - row [ref=f13e239]:
+    - cell "" [ref=f13e240]:
+      - generic [ref=f13e243] [cursor=pointer]:
+        - checkbox "" [ref=f13e244]
+        - generic [ref=f13e245]: 
+    - cell "Account Assistant" [ref=f13e247]
+    - cell [ref=f13e249]
+    - cell [ref=f13e250]:
+      - generic [ref=f13e251]:
+        - button "" [ref=f13e252] [cursor=pointer]
+        - button "" [ref=f13e254] [cursor=pointer]
+  - row [ref=f13e257]:
+    - cell "" [ref=f13e258]:
+      - generic [ref=f13e261] [cursor=pointer]:
+        - checkbox "" [ref=f13e262]
+        - generic [ref=f13e263]: 
+    - cell "Automaton Tester" [ref=f13e265]
+    - cell [ref=f13e267]
+    - cell [ref=f13e268]:
+      - generic [ref=f13e269]:
+        - button "" [ref=f13e270] [cursor=pointer]
+        - button "" [ref=f13e272] [cursor=pointer]
+  - row [ref=f13e275]:
+    - cell "" [ref=f13e276]:
+      - generic [ref=f13e279] [cursor=pointer]:
+        - checkbox "" [ref=f13e280]
+        - generic [ref=f13e281]: 
+    - cell "Chief Executive Officer" [ref=f13e283]
+    - cell [ref=f13e285]
+    - cell [ref=f13e286]:
+      - generic [ref=f13e287]:
+        - button "" [ref=f13e288] [cursor=pointer]
+        - button "" [ref=f13e290] [cursor=pointer]
+  - row [ref=f13e293]:
+    - cell "" [ref=f13e294]:
+      - generic [ref=f13e297] [cursor=pointer]:
+        - checkbox "" [ref=f13e298]
+        - generic [ref=f13e299]: 
+    - cell "Chief Financial Officer" [ref=f13e301]
+    - cell [ref=f13e303]
+    - cell [ref=f13e304]:
+      - generic [ref=f13e305]:
+        - button "" [ref=f13e306] [cursor=pointer]
+        - button "" [ref=f13e308] [cursor=pointer]
+  - row [ref=f13e311]:
+    - cell "" [ref=f13e312]:
+      - generic [ref=f13e315] [cursor=pointer]:
+        - checkbox "" [ref=f13e316]
+        - generic [ref=f13e317]: 
+    - cell "Chief Technical Officer" [ref=f13e319]
+    - cell [ref=f13e321]
+    - cell [ref=f13e322]:
+      - generic [ref=f13e323]:
+        - button "" [ref=f13e324] [cursor=pointer]
+        - button "" [ref=f13e326] [cursor=pointer]
+  - row [ref=f13e329]:
+    - cell "" [ref=f13e330]:
+      - generic [ref=f13e333] [cursor=pointer]:
+        - checkbox "" [ref=f13e334]
+        - generic [ref=f13e335]: 
+    - cell "Content Specialist" [ref=f13e337]
+    - cell [ref=f13e339]
+    - cell [ref=f13e340]:
+      - generic [ref=f13e341]:
+        - button "" [ref=f13e342] [cursor=pointer]
+        - button "" [ref=f13e344] [cursor=pointer]
+  - row [ref=f13e347]:
+    - cell "" [ref=f13e348]:
+      - generic [ref=f13e351] [cursor=pointer]:
+        - checkbox "" [ref=f13e352]
+        - generic [ref=f13e353]: 
+    - cell "Customer Success Manager" [ref=f13e355]
+    - cell [ref=f13e357]
+    - cell [ref=f13e358]:
+      - generic [ref=f13e359]:
+        - button "" [ref=f13e360] [cursor=pointer]
+        - button "" [ref=f13e362] [cursor=pointer]
+  - row [ref=f13e365]:
+    - cell "" [ref=f13e366]:
+      - generic [ref=f13e369] [cursor=pointer]:
+        - checkbox "" [ref=f13e370]
+        - generic [ref=f13e371]: 
+    - cell "d5d475adb5f7" [ref=f13e373]
+    - cell [ref=f13e375]
+    - cell [ref=f13e376]:
+      - generic [ref=f13e377]:
+        - button "" [ref=f13e378] [cursor=pointer]
+        - button "" [ref=f13e380] [cursor=pointer]
+  - row [ref=f13e383]:
+    - cell "" [ref=f13e384]:
+      - generic [ref=f13e387] [cursor=pointer]:
+        - checkbox "" [ref=f13e388]
+        - generic [ref=f13e389]: 
+    - cell "Database Administrator" [ref=f13e391]
+    - cell [ref=f13e393]
+    - cell [ref=f13e394]:
+      - generic [ref=f13e395]:
+        - button "" [ref=f13e396] [cursor=pointer]
+        - button "" [ref=f13e398] [cursor=pointer]
+  - row [ref=f13e401]:
+    - cell "" [ref=f13e402]:
+      - generic [ref=f13e405] [cursor=pointer]:
+        - checkbox "" [ref=f13e406]
+        - generic [ref=f13e407]: 
+    - cell "Finance Manager" [ref=f13e409]
+    - cell [ref=f13e411]
+    - cell [ref=f13e412]:
+      - generic [ref=f13e413]:
+        - button "" [ref=f13e414] [cursor=pointer]
+        - button "" [ref=f13e416] [cursor=pointer]
+  - row [ref=f13e419]:
+    - cell "" [ref=f13e420]:
+      - generic [ref=f13e423] [cursor=pointer]:
+        - checkbox "" [ref=f13e424]
+        - generic [ref=f13e425]: 
+    - cell "Financial Analyst" [ref=f13e427]
+    - cell [ref=f13e429]
+    - cell [ref=f13e430]:
+      - generic [ref=f13e431]:
+        - button "" [ref=f13e432] [cursor=pointer]
+        - button "" [ref=f13e434] [cursor=pointer]
+  - row [ref=f13e437]:
+    - cell "" [ref=f13e438]:
+      - generic [ref=f13e441] [cursor=pointer]:
+        - checkbox "" [ref=f13e442]
+        - generic [ref=f13e443]: 
+    - cell "Head of Support" [ref=f13e445]
+    - cell [ref=f13e447]
+    - cell [ref=f13e448]:
+      - generic [ref=f13e449]:
+        - button "" [ref=f13e450] [cursor=pointer]
+        - button "" [ref=f13e452] [cursor=pointer]
+  - row [ref=f13e455]:
+    - cell "" [ref=f13e456]:
+      - generic [ref=f13e459] [cursor=pointer]:
+        - checkbox "" [ref=f13e460]
+        - generic [ref=f13e461]: 
+    - cell "HR Associate" [ref=f13e463]
+    - cell [ref=f13e465]
+    - cell [ref=f13e466]:
+      - generic [ref=f13e467]:
+        - button "" [ref=f13e468] [cursor=pointer]
+        - button "" [ref=f13e470] [cursor=pointer]
+  - row [ref=f13e473]:
+    - cell "" [ref=f13e474]:
+      - generic [ref=f13e477] [cursor=pointer]:
+        - checkbox "" [ref=f13e478]
+        - generic [ref=f13e479]: 
+    - cell "HR Manager" [ref=f13e481]
+    - cell [ref=f13e483]
+    - cell [ref=f13e484]:
+      - generic [ref=f13e485]:
+        - button "" [ref=f13e486] [cursor=pointer]
+        - button "" [ref=f13e488] [cursor=pointer]
+  - row [ref=f13e491]:
+    - cell "" [ref=f13e492]:
+      - generic [ref=f13e495] [cursor=pointer]:
+        - checkbox "" [ref=f13e496]
+        - generic [ref=f13e497]: 
+    - cell "Idris Faicherel" [ref=f13e499]
+    - cell [ref=f13e501]
+    - cell [ref=f13e502]:
+      - generic [ref=f13e503]:
+        - button "" [ref=f13e504] [cursor=pointer]
+        - button "" [ref=f13e506] [cursor=pointer]
+  - row [ref=f13e509]:
+    - cell "" [ref=f13e510]:
+      - generic [ref=f13e513] [cursor=pointer]:
+        - checkbox "" [ref=f13e514]
+        - generic [ref=f13e515]: 
+    - cell "IT Manager" [ref=f13e517]
+    - cell [ref=f13e519]
+    - cell [ref=f13e520]:
+      - generic [ref=f13e521]:
+        - button "" [ref=f13e522] [cursor=pointer]
+        - button "" [ref=f13e524] [cursor=pointer]
+  - row [ref=f13e527]:
+    - cell "" [ref=f13e528]:
+      - generic [ref=f13e531] [cursor=pointer]:
+        - checkbox "" [ref=f13e532]
+        - generic [ref=f13e533]: 
+    - cell "Network Administrator" [ref=f13e535]
+    - cell [ref=f13e537]
+    - cell [ref=f13e538]:
+      - generic [ref=f13e539]:
+        - button "" [ref=f13e540] [cursor=pointer]
+        - button "" [ref=f13e542] [cursor=pointer]
+  - row [ref=f13e545]:
+    - cell "" [ref=f13e546]:
+      - generic [ref=f13e549] [cursor=pointer]:
+        - checkbox "" [ref=f13e550]
+        - generic [ref=f13e551]: 
+    - cell "Payroll Administrator" [ref=f13e553]
+    - cell [ref=f13e555]
+    - cell [ref=f13e556]:
+      - generic [ref=f13e557]:
+        - button "" [ref=f13e558] [cursor=pointer]
+        - button "" [ref=f13e560] [cursor=pointer]
+  - row [ref=f13e563]:
+    - cell "" [ref=f13e564]:
+      - generic [ref=f13e567] [cursor=pointer]:
+        - checkbox "" [ref=f13e568]
+        - generic [ref=f13e569]: 
+    - cell "playwright" [ref=f13e571]
+    - cell "playwright description" [ref=f13e573]
+    - cell [ref=f13e576]:
+      - generic [ref=f13e577]:
+        - button "" [ref=f13e578] [cursor=pointer]
+        - button "" [ref=f13e580] [cursor=pointer]
+  - row [ref=f13e583]:
+    - cell "" [ref=f13e584]:
+      - generic [ref=f13e587] [cursor=pointer]:
+        - checkbox "" [ref=f13e588]
+        - generic [ref=f13e589]: 
+    - cell "Pre-Sales Coordinator" [ref=f13e591]
+    - cell [ref=f13e593]
+    - cell [ref=f13e594]:
+      - generic [ref=f13e595]:
+        - button "" [ref=f13e596] [cursor=pointer]
+        - button "" [ref=f13e598] [cursor=pointer]
+  - row [ref=f13e601]:
+    - cell "" [ref=f13e602]:
+      - generic [ref=f13e605] [cursor=pointer]:
+        - checkbox "" [ref=f13e606]
+        - generic [ref=f13e607]: 
+    - cell "PW Job 1793356206209" [ref=f13e609]
+    - cell "playwright description" [ref=f13e611]
+    - cell [ref=f13e614]:
+      - generic [ref=f13e615]:
+        - button "" [ref=f13e616] [cursor=pointer]
+        - button "" [ref=f13e618] [cursor=pointer]
+  - row [ref=f13e621]:
+    - cell "" [ref=f13e622]:
+      - generic [ref=f13e625] [cursor=pointer]:
+        - checkbox "" [ref=f13e626]
+        - generic [ref=f13e627]: 
+    - cell "PW Job 1793356288116" [ref=f13e629]
+    - cell "playwright description" [ref=f13e631]
+    - cell [ref=f13e634]:
+      - generic [ref=f13e635]:
+        - button "" [ref=f13e636] [cursor=pointer]
+        - button "" [ref=f13e638] [cursor=pointer]
+  - row [ref=f13e641]:
+    - cell "" [ref=f13e642]:
+      - generic [ref=f13e645] [cursor=pointer]:
+        - checkbox "" [ref=f13e646]
+        - generic [ref=f13e647]: 
+    - cell "PW Job 1793356387508" [ref=f13e649]
+    - cell "playwright description" [ref=f13e651]
+    - cell [ref=f13e654]:
+      - generic [ref=f13e655]:
+        - button "" [ref=f13e656] [cursor=pointer]
+        - button "" [ref=f13e658] [cursor=pointer]
+  - row [ref=f13e661]:
+    - cell "" [ref=f13e662]:
+      - generic [ref=f13e665] [cursor=pointer]:
+        - checkbox "" [ref=f13e666]
+        - generic [ref=f13e667]: 
+    - cell "PW Job 1793356606866" [ref=f13e669]
+    - cell "playwright description" [ref=f13e671]
+    - cell [ref=f13e674]:
+      - generic [ref=f13e675]:
+        - button "" [ref=f13e676] [cursor=pointer]
+        - button "" [ref=f13e678] [cursor=pointer]
+  - row [ref=f13e681]:
+    - cell "" [ref=f13e682]:
+      - generic [ref=f13e685] [cursor=pointer]:
+        - checkbox "" [ref=f13e686]
+        - generic [ref=f13e687]: 
+    - cell "PW Job 1793356649468" [ref=f13e689]
+    - cell "playwright description" [ref=f13e691]
+    - cell [ref=f13e694]:
+      - generic [ref=f13e695]:
+        - button "" [ref=f13e696] [cursor=pointer]
+        - button "" [ref=f13e698] [cursor=pointer]
+  - row [ref=f13e701]:
+    - cell "" [ref=f13e702]:
+      - generic [ref=f13e705] [cursor=pointer]:
+        - checkbox "" [ref=f13e706]
+        - generic [ref=f13e707]: 
+    - cell "PW Job 1793356765908" [ref=f13e709]
+    - cell "playwright description" [ref=f13e711]
+    - cell [ref=f13e714]:
+      - generic [ref=f13e715]:
+        - button "" [ref=f13e716] [cursor=pointer]
+        - button "" [ref=f13e718] [cursor=pointer]
+  - row [ref=f13e721]:
+    - cell "" [ref=f13e722]:
+      - generic [ref=f13e725] [cursor=pointer]:
+        - checkbox "" [ref=f13e726]
+        - generic [ref=f13e727]: 
+    - cell "QA Engineer" [ref=f13e729]
+    - cell [ref=f13e731]
+    - cell [ref=f13e732]:
+      - generic [ref=f13e733]:
+        - button "" [ref=f13e734] [cursor=pointer]
+        - button "" [ref=f13e736] [cursor=pointer]
+  - row [ref=f13e739]:
+    - cell "" [ref=f13e740]:
+      - generic [ref=f13e743] [cursor=pointer]:
+        - checkbox "" [ref=f13e744]
+        - generic [ref=f13e745]: 
+    - cell "QA Lead" [ref=f13e747]
+    - cell [ref=f13e749]
+    - cell [ref=f13e750]:
+      - generic [ref=f13e751]:
+        - button "" [ref=f13e752] [cursor=pointer]
+        - button "" [ref=f13e754] [cursor=pointer]
+  - row [ref=f13e757]:
+    - cell "" [ref=f13e758]:
+      - generic [ref=f13e761] [cursor=pointer]:
+        - checkbox "" [ref=f13e762]
+        - generic [ref=f13e763]: 
+    - cell "QA_AI_1030a_JobTitle_Ed" [ref=f13e765]
+    - cell "QA_AI test record" [ref=f13e767]
+    - cell [ref=f13e770]:
+      - generic [ref=f13e771]:
+        - button "" [ref=f13e772] [cursor=pointer]
+        - button "" [ref=f13e774] [cursor=pointer]
+  - row [ref=f13e777]:
+    - cell "" [ref=f13e778]:
+      - generic [ref=f13e781] [cursor=pointer]:
+        - checkbox "" [ref=f13e782]
+        - generic [ref=f13e783]: 
+    - cell "qwer" [ref=f13e785]
+    - cell "hiii" [ref=f13e787]
+    - cell [ref=f13e790]:
+      - generic [ref=f13e791]:
+        - button "" [ref=f13e792] [cursor=pointer]
+        - button "" [ref=f13e794] [cursor=pointer]
+  - row [ref=f13e797]:
+    - cell "" [ref=f13e798]:
+      - generic [ref=f13e801] [cursor=pointer]:
+        - checkbox "" [ref=f13e802]
+        - generic [ref=f13e803]: 
+    - cell "rsjsrii" [ref=f13e805]
+    - cell "dhhdhhddjdjdjjdjdj" [ref=f13e807]
+    - cell [ref=f13e810]:
+      - generic [ref=f13e811]:
+        - button "" [ref=f13e812] [cursor=pointer]
+        - button "" [ref=f13e814] [cursor=pointer]
+  - row [ref=f13e817]:
+    - cell "" [ref=f13e818]:
+      - generic [ref=f13e821] [cursor=pointer]:
+        - checkbox "" [ref=f13e822]
+        - generic [ref=f13e823]: 
+    - cell "Sales Representative" [ref=f13e825]
+    - cell [ref=f13e827]
+    - cell [ref=f13e828]:
+      - generic [ref=f13e829]:
+        - button "" [ref=f13e830] [cursor=pointer]
+        - button "" [ref=f13e832] [cursor=pointer]
+  - row [ref=f13e835]:
+    - cell "" [ref=f13e836]:
+      - generic [ref=f13e839] [cursor=pointer]:
+        - checkbox "" [ref=f13e840]
+        - generic [ref=f13e841]: 
+    - cell "Social Media Marketer" [ref=f13e843]
+    - cell [ref=f13e845]
+    - cell [ref=f13e846]:
+      - generic [ref=f13e847]:
+        - button "" [ref=f13e848] [cursor=pointer]
+        - button "" [ref=f13e850] [cursor=pointer]
+  - row [ref=f13e853]:
+    - cell "" [ref=f13e854]:
+      - generic [ref=f13e857] [cursor=pointer]:
+        - checkbox "" [ref=f13e858]
+        - generic [ref=f13e859]: 
+    - cell "Software Architect" [ref=f13e861]
+    - cell [ref=f13e863]
+    - cell [ref=f13e864]:
+      - generic [ref=f13e865]:
+        - button "" [ref=f13e866] [cursor=pointer]
+        - button "" [ref=f13e868] [cursor=pointer]
+  - row [ref=f13e871]:
+    - cell "" [ref=f13e872]:
+      - generic [ref=f13e875] [cursor=pointer]:
+        - checkbox "" [ref=f13e876]
+        - generic [ref=f13e877]: 
+    - cell "Software Engineer" [ref=f13e879]
+    - cell [ref=f13e881]
+    - cell [ref=f13e882]:
+      - generic [ref=f13e883]:
+        - button "" [ref=f13e884] [cursor=pointer]
+        - button "" [ref=f13e886] [cursor=pointer]
+  - row [ref=f13e889]:
+    - cell "" [ref=f13e890]:
+      - generic [ref=f13e893] [cursor=pointer]:
+        - checkbox "" [ref=f13e894]
+        - generic [ref=f13e895]: 
+    - cell "Support Specialist" [ref=f13e897]
+    - cell [ref=f13e899]
+    - cell [ref=f13e900]:
+      - generic [ref=f13e901]:
+        - button "" [ref=f13e902] [cursor=pointer]
+        - button "" [ref=f13e904] [cursor=pointer]
+  - row [ref=f13e907]:
+    - cell "" [ref=f13e908]:
+      - generic [ref=f13e911] [cursor=pointer]:
+        - checkbox "" [ref=f13e912]
+        - generic [ref=f13e913]: 
+    - cell "Tariq Ziton" [ref=f13e915]
+    - cell [ref=f13e917]
+    - cell [ref=f13e918]:
+      - generic [ref=f13e919]:
+        - button "" [ref=f13e920] [cursor=pointer]
+        - button "" [ref=f13e922] [cursor=pointer]
+  - row [ref=f13e925]:
+    - cell "" [ref=f13e926]:
+      - generic [ref=f13e929] [cursor=pointer]:
+        - checkbox "" [ref=f13e930]
+        - generic [ref=f13e931]: 
+    - cell "Technical Lead" [ref=f13e933]
+    - cell "Power Platform" [ref=f13e935]
+    - cell [ref=f13e938]:
+      - generic [ref=f13e939]:
+        - button "" [ref=f13e940] [cursor=pointer]
+        - button "" [ref=f13e942] [cursor=pointer]
+  - row [ref=f13e945]:
+    - cell "" [ref=f13e946]:
+      - generic [ref=f13e949] [cursor=pointer]:
+        - checkbox "" [ref=f13e950]
+        - generic [ref=f13e951]: 
+    - cell "VP - Client Services" [ref=f13e953]
+    - cell [ref=f13e955]
+    - cell [ref=f13e956]:
+      - generic [ref=f13e957]:
+        - button "" [ref=f13e958] [cursor=pointer]
+        - button "" [ref=f13e960] [cursor=pointer]
+  - row [ref=f13e963]:
+    - cell "" [ref=f13e964]:
+      - generic [ref=f13e967] [cursor=pointer]:
+        - checkbox "" [ref=f13e968]
+        - generic [ref=f13e969]: 
+    - cell "VP - Sales & Marketing" [ref=f13e971]
+    - cell [ref=f13e973]
+    - cell [ref=f13e974]:
+      - generic [ref=f13e975]:
+        - button "" [ref=f13e976] [cursor=pointer]
+        - button "" [ref=f13e978] [cursor=pointer]
+  - row [ref=f13e981]:
+    - cell "" [ref=f13e982]:
+      - generic [ref=f13e985] [cursor=pointer]:
+        - checkbox "" [ref=f13e986]
+        - generic [ref=f13e987]: 
+    - cell "Yara Vadoun" [ref=f13e989]
+    - cell [ref=f13e991]
+    - cell [ref=f13e992]:
+      - generic [ref=f13e993]:
+        - button "" [ref=f13e994] [cursor=pointer]
+        - button "" [ref=f13e996] [cursor=pointer]
+  - row [ref=f13e999]:
+    - cell "" [ref=f13e1000]:
+      - generic [ref=f13e1003] [cursor=pointer]:
+        - checkbox "" [ref=f13e1004]
+        - generic [ref=f13e1005]: 
+    - cell "ZZ R9 Sentinel Title" [ref=f13e1007]
+    - cell [ref=f13e1009]
+    - cell [ref=f13e1010]:
+      - generic [ref=f13e1011]:
+        - button "" [ref=f13e1012] [cursor=pointer]
+        - button "" [ref=f13e1014] [cursor=pointer]
+```

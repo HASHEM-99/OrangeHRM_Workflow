@@ -1,0 +1,235 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLocations
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f15e3]:
+  - generic:
+    - complementary [ref=f15e4]:
+      - navigation "Sidepanel" [ref=f15e5]:
+        - generic [ref=f15e6]:
+          - link [ref=f15e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f15e9]
+          - text: 
+        - generic [ref=f15e10]:
+          - generic [ref=f15e11]:
+            - generic [ref=f15e12]:
+              - textbox "Search" [ref=f15e15]
+              - button "" [ref=f15e16] [cursor=pointer]
+            - separator [ref=f15e18]
+          - list [ref=f15e19]:
+            - listitem [ref=f15e20]:
+              - link "Admin" [ref=f15e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f15e25]:
+              - link "PIM" [ref=f15e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f15e41]:
+              - link "Leave" [ref=f15e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f15e46]:
+              - link "Time" [ref=f15e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f15e54]:
+              - link "Recruitment" [ref=f15e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f15e62]:
+              - link "My Info" [ref=f15e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f15e70]:
+              - link "Performance" [ref=f15e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f15e80]:
+              - link "Dashboard" [ref=f15e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f15e85]:
+              - link "Directory" [ref=f15e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f15e90]:
+              - link "Maintenance" [ref=f15e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f15e96]:
+              - link "Claim" [ref=f15e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f15e105]:
+              - link "Buzz" [ref=f15e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f15e110]:
+      - generic [ref=f15e111]:
+        - generic [ref=f15e112]:
+          - text: 
+          - generic [ref=f15e113]:
+            - heading "Admin" [level=6] [ref=f15e114]
+            - heading "/ Organization" [level=6] [ref=f15e115]
+        - link [ref=f15e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f15e118] [cursor=pointer]
+        - list [ref=f15e124]:
+          - listitem [ref=f15e125]:
+            - generic [ref=f15e126] [cursor=pointer]:
+              - img "profile picture" [ref=f15e127]
+              - paragraph [ref=f15e128]: manda Don
+              - generic [ref=f15e129]: 
+      - navigation "Topbar Menu" [ref=f15e131]:
+        - list [ref=f15e132]:
+          - listitem [ref=f15e133] [cursor=pointer]:
+            - generic [ref=f15e134]:
+              - text: User Management
+              - generic [ref=f15e135]: 
+          - listitem [ref=f15e136] [cursor=pointer]:
+            - generic [ref=f15e137]:
+              - text: Job
+              - generic [ref=f15e138]: 
+          - listitem [ref=f15e139] [cursor=pointer]:
+            - generic [ref=f15e140]:
+              - text: Organization
+              - generic [ref=f15e141]: 
+          - listitem [ref=f15e142] [cursor=pointer]:
+            - generic [ref=f15e143]:
+              - text: Qualifications
+              - generic [ref=f15e144]: 
+          - listitem [ref=f15e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f15e146]:
+              - /url: "#"
+          - listitem [ref=f15e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f15e148]:
+              - /url: "#"
+          - listitem [ref=f15e149] [cursor=pointer]:
+            - generic [ref=f15e150]:
+              - text: Configuration
+              - generic [ref=f15e151]: 
+          - button "" [ref=f15e153] [cursor=pointer]
+  - generic [ref=f15e155]:
+    - generic [ref=f15e157]:
+      - generic [ref=f15e158]:
+        - generic [ref=f15e159]:
+          - heading "Locations" [level=5] [ref=f15e161]
+          - button "" [ref=f15e164] [cursor=pointer]
+        - separator [ref=f15e166]
+        - generic [ref=f15e168]:
+          - generic [ref=f15e170]:
+            - generic [ref=f15e172]:
+              - generic [ref=f15e173]: Name
+              - textbox [ref=f15e176]
+            - generic [ref=f15e178]:
+              - generic [ref=f15e179]: City
+              - textbox [ref=f15e182]
+            - generic [ref=f15e184]:
+              - generic [ref=f15e185]: Country
+              - generic [ref=f15e189] [cursor=pointer]:
+                - generic [ref=f15e190]: "-- Select --"
+                - generic [ref=f15e191]: 
+          - separator [ref=f15e193]
+          - generic [ref=f15e194]:
+            - button "Reset" [ref=f15e195] [cursor=pointer]
+            - button "Search" [ref=f15e196] [cursor=pointer]
+      - generic [ref=f15e197]:
+        - button " Add" [ref=f15e200] [cursor=pointer]:
+          - generic [ref=f15e201]: 
+          - text: Add
+        - generic [ref=f15e202]:
+          - separator [ref=f15e203]
+          - generic [ref=f15e204]: (4) Records Found
+        - table [ref=f15e207]:
+          - rowgroup [ref=f15e208]:
+            - row [ref=f15e209]:
+              - columnheader "" [ref=f15e210]:
+                - generic [ref=f15e212] [cursor=pointer]:
+                  - checkbox "" [ref=f15e213]
+                  - generic [ref=f15e214]: 
+              - columnheader "Name " [ref=f15e216]:
+                - text: Name
+                - generic [ref=f15e217]:
+                  - generic [ref=f15e218] [cursor=pointer]: 
+                  - text:  
+              - columnheader "City " [ref=f15e219]:
+                - text: City
+                - generic [ref=f15e220]:
+                  - generic [ref=f15e221] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Country " [ref=f15e222]:
+                - text: Country
+                - generic [ref=f15e223]:
+                  - generic [ref=f15e224] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Phone " [ref=f15e225]:
+                - text: Phone
+                - generic [ref=f15e226]:
+                  - generic [ref=f15e227] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Number of Employees " [ref=f15e228]:
+                - text: Number of Employees
+                - generic [ref=f15e229]:
+                  - generic [ref=f15e230] [cursor=pointer]: 
+                  - text:  
+              - columnheader "Actions" [ref=f15e231]
+          - rowgroup [ref=f15e232]:
+            - row [ref=f15e234]:
+              - cell "" [ref=f15e235]:
+                - generic [ref=f15e238] [cursor=pointer]:
+                  - checkbox "" [ref=f15e239]
+                  - generic [ref=f15e240]: 
+              - cell "<b>QA</b> Zoë swarmm4 & \"q\"" [ref=f15e242]
+              - cell [ref=f15e244]
+              - cell "Afghanistan" [ref=f15e245]
+              - cell [ref=f15e247]
+              - cell "0" [ref=f15e248]
+              - cell [ref=f15e250]:
+                - generic [ref=f15e251]:
+                  - button "" [ref=f15e252] [cursor=pointer]
+                  - button "" [ref=f15e254] [cursor=pointer]
+            - row [ref=f15e257]:
+              - cell "" [ref=f15e258]:
+                - generic [ref=f15e261] [cursor=pointer]:
+                  - checkbox "" [ref=f15e262]
+                  - generic [ref=f15e263]: 
+              - cell "Canadian Regional HQ" [ref=f15e265]
+              - cell "Ottawa" [ref=f15e267]
+              - cell "Canada" [ref=f15e269]
+              - cell "1-876-267-6999" [ref=f15e271]
+              - cell "1" [ref=f15e273]
+              - cell [ref=f15e275]:
+                - generic [ref=f15e276]:
+                  - button "" [ref=f15e277] [cursor=pointer]
+                  - button "" [ref=f15e279] [cursor=pointer]
+            - row [ref=f15e282]:
+              - cell "" [ref=f15e283]:
+                - generic [ref=f15e286] [cursor=pointer]:
+                  - checkbox "" [ref=f15e287]
+                  - generic [ref=f15e288]: 
+              - cell "HQ - CA, USA" [ref=f15e290]
+              - cell "California" [ref=f15e292]
+              - cell "United States" [ref=f15e294]
+              - cell "1-888-452-1508" [ref=f15e296]
+              - cell "0" [ref=f15e298]
+              - cell [ref=f15e300]:
+                - generic [ref=f15e301]:
+                  - button "" [ref=f15e302] [cursor=pointer]
+                  - button "" [ref=f15e304] [cursor=pointer]
+            - row [ref=f15e307]:
+              - cell "" [ref=f15e308]:
+                - generic [ref=f15e311] [cursor=pointer]:
+                  - checkbox "" [ref=f15e312]
+                  - generic [ref=f15e313]: 
+              - cell "QA swarmm4" [ref=f15e315]
+              - cell [ref=f15e317]
+              - cell "Afghanistan" [ref=f15e318]
+              - cell "+1-555-0100" [ref=f15e320]
+              - cell "0" [ref=f15e322]
+              - cell [ref=f15e324]:
+                - generic [ref=f15e325]:
+                  - button "" [ref=f15e326] [cursor=pointer]
+                  - button "" [ref=f15e328] [cursor=pointer]
+    - generic [ref=f15e331]:
+      - paragraph [ref=f15e332]: OrangeHRM OS 5.9
+      - paragraph [ref=f15e333]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f15e334] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

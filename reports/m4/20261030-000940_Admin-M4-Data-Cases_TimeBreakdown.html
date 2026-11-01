@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDC Integration - Execution Time Breakdown</title>
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+    --time-exec:#2A78D6; --time-wait:#C98A17; --time-claude:#7C5CE0; --time-report:#0C9488; --time-overhead:#7C8AA0;
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Consolas,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+      --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+      --line:#232E40; --line-strong:#324058;
+      --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+      --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+      --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+      --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+      --shadow:rgba(0,0,0,0.5);
+      --time-exec:#3987E5; --time-wait:#E3A730; --time-claude:#9B85F0; --time-report:#2FD1C0; --time-overhead:#8290A6;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+    --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+    --line:#232E40; --line-strong:#324058;
+    --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+    --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+    --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+    --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+    --shadow:rgba(0,0,0,0.5);
+    --time-exec:#3987E5; --time-wait:#E3A730; --time-claude:#9B85F0; --time-report:#2FD1C0; --time-overhead:#8290A6;
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+    --time-exec:#2A78D6; --time-wait:#C98A17; --time-claude:#7C5CE0; --time-report:#0C9488; --time-overhead:#7C8AA0;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:var(--font-sans);
+        font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+  a{ color:var(--accent-ink); }
+  .wrap{ max-width:1040px; margin:0 auto; padding:32px 20px 80px; }
+  .dashboard-card{ background:var(--surface); border:1px solid var(--line-strong); border-radius:24px; padding:24px; }
+  code,.mono{ font-family:var(--font-mono); font-size:.92em; }
+  .tb-back{ font-size:13px; color:var(--ink-muted); text-decoration:none; }
+  .tb-back:hover{ text-decoration:underline; }
+  .header{ margin-bottom:20px; }
+  .header h1{ font-size:30px; font-weight:800; margin:10px 0 8px; }
+  .meta-card{ margin-top:8px; }
+  .fields{ display:flex; flex-direction:column; gap:4px; margin:4px 0 6px; }
+  .field-row{ display:flex; flex-wrap:wrap; gap:4px 28px; }
+  .field{ font-size:14px; display:flex; gap:6px; }
+  .field .k{ color:var(--ink-2); font-weight:700; font-size:15px; letter-spacing:normal; text-transform:none; flex-shrink:0; }
+  .field .k::after{ content:':'; }
+  .field .v{ color:var(--ink); }
+  h2.section-num{ font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 14px; }
+  .empty{ color:var(--ink-muted); font-size:13px; font-style:italic; }
+
+  .tb-cat-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:22px; }
+  .tb-cat-card{ text-align:center; }
+  .tb-cat-card .val{ font-size:22px; font-weight:700; color:var(--ink); }
+  .tb-cat-card .pct{ font-size:13px; font-weight:600; margin-top:2px; }
+  .tb-cat-card .lbl{ font-size:12px; color:var(--ink-muted); margin-top:4px; }
+  .tb-cat-card .swatch{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle; }
+  .tb-cat-card.exec .pct{ color:var(--time-exec); }
+  .tb-cat-card.wait .pct{ color:var(--time-wait); }
+  .tb-cat-card.claude .pct{ color:var(--time-claude); }
+  .tb-cat-card.report .pct{ color:var(--time-report); }
+  .tb-cat-card.overhead .pct{ color:var(--time-overhead); }
+
+  .tb-bars{ display:flex; flex-direction:column; gap:10px; margin:18px 0 20px; }
+  .tb-bar-row{ display:flex; align-items:center; gap:14px; }
+  .tb-bar-label{ width:180px; flex-shrink:0; font-size:13px; font-weight:600; color:var(--ink-2); display:flex; align-items:center; gap:8px; }
+  .tb-bar-track{ flex:1 1 auto; background:var(--surface-2); border-radius:7px; height:16px; overflow:hidden; }
+  .tb-bar-fill{ height:100%; border-radius:7px; }
+  .tb-bar-value{ width:170px; flex-shrink:0; text-align:right; font-size:12.5px; color:var(--ink-2); font-family:var(--font-mono); }
+
+  .tb-reconcile{ font-size:13px; color:var(--ink-2); margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+  .tb-reconcile b{ color:var(--ink); }
+  .tb-warning{ background:var(--warning-wash); border:1px solid var(--warning); border-radius:12px; padding:12px 14px; margin-top:12px; font-size:13px; color:var(--ink); }
+  .tb-warning .w-title{ font-weight:700; color:var(--warning); margin-bottom:4px; }
+
+  table.tb-table{ width:100%; border-collapse:collapse; font-size:13px; }
+  table.tb-table th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); font-weight:700; padding:8px 10px; border-bottom:1px solid var(--line-strong); white-space:nowrap; }
+  table.tb-table td{ padding:9px 10px; border-bottom:1px solid var(--line); color:var(--ink-2); vertical-align:top; overflow-wrap:anywhere; }
+  table.tb-table tr:last-child td{ border-bottom:none; }
+  table.tb-table td.num, table.tb-table th.num{ text-align:right; font-family:var(--font-mono); white-space:nowrap; }
+  .tb-table-wrap{ overflow-x:auto; }
+  table.tb-table tr.tb-sub td{ background:rgba(127,127,127,.06); font-size:12.5px; }
+  table.tb-table tr.tb-sub td:first-child{ padding-left:28px; }
+  .tb-sub-arrow{ color:var(--ink-muted); margin-right:8px; }
+  table.tb-table tfoot td{ border-top:1px solid var(--line-strong); padding-top:12px; }
+  .tb-foot-note{ font-weight:400; color:var(--ink-muted); font-size:12px; }
+
+  .tc-toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; position:sticky; top:0; z-index:5; background:var(--paper); padding:6px 0; }
+  .tc-toolbar input[type="search"]{ flex:1 1 220px; min-width:160px; padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+  .tc-toolbar select{ padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+  .tc-toolbar button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+  .tc-toolbar button:hover{ background:var(--surface-2); }
+  #tcbReset{ color:var(--critical); border-color:var(--critical); }
+  #tcbReset:hover{ background:var(--critical-wash); }
+  .tc-toolbar .tc-count{ font-size:12px; color:var(--ink-muted); margin-left:auto; white-space:nowrap; }
+  .tb-no-results{ padding:24px 16px; text-align:center; color:var(--critical); font-size:15px; font-weight:700; background:var(--critical-wash); border:1px solid var(--critical); border-radius:12px; margin-top:8px; }
+  .tb-no-results.js-hidden{ display:none; }
+
+  table.tcb-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table.tcb-table th{ text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--ink-muted); font-weight:700; padding:8px 9px; border-bottom:1px solid var(--line-strong); white-space:nowrap; cursor:pointer; user-select:none; }
+  table.tcb-table th:hover{ color:var(--ink); }
+  table.tcb-table th .sort-arrow{ font-size:9px; margin-left:3px; color:var(--accent-ink); }
+  table.tcb-table td{ padding:8px 9px; border-bottom:1px solid var(--line); color:var(--ink-2); vertical-align:top; overflow-wrap:anywhere; }
+  table.tcb-table td.num{ text-align:right; font-family:var(--font-mono); white-space:nowrap; }
+  table.tcb-table tr.js-hidden{ display:none; }
+  .badge{ font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px; white-space:nowrap; }
+  .badge.PASS{ background:var(--good-wash); color:var(--good); }
+  .badge.FAIL{ background:var(--critical-wash); color:var(--critical); }
+  .badge.BLOCKED{ background:var(--serious-wash); color:var(--serious); }
+  .timing-partial{ font-size:10.5px; font-style:italic; color:var(--warning); display:block; margin-top:2px; }
+
+  .tb-timeline{ display:flex; flex-direction:column; }
+  .tb-tl-row{ display:flex; gap:14px; padding:7px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .tb-tl-row:last-child{ border-bottom:none; }
+  .tb-tl-time{ width:150px; flex-shrink:0; font-family:var(--font-mono); color:var(--ink-muted); font-size:12px; }
+  .tb-tl-label{ color:var(--ink-2); }
+  .tb-tl-label b{ color:var(--ink); }
+
+  .tb-overhead-box{ margin:0; padding:0; }
+  .tb-overhead-box .oh-title{ font-size:12px; font-weight:700; color:var(--ink-2); margin-bottom:8px; }
+  .tb-oh-rows{ display:flex; flex-direction:column; gap:6px; }
+  .tb-oh-row{ display:grid; grid-template-columns:minmax(0,1fr) 90px 80px; align-items:center; column-gap:16px; font-size:12.5px; color:var(--ink-2); }
+  .tb-oh-row .oh-val{ font-family:var(--font-mono); color:var(--ink); white-space:nowrap; text-align:right; }
+  .tb-phase-note{ font-size:12px; color:var(--ink-muted); margin:-6px 0 14px; }
+
+  /* --- overhead-row detail popup (added 2026-09-30): every .tb-oh-row opens #tbModal --- */
+  .tb-oh-row.tb-oh-click{ cursor:pointer; padding:6px 8px; margin:0 -8px; border-radius:8px; border:1px solid transparent; }
+  .tb-oh-row.tb-oh-click:hover, .tb-oh-row.tb-oh-click:focus-visible{ background:var(--accent-wash); border-color:var(--accent); outline:none; }
+  .tb-table tr.tb-oh-click{ cursor:pointer; }
+  .tb-table tr.tb-oh-click:hover td, .tb-table tr.tb-oh-click:focus-visible td{ background:var(--accent-wash); }
+  .tb-table td.oh-more{ color:var(--accent-ink); font-size:11px; font-weight:700; white-space:nowrap; text-align:right; }
+  .tb-oh-row .oh-more{ color:var(--accent-ink); font-size:11px; font-weight:700; white-space:nowrap; text-align:right; }
+  @media (max-width:560px){ .tb-oh-row{ grid-template-columns:minmax(0,1fr) auto; } .tb-oh-row .oh-more{ display:none; } }
+  .tb-modal{ position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(10,14,21,.55); }
+  .tb-modal.js-hidden{ display:none; }
+  .tb-modal-card{ background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); border-radius:14px; box-shadow:0 18px 50px var(--shadow); width:min(720px,100%); max-height:88vh; overflow:auto; padding:20px 22px; }
+  .tb-modal-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px; }
+  .tb-modal-title{ font-size:16px; font-weight:700; }
+  .tb-modal-x{ border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink); border-radius:8px; padding:2px 10px; font-size:16px; cursor:pointer; }
+  .tb-modal-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .tb-modal-grid .mg{ background:var(--surface-2); border-radius:10px; padding:8px 12px; }
+  .tb-modal-grid .mg .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); font-weight:700; }
+  .tb-modal-grid .mg .v{ font-size:13px; font-family:var(--font-mono); margin-top:2px; }
+  .tb-modal h4{ margin:12px 0 4px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2); }
+  .tb-modal p, .tb-modal li{ font-size:13px; line-height:1.55; color:var(--ink-2); margin:0 0 4px; }
+  .tb-modal ol{ margin:0; padding-left:20px; }
+  .tb-modal .mnote{ margin-top:14px; font-size:11.5px; color:var(--ink-muted); }
+  /* --- collapsible sections 2-6 (click the title) --- */
+  details.tb-sec{ margin:0; }
+  details.tb-sec > summary{ font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 14px; cursor:pointer; list-style:none; }
+  details.tb-sec > summary::-webkit-details-marker{ display:none; }
+  details.tb-sec > summary:hover{ color:var(--accent-ink); }
+  /* --- Expand all / Collapse all above section 2 --- */
+.tc-actions{ display:flex; justify-content:flex-end; gap:8px; margin:32px 0 8px; }
+.tc-actions button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+.tc-cat-actions{ display:flex; justify-content:flex-end; gap:8px; margin:4px 0 10px; }
+.tc-cat-actions button{ padding:5px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:11px; font-weight:600; cursor:pointer; }
+.tc-cat-actions button:hover{ background:var(--surface-2); }
+.tc-actions button:hover{ background:var(--surface-2); }
+</style>
+</head><body><div class="wrap">
+
+<a class="tb-back" href="./20261030-000940_Admin-M4-Data-Cases.html">&larr; Back to QA Execution Report</a>
+
+<div class="header">
+<h1>Execution Time Breakdown</h1>
+</div>
+
+<div class="meta-card dashboard-card">
+<div class="field-row">
+<div class="field"><span class="k">Total Duration</span><span class="v">47m 36s</span></div>
+<div class="field"><span class="k">Execution Start</span><span class="v">2026-10-30 00:09:40 UTC</span></div>
+<div class="field"><span class="k">Execution End</span><span class="v">2026-10-30 00:57:16 UTC</span></div>
+</div>
+</div>
+
+<h2 class="section-num">1. Time Breakdown</h2>
+<div class="tb-cat-cards">
+<div class="tb-cat-card exec dashboard-card"><div class="val">43m 48s</div><div class="pct">92.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-exec)"></span>Test Case Execution</div></div>
+<div class="tb-cat-card wait dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-wait)"></span>Waiting</div></div>
+<div class="tb-cat-card claude dashboard-card"><div class="val">0s</div><div class="pct">0.0%</div><div class="lbl"><span class="swatch" style="background:var(--time-claude)"></span>Claude / AI Processing</div></div>
+<div class="tb-cat-card report dashboard-card"><div class="val">4s</div><div class="pct">0.1%</div><div class="lbl"><span class="swatch" style="background:var(--time-report)"></span>Reporting</div></div>
+<div class="tb-cat-card overhead dashboard-card"><div class="val">3m 44s</div><div class="pct">7.8%</div><div class="lbl"><span class="swatch" style="background:var(--time-overhead)"></span>Other / Overhead</div></div>
+</div>
+
+<div class="dashboard-card">
+<div class="tb-bars">
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-exec)"></span>Test Case Execution</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:92.0%;background:var(--time-exec)"></div></div><div class="tb-bar-value">43m 48s &middot; 92.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-wait)"></span>Waiting</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-wait)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-claude)"></span>Claude / AI Processing</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.0%;background:var(--time-claude)"></div></div><div class="tb-bar-value">0s &middot; 0.0%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-report)"></span>Reporting</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:0.1%;background:var(--time-report)"></div></div><div class="tb-bar-value">4s &middot; 0.1%</div></div>
+<div class="tb-bar-row"><div class="tb-bar-label"><span class="swatch" style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--time-overhead)"></span>Other / Overhead</div><div class="tb-bar-track"><div class="tb-bar-fill" style="width:7.8%;background:var(--time-overhead)"></div></div><div class="tb-bar-value">3m 44s &middot; 7.8%</div></div>
+</div>
+
+<div class="tb-reconcile">Accounted Time: <b>47m 36s</b> &nbsp;=&nbsp; Total Duration: <b>47m 36s</b> &nbsp;&#10003;</div>
+</div>
+
+<div class="tc-actions">
+<button type="button" id="tbExpandAll">Expand all</button>
+<button type="button" id="tbCollapseAll">Collapse all</button>
+</div>
+<details class="tb-sec" open><summary>2. Execution Phases</summary>
+<div class="tb-phase-note">Phases are wall-clock stages of the run. The <b>Test Execution</b> phase (47m 6s) is longer than <b>Test Case Execution</b> (43m 48s, section 1) because it also contains idle time between calls. Click a phase row for the breakdown.</div>
+<div class="dashboard-card tb-table-wrap">
+<table class="tb-table">
+<thead><tr><th>Phase</th><th>Start</th><th>End</th><th class="num">Duration</th><th class="num">%</th><th></th></tr></thead>
+<tbody>
+<tr class="tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Test Execution phase&quot;,&quot;start&quot;:&quot;2026-10-30 00:10:10 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;duration&quot;:&quot;47m 6s&quot;,&quot;share&quot;:&quot;98.9% of total&quot;,&quot;before&quot;:&quot;Idle for 30s after the run started (no phase was running).&quot;,&quot;after&quot;:&quot;Next: Report Generation phase, starting 00:57:16.&quot;,&quot;steps&quot;:[&quot;Sending the API calls and checking their responses (the test cases themselves), plus the time spent reading results and preparing the next call.&quot;,&quot;API calls in flight: 43m 48s (this is the Test Case Execution card; each call counted once).&quot;,&quot;Idle inside the phase: 3m 18s = phase 47m 6s minus calls 43m 48s. It is counted as Overhead, not as test time.&quot;,&quot;Idle 1m 6s between 00:49:37 and 00:50:43 (TC-ADM-032 finished; next call had not started).&quot;,&quot;Idle 46s between 00:50:44 and 00:51:30 (TC-ADM-035 finished; next call had not started).&quot;,&quot;Idle 41s between 00:55:41 and 00:56:22 (TC-ADM-025 finished; next call had not started).&quot;,&quot;Idle 14s between 00:47:41 and 00:47:55 (TC-ADM-145 finished; next call had not started).&quot;,&quot;Idle 12s between 00:48:58 and 00:49:10 (TC-ADM-024 finished; next call had not started).&quot;,&quot;Idle 10s between 00:49:25 and 00:49:36 (TC-ADM-031 finished; next call had not started).&quot;,&quot;Idle 6s between 00:57:10 and 00:57:16 (TC-ADM-148 finished; next call had not started).&quot;],&quot;note&quot;:&quot;Phase times are wall-clock; they are not the same as the five categories in section 1, and gaps between phases belong to no phase.&quot;}"><td>Test Execution</td><td>00:10:10</td><td>00:57:16</td><td class="num">47m 6s</td><td class="num">98.9%</td><td class="oh-more">Details &rsaquo;</td></tr>
+<tr class="tb-oh-click tb-sub" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Per-test-case JSONL + Markdown writes&quot;,&quot;start&quot;:&quot;2026-10-30 00:14:31 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:57:10 UTC&quot;,&quot;duration&quot;:&quot;3.67s&quot;,&quot;share&quot;:&quot;0.1% of total (sum of the 35 windows)&quot;,&quot;before&quot;:&quot;Right before: Phase \&quot;Test Execution\&quot; started at 00:10:10.&quot;,&quot;after&quot;:&quot;Right after: Phase \&quot;Finalization\&quot; started at 00:57:10.&quot;,&quot;steps&quot;:[&quot;For each of the 35 test cases: appended its line to the .jsonl, then re-rendered the whole .md from the log. The time is the window around that one append + render.&quot;,&quot;Average 105 ms per test case; shortest 72 ms (TC-API-014), longest 159 ms (TC-ADM-063).&quot;,&quot;Slowest five: TC-ADM-063 159 ms, TC-ADM-093 141 ms, TC-ADM-034 130 ms, TC-ADM-148 122 ms, TC-ADM-030 121 ms.&quot;],&quot;note&quot;:&quot;Each write is charged to its own test case in the Reporting column of the Test Case Time table. The time between writes is not counted here (it is in Other / Overhead).&quot;}"><td><span class="tb-sub-arrow">&#8627;</span>Per-test-case JSONL + Markdown writes (35 test cases)</td><td>00:14:31</td><td>00:57:10</td><td class="num">3.67s</td><td class="num">0.1%</td><td class="oh-more">Details &rsaquo;</td></tr>
+<tr class="tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Report Generation phase&quot;,&quot;start&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;duration&quot;:&quot;216 ms&quot;,&quot;share&quot;:&quot;0.0% of total&quot;,&quot;before&quot;:&quot;Test Execution phase ended at 00:57:16.&quot;,&quot;after&quot;:&quot;Run ended at 00:57:16.&quot;,&quot;steps&quot;:[&quot;Rendering the final HTML report and this Time Breakdown page.&quot;,&quot;Reporting step inside this phase: Final HTML Report Generation (0s).&quot;,&quot;Reporting step inside this phase: Time Breakdown Report Generation (0s).&quot;,&quot;Only the instants the log records as reporting count as Reporting time; the phase boundaries here are the moments the renders started and ended.&quot;],&quot;note&quot;:&quot;Phase times are wall-clock; they are not the same as the five categories in section 1, and gaps between phases belong to no phase.&quot;}"><td>Report Generation</td><td>00:57:16</td><td>00:57:16</td><td class="num">216 ms</td><td class="num">0.0%</td><td class="oh-more">Details &rsaquo;</td></tr>
+<tr class="tb-oh-click tb-sub" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Final HTML Report Generation&quot;,&quot;start&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;duration&quot;:&quot;114 ms&quot;,&quot;share&quot;:&quot;0.0% of total&quot;,&quot;before&quot;:&quot;Right before: Phase \&quot;Report Generation\&quot; started at 00:57:16.&quot;,&quot;after&quot;:&quot;Right after: Phase \&quot;Report Generation\&quot; ended at 00:57:16.&quot;,&quot;steps&quot;:[&quot;Rendered the single self-contained QA report (.html) from the finished .jsonl: summary donut, category cards, per-test-case request/response panels, findings, proposed SPEC.md updates and clean-up list.&quot;],&quot;note&quot;:&quot;Run-level work, not attributable to one test case: it appears in the Reporting card but in no test case row.&quot;}"><td><span class="tb-sub-arrow">&#8627;</span>Final HTML Report Generation</td><td>00:57:16</td><td>00:57:16</td><td class="num">114 ms</td><td class="num">0.0%</td><td class="oh-more">Details &rsaquo;</td></tr>
+<tr class="tb-oh-click tb-sub" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Time Breakdown Report Generation&quot;,&quot;start&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;duration&quot;:&quot;101 ms&quot;,&quot;share&quot;:&quot;0.0% of total&quot;,&quot;before&quot;:&quot;Right before: Phase \&quot;Report Generation\&quot; started at 00:57:16.&quot;,&quot;after&quot;:&quot;Right after: Phase \&quot;Report Generation\&quot; ended at 00:57:16.&quot;,&quot;steps&quot;:[&quot;Rendered this Time Breakdown page from the .jsonl timestamps (categories, phases, AI operations, reporting, per-test-case table, timeline, overhead).&quot;],&quot;note&quot;:&quot;Run-level work, not attributable to one test case: it appears in the Reporting card but in no test case row.&quot;}"><td><span class="tb-sub-arrow">&#8627;</span>Time Breakdown Report Generation</td><td>00:57:16</td><td>00:57:16</td><td class="num">101 ms</td><td class="num">0.0%</td><td class="oh-more">Details &rsaquo;</td></tr>
+</tbody>
+<tfoot><tr><td colspan="3"><b>Total Reporting Time</b> <span class="tb-foot-note">(sum of the &#8627; rows above)</span></td><td class="num"><b>3.89s</b></td><td colspan="2" class="num"><span class="tb-foot-note">card: 4s rounded</span></td></tr></tfoot>
+</table>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>3. Claude / AI Operations</summary>
+<div class="dashboard-card tb-table-wrap">
+<div class="empty">No AI operations recorded for this run.</div>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>4. Test Case Time</summary>
+<div class="tc-toolbar dashboard-card">
+<input type="search" id="tcbSearch" placeholder="Search test case ID or title...">
+<select id="tcbStatusFilter">
+<option value="">All statuses</option>
+<option value="PASS">Passed</option>
+<option value="FAIL">Failed</option>
+<option value="BLOCKED">Blocked</option>
+</select>
+<select id="tcbCategoryFilter">
+<option value="">All categories</option>
+<option value="positive">Positive</option>
+<option value="validation">Validation</option>
+<option value="negative">Negative</option>
+<option value="integration">Integration</option>
+<option value="authorization">Authorization</option>
+</select>
+<button type="button" id="tcbReset">Reset</button>
+<span class="tc-count" id="tcbCount">35 / 35 shown</span>
+</div>
+<div class="tb-no-results js-hidden" id="tcbNoResults">No test cases match the current search/filter.</div>
+<div class="dashboard-card tb-table-wrap">
+<table class="tcb-table" id="tcbTable">
+<thead><tr>
+<th data-sort="idx" data-type="num">#</th>
+<th data-sort="tcid" data-type="text">Test Case ID</th>
+<th data-sort="title" data-type="text">Test Case</th>
+<th data-sort="status" data-type="text">Status</th>
+<th data-sort="start" data-type="num">Start</th>
+<th data-sort="end" data-type="num">End</th>
+<th data-sort="exec" data-type="num" class="num">Execution</th>
+<th data-sort="wait" data-type="num" class="num">Waiting</th>
+<th data-sort="claude" data-type="num" class="num">Claude</th>
+<th data-sort="report" data-type="num" class="num">Reporting</th>
+<th data-sort="total" data-type="num" class="num">Total</th>
+</tr></thead>
+<tbody>
+<tr data-tcid="TC-ADM-041" data-title="Admin creates, renames and deletes a job title" data-status="PASS" data-cat="positive">
+<td data-sort-v="1">1</td>
+<td>TC-ADM-041</td>
+<td>Admin creates, renames and deletes a job title</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319010632">00:10:10</td>
+<td data-sort-v="1793319271382">00:14:31</td>
+<td class="num" data-sort-v="65098">1m 5s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="107">107 ms</td>
+<td class="num" data-sort-v="65205">1m 5s</td>
+</tr>
+<tr data-tcid="TC-ADM-060" data-title="Admin creates, renames and deletes an employment status" data-status="PASS" data-cat="positive">
+<td data-sort-v="2">2</td>
+<td>TC-ADM-060</td>
+<td>Admin creates, renames and deletes an employment status</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319271490">00:14:31</td>
+<td data-sort-v="1793319447056">00:17:27</td>
+<td class="num" data-sort-v="43864">43.9s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="116">116 ms</td>
+<td class="num" data-sort-v="43980">44.0s</td>
+</tr>
+<tr data-tcid="TC-ADM-063" data-title="Admin creates, renames and deletes a job category" data-status="PASS" data-cat="positive">
+<td data-sort-v="3">3</td>
+<td>TC-ADM-063</td>
+<td>Admin creates, renames and deletes a job category</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319447174">00:17:27</td>
+<td data-sort-v="1793319594806">00:19:54</td>
+<td class="num" data-sort-v="36890">36.9s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="159">159 ms</td>
+<td class="num" data-sort-v="37049">37.0s</td>
+</tr>
+<tr data-tcid="TC-ADM-069" data-title="Work shift end time must be after the start time" data-status="PASS" data-cat="validation">
+<td data-sort-v="4">4</td>
+<td>TC-ADM-069</td>
+<td>Work shift end time must be after the start time</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319634843">00:20:34</td>
+<td data-sort-v="1793319654961">00:20:54</td>
+<td class="num" data-sort-v="4024">4.02s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="85">85 ms</td>
+<td class="num" data-sort-v="4109">4.11s</td>
+</tr>
+<tr data-tcid="TC-ADM-066" data-title="Admin creates, renames and deletes a work shift" data-status="PASS" data-cat="positive">
+<td data-sort-v="5">5</td>
+<td>TC-ADM-066</td>
+<td>Admin creates, renames and deletes a work shift</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319594966">00:19:54</td>
+<td data-sort-v="1793319737112">00:22:17</td>
+<td class="num" data-sort-v="34512">34.5s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="112">112 ms</td>
+<td class="num" data-sort-v="34624">34.6s</td>
+</tr>
+<tr data-tcid="TC-ADM-073" data-title="Admin creates, renames and deletes a location" data-status="PASS" data-cat="positive">
+<td data-sort-v="6">6</td>
+<td>TC-ADM-073</td>
+<td>Admin creates, renames and deletes a location</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319737225">00:22:17</td>
+<td data-sort-v="1793319927982">00:25:27</td>
+<td class="num" data-sort-v="47689">47.7s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="106">106 ms</td>
+<td class="num" data-sort-v="47795">47.8s</td>
+</tr>
+<tr data-tcid="TC-ADM-090" data-title="Admin creates, renames and deletes a skill" data-status="PASS" data-cat="positive">
+<td data-sort-v="7">7</td>
+<td>TC-ADM-090</td>
+<td>Admin creates, renames and deletes a skill</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319928090">00:25:28</td>
+<td data-sort-v="1793320094651">00:28:14</td>
+<td class="num" data-sort-v="41619">41.6s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="93">93 ms</td>
+<td class="num" data-sort-v="41712">41.7s</td>
+</tr>
+<tr data-tcid="TC-ADM-093" data-title="Admin creates, renames and deletes an education level" data-status="PASS" data-cat="positive">
+<td data-sort-v="8">8</td>
+<td>TC-ADM-093</td>
+<td>Admin creates, renames and deletes an education level</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793320094746">00:28:14</td>
+<td data-sort-v="1793320268740">00:31:08</td>
+<td class="num" data-sort-v="43439">43.4s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="141">141 ms</td>
+<td class="num" data-sort-v="43580">43.6s</td>
+</tr>
+<tr data-tcid="TC-ADM-098" data-title="Duplicate license name is flagged as already existing" data-status="PASS" data-cat="validation">
+<td data-sort-v="9">9</td>
+<td>TC-ADM-098</td>
+<td>Duplicate license name is flagged as already existing</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793320328979">00:32:08</td>
+<td data-sort-v="1793320339397">00:32:19</td>
+<td class="num" data-sort-v="2084">2.08s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="84">84 ms</td>
+<td class="num" data-sort-v="2168">2.17s</td>
+</tr>
+<tr data-tcid="TC-ADM-096" data-title="Admin creates, renames and deletes a license" data-status="PASS" data-cat="positive">
+<td data-sort-v="10">10</td>
+<td>TC-ADM-096</td>
+<td>Admin creates, renames and deletes a license</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793320268882">00:31:08</td>
+<td data-sort-v="1793320468637">00:34:28</td>
+<td class="num" data-sort-v="49339">49.3s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="116">116 ms</td>
+<td class="num" data-sort-v="49455">49.5s</td>
+</tr>
+<tr data-tcid="TC-ADM-099" data-title="Admin creates, renames and deletes a language" data-status="PASS" data-cat="positive">
+<td data-sort-v="11">11</td>
+<td>TC-ADM-099</td>
+<td>Admin creates, renames and deletes a language</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793320468755">00:34:28</td>
+<td data-sort-v="1793320638791">00:37:18</td>
+<td class="num" data-sort-v="42467">42.5s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="101">101 ms</td>
+<td class="num" data-sort-v="42568">42.6s</td>
+</tr>
+<tr data-tcid="TC-ADM-102" data-title="Admin creates, renames and deletes a membership" data-status="PASS" data-cat="positive">
+<td data-sort-v="12">12</td>
+<td>TC-ADM-102</td>
+<td>Admin creates, renames and deletes a membership</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793320638893">00:37:18</td>
+<td data-sort-v="1793320809903">00:40:09</td>
+<td class="num" data-sort-v="42731">42.7s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="105">105 ms</td>
+<td class="num" data-sort-v="42836">42.8s</td>
+</tr>
+<tr data-tcid="TC-ADM-107" data-title="Admin creates, renames and deletes a nationality" data-status="PASS" data-cat="positive">
+<td data-sort-v="13">13</td>
+<td>TC-ADM-107</td>
+<td>Admin creates, renames and deletes a nationality</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793320810010">00:40:10</td>
+<td data-sort-v="1793321011060">00:43:31</td>
+<td class="num" data-sort-v="50240">50.2s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="108">108 ms</td>
+<td class="num" data-sort-v="50348">50.3s</td>
+</tr>
+<tr data-tcid="TC-ADM-056" data-title="Duplicate pay grade name is flagged as already existing" data-status="PASS" data-cat="validation">
+<td data-sort-v="14">14</td>
+<td>TC-ADM-056</td>
+<td>Duplicate pay grade name is flagged as already existing</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321043412">00:44:03</td>
+<td data-sort-v="1793321053269">00:44:13</td>
+<td class="num" data-sort-v="1971">1.97s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="81">81 ms</td>
+<td class="num" data-sort-v="2052">2.05s</td>
+</tr>
+<tr data-tcid="TC-ADM-051" data-title="Currency minimum greater than maximum is rejected" data-status="BLOCKED" data-cat="negative">
+<td data-sort-v="15">15</td>
+<td>TC-ADM-051</td>
+<td>Currency minimum greater than maximum is rejected</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1793321053351">00:44:13</td>
+<td data-sort-v="1793321078459">00:44:38</td>
+<td class="num" data-sort-v="5022">5.02s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="103">103 ms</td>
+<td class="num" data-sort-v="5125">5.12s</td>
+</tr>
+<tr data-tcid="TC-ADM-050" data-title="Admin creates a pay grade with a currency range, renames it and deletes it" data-status="BLOCKED" data-cat="positive">
+<td data-sort-v="16">16</td>
+<td>TC-ADM-050</td>
+<td>Admin creates a pay grade with a currency range, renames it and deletes it</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1793321011171">00:43:31</td>
+<td data-sort-v="1793321103617">00:45:03</td>
+<td class="num" data-sort-v="21342">21.3s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="104">104 ms</td>
+<td class="num" data-sort-v="21446">21.4s</td>
+</tr>
+<tr data-tcid="TC-ADM-081" data-title="Admin adds, renames and deletes a sub unit under the root" data-status="BLOCKED" data-cat="positive">
+<td data-sort-v="17">17</td>
+<td>TC-ADM-081</td>
+<td>Admin adds, renames and deletes a sub unit under the root</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1793321103724">00:45:03</td>
+<td data-sort-v="1793321260736">00:47:40</td>
+<td class="num" data-sort-v="39253">39.3s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="98">98 ms</td>
+<td class="num" data-sort-v="39351">39.4s</td>
+</tr>
+<tr data-tcid="TC-ADM-143" data-title="New, renamed and deleted job title is reflected in the other modules" data-status="PASS" data-cat="integration">
+<td data-sort-v="18">18</td>
+<td>TC-ADM-143</td>
+<td>New, renamed and deleted job title is reflected in the other modules</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319010353">00:10:10</td>
+<td data-sort-v="1793321260837">00:47:40</td>
+<td class="num" data-sort-v="559072">9m 19s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="102">102 ms</td>
+<td class="num" data-sort-v="559174">9m 19s</td>
+</tr>
+<tr data-tcid="TC-ADM-144" data-title="New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave" data-status="FAIL" data-cat="integration">
+<td data-sort-v="19">19</td>
+<td>TC-ADM-144</td>
+<td>New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave</td>
+<td><span class="badge FAIL">FAIL</span></td>
+<td data-sort-v="1793319010353">00:10:10</td>
+<td data-sort-v="1793321260943">00:47:40</td>
+<td class="num" data-sort-v="559125">9m 19s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="104">104 ms</td>
+<td class="num" data-sort-v="559229">9m 19s</td>
+</tr>
+<tr data-tcid="TC-ADM-145" data-title="New, renamed and deleted pay grade, qualification, membership and nationality are reflected in PIM" data-status="PASS" data-cat="integration">
+<td data-sort-v="20">20</td>
+<td>TC-ADM-145</td>
+<td>New, renamed and deleted pay grade, qualification, membership and nationality are reflected in PIM</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319010353">00:10:10</td>
+<td data-sort-v="1793321261051">00:47:41</td>
+<td class="num" data-sort-v="559233">9m 19s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="93">93 ms</td>
+<td class="num" data-sort-v="559326">9m 19s</td>
+</tr>
+<tr data-tcid="TC-API-014" data-title="API rejects duplicate names for reference data" data-status="PASS" data-cat="negative">
+<td data-sort-v="21">21</td>
+<td>TC-API-014</td>
+<td>API rejects duplicate names for reference data</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793319010353">00:10:10</td>
+<td data-sort-v="1793321261147">00:47:41</td>
+<td class="num" data-sort-v="1684">1.68s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="72">72 ms</td>
+<td class="num" data-sort-v="1756">1.76s</td>
+</tr>
+<tr data-tcid="TC-ADM-012" data-title="Admin creates an ESS user for our own employee" data-status="PASS" data-cat="positive">
+<td data-sort-v="22">22</td>
+<td>TC-ADM-012</td>
+<td>Admin creates an ESS user for our own employee</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321275529">00:47:55</td>
+<td data-sort-v="1793321326171">00:48:46</td>
+<td class="num" data-sort-v="50642">50.6s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="100">100 ms</td>
+<td class="num" data-sort-v="50742">50.7s</td>
+</tr>
+<tr data-tcid="TC-ADM-021" data-title="API rejects passwords that break the policy" data-status="PASS" data-cat="negative">
+<td data-sort-v="23">23</td>
+<td>TC-ADM-021</td>
+<td>API rejects passwords that break the policy</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321326275">00:48:46</td>
+<td data-sort-v="1793321329385">00:48:49</td>
+<td class="num" data-sort-v="3108">3.11s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="111">111 ms</td>
+<td class="num" data-sort-v="3219">3.22s</td>
+</tr>
+<tr data-tcid="TC-ADM-014" data-title="API rejects a username that differs only in letter case" data-status="PASS" data-cat="negative">
+<td data-sort-v="24">24</td>
+<td>TC-ADM-014</td>
+<td>API rejects a username that differs only in letter case</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321329498">00:48:49</td>
+<td data-sort-v="1793321331002">00:48:51</td>
+<td class="num" data-sort-v="777">777 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="99">99 ms</td>
+<td class="num" data-sort-v="876">876 ms</td>
+</tr>
+<tr data-tcid="TC-ADM-024" data-title="Admin changes the password of our ESS user" data-status="BLOCKED" data-cat="positive">
+<td data-sort-v="25">25</td>
+<td>TC-ADM-024</td>
+<td>Admin changes the password of our ESS user</td>
+<td><span class="badge BLOCKED">BLOCKED</span></td>
+<td data-sort-v="1793321331104">00:48:51</td>
+<td data-sort-v="1793321338721">00:48:58</td>
+<td class="num" data-sort-v="7617">7.62s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="106">106 ms</td>
+<td class="num" data-sort-v="7723">7.72s</td>
+</tr>
+<tr data-tcid="TC-ADM-030" data-title="ESS user has no Admin entry in the side panel" data-status="PASS" data-cat="authorization">
+<td data-sort-v="26">26</td>
+<td>TC-ADM-030</td>
+<td>ESS user has no Admin entry in the side panel</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321350803">00:49:10</td>
+<td data-sort-v="1793321350868">00:49:10</td>
+<td class="num" data-sort-v="65">65 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="121">121 ms</td>
+<td class="num" data-sort-v="186">186 ms</td>
+</tr>
+<tr data-tcid="TC-ADM-031" data-title="ESS user is denied Admin pages opened by URL" data-status="PASS" data-cat="authorization">
+<td data-sort-v="27">27</td>
+<td>TC-ADM-031</td>
+<td>ESS user is denied Admin pages opened by URL</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321350994">00:49:10</td>
+<td data-sort-v="1793321365725">00:49:25</td>
+<td class="num" data-sort-v="14731">14.7s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="82">82 ms</td>
+<td class="num" data-sort-v="14813">14.8s</td>
+</tr>
+<tr data-tcid="TC-ADM-032" data-title="ESS session is denied the Admin users and job titles APIs" data-status="PASS" data-cat="authorization">
+<td data-sort-v="28">28</td>
+<td>TC-ADM-032</td>
+<td>ESS session is denied the Admin users and job titles APIs</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321376110">00:49:36</td>
+<td data-sort-v="1793321376525">00:49:36</td>
+<td class="num" data-sort-v="414">414 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="97">97 ms</td>
+<td class="num" data-sort-v="511">511 ms</td>
+</tr>
+<tr data-tcid="TC-ADM-033" data-title="ESS session can read education levels" data-status="PASS" data-cat="authorization">
+<td data-sort-v="29">29</td>
+<td>TC-ADM-033</td>
+<td>ESS session can read education levels</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321376624">00:49:36</td>
+<td data-sort-v="1793321377098">00:49:37</td>
+<td class="num" data-sort-v="473">473 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="109">109 ms</td>
+<td class="num" data-sort-v="582">582 ms</td>
+</tr>
+<tr data-tcid="TC-ADM-034" data-title="ESS session cannot create a job title through the API" data-status="PASS" data-cat="authorization">
+<td data-sort-v="30">30</td>
+<td>TC-ADM-034</td>
+<td>ESS session cannot create a job title through the API</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321377210">00:49:37</td>
+<td data-sort-v="1793321378729">00:49:38</td>
+<td class="num" data-sort-v="248">248 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="130">130 ms</td>
+<td class="num" data-sort-v="378">378 ms</td>
+</tr>
+<tr data-tcid="TC-ADM-035" data-title="Supervisor still has no Admin access, and only read access to three Admin APIs" data-status="PASS" data-cat="authorization">
+<td data-sort-v="31">31</td>
+<td>TC-ADM-035</td>
+<td>Supervisor still has no Admin access, and only read access to three Admin APIs</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321378861">00:49:38</td>
+<td data-sort-v="1793321490085">00:51:30</td>
+<td class="num" data-sort-v="882">882 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="107">107 ms</td>
+<td class="num" data-sort-v="989">989 ms</td>
+</tr>
+<tr data-tcid="TC-ADM-029" data-title="Changing our user's role from ESS to Admin and back changes the menu" data-status="PASS" data-cat="positive">
+<td data-sort-v="32">32</td>
+<td>TC-ADM-029</td>
+<td>Changing our user's role from ESS to Admin and back changes the menu</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321490195">00:51:30</td>
+<td data-sort-v="1793321591442">00:53:11</td>
+<td class="num" data-sort-v="101247">1m 41s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="94">94 ms</td>
+<td class="num" data-sort-v="101341">1m 41s</td>
+</tr>
+<tr data-tcid="TC-AUTH-004" data-title="Disabled user cannot log in, and can again after being re-enabled" data-status="PASS" data-cat="negative">
+<td data-sort-v="33">33</td>
+<td>TC-AUTH-004</td>
+<td>Disabled user cannot log in, and can again after being re-enabled</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321591540">00:53:11</td>
+<td data-sort-v="1793321693064">00:54:53</td>
+<td class="num" data-sort-v="101524">1m 42s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="96">96 ms</td>
+<td class="num" data-sort-v="101620">1m 42s</td>
+</tr>
+<tr data-tcid="TC-ADM-025" data-title="Admin deletes our ESS user" data-status="PASS" data-cat="positive">
+<td data-sort-v="34">34</td>
+<td>TC-ADM-025</td>
+<td>Admin deletes our ESS user</td>
+<td><span class="badge PASS">PASS</span></td>
+<td data-sort-v="1793321693163">00:54:53</td>
+<td data-sort-v="1793321741464">00:55:41</td>
+<td class="num" data-sort-v="48301">48.3s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="109">109 ms</td>
+<td class="num" data-sort-v="48410">48.4s</td>
+</tr>
+<tr data-tcid="TC-ADM-148" data-title="Deleting our employee in PIM removes their system user from Admin" data-status="FAIL" data-cat="integration">
+<td data-sort-v="35">35</td>
+<td>TC-ADM-148</td>
+<td>Deleting our employee in PIM removes their system user from Admin</td>
+<td><span class="badge FAIL">FAIL</span></td>
+<td data-sort-v="1793321782937">00:56:22</td>
+<td data-sort-v="1793321830060">00:57:10</td>
+<td class="num" data-sort-v="47123">47.1s</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="0">0 ms</td>
+<td class="num" data-sort-v="122">122 ms</td>
+<td class="num" data-sort-v="47245">47.2s</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tb-reconcile">Execution column: rows sum to 43m 48s = 43m 48s Test Case Execution (section 1). Each test case is charged only for the time its own API calls were in flight; a call shared by several test cases is split evenly between them, so nothing is counted twice and idle gaps between calls are not charged. Claude column: the run-level analysis (0 ms) split evenly across the 35 test cases, rows sum to 0 ms. Reporting column: rows sum to 3.67s, plus 215 ms of run-level reporting (final HTML and Time Breakdown, not attributable to one test case), = 4s Reporting (section 1).</div>
+
+</details>
+<details class="tb-sec" open><summary>5. Timeline</summary>
+<div class="dashboard-card">
+<div class="tb-timeline">
+<div class="tb-tl-row"><div class="tb-tl-time">00:10:06</div><div class="tb-tl-label"><b>Test Data Preparation</b> started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:10:10</div><div class="tb-tl-label"><b>Test Data Preparation</b> ended</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:10:10</div><div class="tb-tl-label">TC-ADM-143 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:10:10</div><div class="tb-tl-label">TC-ADM-144 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:10:10</div><div class="tb-tl-label">TC-ADM-145 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:10:10</div><div class="tb-tl-label">TC-API-014 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:10:10</div><div class="tb-tl-label"><b>Test Execution</b> started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:10:10</div><div class="tb-tl-label">TC-ADM-041 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:14:31</div><div class="tb-tl-label">TC-ADM-060 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:17:27</div><div class="tb-tl-label">TC-ADM-063 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:19:54</div><div class="tb-tl-label">TC-ADM-066 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:20:34</div><div class="tb-tl-label">TC-ADM-069 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:22:17</div><div class="tb-tl-label">TC-ADM-073 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:25:28</div><div class="tb-tl-label">TC-ADM-090 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:28:14</div><div class="tb-tl-label">TC-ADM-093 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:31:08</div><div class="tb-tl-label">TC-ADM-096 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:32:08</div><div class="tb-tl-label">TC-ADM-098 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:34:28</div><div class="tb-tl-label">TC-ADM-099 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:37:18</div><div class="tb-tl-label">TC-ADM-102 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:40:10</div><div class="tb-tl-label">TC-ADM-107 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:43:31</div><div class="tb-tl-label">TC-ADM-050 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:44:03</div><div class="tb-tl-label">TC-ADM-056 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:44:13</div><div class="tb-tl-label">TC-ADM-051 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:45:03</div><div class="tb-tl-label">TC-ADM-081 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:47:55</div><div class="tb-tl-label">TC-ADM-012 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:48:46</div><div class="tb-tl-label">TC-ADM-021 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:48:49</div><div class="tb-tl-label">TC-ADM-014 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:48:51</div><div class="tb-tl-label">TC-ADM-024 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:49:10</div><div class="tb-tl-label">TC-ADM-030 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:49:10</div><div class="tb-tl-label">TC-ADM-031 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:49:36</div><div class="tb-tl-label">TC-ADM-032 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:49:36</div><div class="tb-tl-label">TC-ADM-033 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:49:37</div><div class="tb-tl-label">TC-ADM-034 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:49:38</div><div class="tb-tl-label">TC-ADM-035 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:51:30</div><div class="tb-tl-label">TC-ADM-029 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:53:11</div><div class="tb-tl-label">TC-AUTH-004 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:54:53</div><div class="tb-tl-label">TC-ADM-025 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:56:22</div><div class="tb-tl-label">TC-ADM-148 started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:57:10</div><div class="tb-tl-label"><b>Finalization</b> started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:57:15</div><div class="tb-tl-label"><b>Finalization</b> ended</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:57:16</div><div class="tb-tl-label"><b>Test Execution</b> ended</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:57:16</div><div class="tb-tl-label"><b>Report Generation</b> started</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:57:16</div><div class="tb-tl-label"><b>Report Generation</b> ended</div></div>
+<div class="tb-tl-row"><div class="tb-tl-time">00:57:16</div><div class="tb-tl-label">Execution completed</div></div>
+</div>
+</div>
+
+</details>
+<details class="tb-sec" open><summary>6. Other / Overhead</summary>
+<div class="dashboard-card">
+<div class="tb-overhead-box">
+<div class="oh-title">What's in Other / Overhead (3m 44s) &mdash; click a row for details</div>
+<div class="tb-oh-rows">
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Gap after Phase \&quot;Initialization\&quot; started at 00:09:40 and before TC-ADM-143 (whole test case), started 00:10:10&quot;,&quot;start&quot;:&quot;2026-10-30 00:09:40 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:10:10 UTC&quot;,&quot;duration&quot;:&quot;30s&quot;,&quot;share&quot;:&quot;1.1% of total&quot;,&quot;before&quot;:&quot;Phase \&quot;Initialization\&quot; started at 00:09:40&quot;,&quot;after&quot;:&quot;TC-ADM-143 (whole test case), started 00:10:10&quot;,&quot;steps&quot;:[&quot;No notes were recorded for this window. It is the time between the two events shown above that no test case, wait, AI operation or reporting operation accounts for.&quot;],&quot;note&quot;:&quot;Derived from the log timestamps: the time in this window is not covered by any test-case span, wait, AI operation or reporting operation.&quot;}"><span class="oh-label">Gap after Phase "Initialization" started at 00:09:40 and before TC-ADM-143 (whole test case), started 00:10:10</span><span class="oh-val">30s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Short gaps between the per-test-case log writes (16 gaps under 2 seconds)&quot;,&quot;start&quot;:&quot;2026-10-30 00:47:41 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;duration&quot;:&quot;2s&quot;,&quot;share&quot;:&quot;0.1% of total&quot;,&quot;before&quot;:&quot;the per-test-case log writes&quot;,&quot;after&quot;:&quot;the per-test-case log writes&quot;,&quot;steps&quot;:[&quot;Each test case's log line and Markdown re-render ran back to back; these are the sub-2-second pauses between one render finishing and the next one starting.&quot;],&quot;note&quot;:&quot;Sum of many short gaps, spread between 00:47:41 and 00:57:16.&quot;}"><span class="oh-label">Short gaps between the per-test-case log writes (16 gaps under 2 seconds)</span><span class="oh-val">2s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Gap after TC-API-014 log write, ended 00:47:41 and before TC-ADM-012 (whole test case), started 00:47:55&quot;,&quot;start&quot;:&quot;2026-10-30 00:47:41 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:47:55 UTC&quot;,&quot;duration&quot;:&quot;14s&quot;,&quot;share&quot;:&quot;0.5% of total&quot;,&quot;before&quot;:&quot;TC-API-014 log write, ended 00:47:41&quot;,&quot;after&quot;:&quot;TC-ADM-012 (whole test case), started 00:47:55&quot;,&quot;steps&quot;:[&quot;No notes were recorded for this window. It is the time between the two events shown above that no test case, wait, AI operation or reporting operation accounts for.&quot;],&quot;note&quot;:&quot;Derived from the log timestamps: the time in this window is not covered by any test-case span, wait, AI operation or reporting operation.&quot;}"><span class="oh-label">Gap after TC-API-014 log write, ended 00:47:41 and before TC-ADM-012 (whole test case), started 00:47:55</span><span class="oh-val">14s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Gap after TC-ADM-024 log write, ended 00:48:58 and before TC-ADM-030 (whole test case), started 00:49:10&quot;,&quot;start&quot;:&quot;2026-10-30 00:48:58 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:49:10 UTC&quot;,&quot;duration&quot;:&quot;12s&quot;,&quot;share&quot;:&quot;0.4% of total&quot;,&quot;before&quot;:&quot;TC-ADM-024 log write, ended 00:48:58&quot;,&quot;after&quot;:&quot;TC-ADM-030 (whole test case), started 00:49:10&quot;,&quot;steps&quot;:[&quot;No notes were recorded for this window. It is the time between the two events shown above that no test case, wait, AI operation or reporting operation accounts for.&quot;],&quot;note&quot;:&quot;Derived from the log timestamps: the time in this window is not covered by any test-case span, wait, AI operation or reporting operation.&quot;}"><span class="oh-label">Gap after TC-ADM-024 log write, ended 00:48:58 and before TC-ADM-030 (whole test case), started 00:49:10</span><span class="oh-val">12s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Gap after TC-ADM-031 log write, ended 00:49:25 and before TC-ADM-032 (whole test case), started 00:49:36&quot;,&quot;start&quot;:&quot;2026-10-30 00:49:25 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:49:36 UTC&quot;,&quot;duration&quot;:&quot;10s&quot;,&quot;share&quot;:&quot;0.4% of total&quot;,&quot;before&quot;:&quot;TC-ADM-031 log write, ended 00:49:25&quot;,&quot;after&quot;:&quot;TC-ADM-032 (whole test case), started 00:49:36&quot;,&quot;steps&quot;:[&quot;No notes were recorded for this window. It is the time between the two events shown above that no test case, wait, AI operation or reporting operation accounts for.&quot;],&quot;note&quot;:&quot;Derived from the log timestamps: the time in this window is not covered by any test-case span, wait, AI operation or reporting operation.&quot;}"><span class="oh-label">Gap after TC-ADM-031 log write, ended 00:49:25 and before TC-ADM-032 (whole test case), started 00:49:36</span><span class="oh-val">10s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Gap after TC-ADM-034 log write, ended 00:49:38 and before -&quot;,&quot;start&quot;:&quot;2026-10-30 00:49:38 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:50:43 UTC&quot;,&quot;duration&quot;:&quot;1m 3s&quot;,&quot;share&quot;:&quot;2.2% of total&quot;,&quot;before&quot;:&quot;TC-ADM-034 log write, ended 00:49:38&quot;,&quot;after&quot;:&quot;-&quot;,&quot;steps&quot;:[&quot;No notes were recorded for this window. It is the time between the two events shown above that no test case, wait, AI operation or reporting operation accounts for.&quot;],&quot;note&quot;:&quot;Derived from the log timestamps: the time in this window is not covered by any test-case span, wait, AI operation or reporting operation.&quot;}"><span class="oh-label">Gap after TC-ADM-034 log write, ended 00:49:38 and before -</span><span class="oh-val">1m 3s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Gap after - and before TC-ADM-035 log write, started 00:51:30&quot;,&quot;start&quot;:&quot;2026-10-30 00:50:44 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:51:30 UTC&quot;,&quot;duration&quot;:&quot;46s&quot;,&quot;share&quot;:&quot;1.6% of total&quot;,&quot;before&quot;:&quot;-&quot;,&quot;after&quot;:&quot;TC-ADM-035 log write, started 00:51:30&quot;,&quot;steps&quot;:[&quot;No notes were recorded for this window. It is the time between the two events shown above that no test case, wait, AI operation or reporting operation accounts for.&quot;],&quot;note&quot;:&quot;Derived from the log timestamps: the time in this window is not covered by any test-case span, wait, AI operation or reporting operation.&quot;}"><span class="oh-label">Gap after - and before TC-ADM-035 log write, started 00:51:30</span><span class="oh-val">46s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Gap after TC-ADM-025 log write, ended 00:55:41 and before TC-ADM-148 (whole test case), started 00:56:22&quot;,&quot;start&quot;:&quot;2026-10-30 00:55:41 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:56:22 UTC&quot;,&quot;duration&quot;:&quot;41s&quot;,&quot;share&quot;:&quot;1.4% of total&quot;,&quot;before&quot;:&quot;TC-ADM-025 log write, ended 00:55:41&quot;,&quot;after&quot;:&quot;TC-ADM-148 (whole test case), started 00:56:22&quot;,&quot;steps&quot;:[&quot;No notes were recorded for this window. It is the time between the two events shown above that no test case, wait, AI operation or reporting operation accounts for.&quot;],&quot;note&quot;:&quot;Derived from the log timestamps: the time in this window is not covered by any test-case span, wait, AI operation or reporting operation.&quot;}"><span class="oh-label">Gap after TC-ADM-025 log write, ended 00:55:41 and before TC-ADM-148 (whole test case), started 00:56:22</span><span class="oh-val">41s</span><span class="oh-more">Details &rsaquo;</span></div>
+<div class="tb-oh-row tb-oh-click" role="button" tabindex="0" data-detail="{&quot;title&quot;:&quot;Gap after TC-ADM-148 log write, ended 00:57:10 and before Final HTML Report Generation, started 00:57:16&quot;,&quot;start&quot;:&quot;2026-10-30 00:57:10 UTC&quot;,&quot;end&quot;:&quot;2026-10-30 00:57:16 UTC&quot;,&quot;duration&quot;:&quot;6s&quot;,&quot;share&quot;:&quot;0.2% of total&quot;,&quot;before&quot;:&quot;TC-ADM-148 log write, ended 00:57:10&quot;,&quot;after&quot;:&quot;Final HTML Report Generation, started 00:57:16&quot;,&quot;steps&quot;:[&quot;No notes were recorded for this window. It is the time between the two events shown above that no test case, wait, AI operation or reporting operation accounts for.&quot;],&quot;note&quot;:&quot;Derived from the log timestamps: the time in this window is not covered by any test-case span, wait, AI operation or reporting operation.&quot;}"><span class="oh-label">Gap after TC-ADM-148 log write, ended 00:57:10 and before Final HTML Report Generation, started 00:57:16</span><span class="oh-val">6s</span><span class="oh-more">Details &rsaquo;</span></div>
+</div>
+</div>
+</div>
+
+</details>
+<div class="tb-modal js-hidden" id="tbModal" role="dialog" aria-modal="true" aria-labelledby="tbModalTitle">
+<div class="tb-modal-card">
+<div class="tb-modal-head"><div class="tb-modal-title" id="tbModalTitle"></div><button type="button" class="tb-modal-x" id="tbModalClose" aria-label="Close">&times;</button></div>
+<div class="tb-modal-grid" id="tbModalGrid"></div>
+<h4>Right before</h4><p id="tbModalBefore"></p>
+<h4>What happened in this window</h4><ol id="tbModalSteps"></ol>
+<h4>Right after</h4><p id="tbModalAfter"></p>
+<div class="mnote" id="tbModalNote"></div>
+</div>
+</div>
+
+<script>
+(function(){
+  var search = document.getElementById('tcbSearch');
+  var statusFilter = document.getElementById('tcbStatusFilter');
+  var catFilter = document.getElementById('tcbCategoryFilter');
+  var resetBtn = document.getElementById('tcbReset');
+  var countEl = document.getElementById('tcbCount');
+  var noResults = document.getElementById('tcbNoResults');
+  var table = document.getElementById('tcbTable');
+  if(!table) return;
+  var tbody = table.tBodies[0];
+  var allRows = Array.prototype.slice.call(tbody.rows);
+  var total = allRows.length;
+
+  function applyFilter(){
+    var q = (search.value || '').trim().toLowerCase();
+    var st = statusFilter.value;
+    var ct = catFilter ? catFilter.value : '';
+    var shown = 0;
+    allRows.forEach(function(row){
+      var matchesQ = !q || (row.getAttribute('data-tcid').toLowerCase().indexOf(q) !== -1) ||
+                     (row.getAttribute('data-title').toLowerCase().indexOf(q) !== -1);
+      var matchesSt = !st || row.getAttribute('data-status') === st;
+      var matchesCt = !ct || row.getAttribute('data-cat') === ct;
+      var show = matchesQ && matchesSt && matchesCt;
+      row.classList.toggle('js-hidden', !show);
+      if(show) shown++;
+    });
+    countEl.textContent = shown + ' / ' + total + ' shown';
+    noResults.classList.toggle('js-hidden', shown !== 0);
+  }
+
+  search.addEventListener('input', applyFilter);
+  statusFilter.addEventListener('change', applyFilter);
+  if (catFilter) catFilter.addEventListener('change', applyFilter);
+  resetBtn.addEventListener('click', function(){
+    search.value = ''; statusFilter.value = ''; if (catFilter) catFilter.value = ''; applyFilter();
+  });
+
+  var sortState = { key: null, dir: 1 };
+  var headers = Array.prototype.slice.call(table.tHead.rows[0].cells);
+  headers.forEach(function(th, colIdx){
+    var key = th.getAttribute('data-sort');
+    if(!key) return;
+    th.addEventListener('click', function(){
+      var dir = (sortState.key === key) ? -sortState.dir : 1;
+      sortState = { key: key, dir: dir };
+      headers.forEach(function(h){ h.querySelectorAll('.sort-arrow').forEach(function(a){ a.remove(); }); });
+      var arrow = document.createElement('span');
+      arrow.className = 'sort-arrow';
+      arrow.textContent = dir === 1 ? '▴' : '▾';
+      th.appendChild(arrow);
+
+      var type = th.getAttribute('data-type');
+      var rows = Array.prototype.slice.call(tbody.rows);
+      rows.sort(function(a, b){
+        var av = a.cells[colIdx].getAttribute('data-sort-v');
+        var bv = b.cells[colIdx].getAttribute('data-sort-v');
+        if(type === 'num'){
+          av = parseFloat(av); bv = parseFloat(bv);
+          return (av - bv) * dir;
+        }
+        av = a.cells[colIdx].textContent.trim().toLowerCase();
+        bv = b.cells[colIdx].textContent.trim().toLowerCase();
+        return av.localeCompare(bv) * dir;
+      });
+      rows.forEach(function(r){ tbody.appendChild(r); });
+    });
+  });
+
+  applyFilter();
+})();
+</script>
+<script>
+(function(){
+  var reset = document.getElementById('tcbReset');
+  var table = document.getElementById('tcbTable');
+  if (!reset || !table) return;
+  var wrap = table.closest('.tb-table-wrap') || table.parentNode;
+  var noRes = document.getElementById('tcbNoResults');
+  function make(id, label, open){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.textContent = label;
+    b.addEventListener('click', function(){
+      wrap.hidden = !open;
+      if (noRes) noRes.style.display = open ? '' : 'none';
+    });
+    return b;
+  }
+  reset.parentNode.insertBefore(make('tcbExpandAll', 'Expand all', true), reset);
+  reset.parentNode.insertBefore(make('tcbCollapseAll', 'Collapse all', false), reset);
+})();
+</script>
+
+<script>
+(function(){
+  var modal=document.getElementById("tbModal"); if(!modal) return;
+  var $=function(i){return document.getElementById(i)};
+  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+  function open(row){
+    var d=JSON.parse(row.getAttribute("data-detail"));
+    $("tbModalTitle").textContent=d.title;
+    $("tbModalGrid").innerHTML=[["Start",d.start],["End",d.end],["Duration",d.duration],["Share of total",d.share]].map(function(x){return "<div class=\"mg\"><div class=\"k\">"+esc(x[0])+"</div><div class=\"v\">"+esc(x[1])+"</div></div>"}).join("");
+    $("tbModalBefore").textContent=d.before; $("tbModalAfter").textContent=d.after;
+    $("tbModalSteps").innerHTML=d.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("");
+    $("tbModalNote").textContent=d.note||"";
+    modal.classList.remove("js-hidden"); $("tbModalClose").focus();
+  }
+  function close(){ modal.classList.add("js-hidden"); }
+  Array.prototype.forEach.call(document.querySelectorAll(".tb-oh-click"),function(r){
+    r.addEventListener("click",function(){open(r)});
+    r.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){e.preventDefault();open(r)} });
+  });
+  $("tbModalClose").addEventListener("click",close);
+  modal.addEventListener("click",function(e){ if(e.target===modal) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
+})();
+</script>
+
+<script>
+(function(){
+  var secs=function(){return Array.prototype.slice.call(document.querySelectorAll("details.tb-sec"))};
+  var e=document.getElementById("tbExpandAll"), c=document.getElementById("tbCollapseAll");
+  if(e) e.addEventListener("click",function(){secs().forEach(function(d){d.open=true})});
+  if(c) c.addEventListener("click",function(){secs().forEach(function(d){d.open=false})});
+})();
+</script>
+
+</div></body></html>

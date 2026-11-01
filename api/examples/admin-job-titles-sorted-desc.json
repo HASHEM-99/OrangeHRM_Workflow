@@ -1,0 +1,47 @@
+{
+  "_source": "evidence/m2/04-api-gets (probe job-titles-sort-desc), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/job-titles?limit=3&sortField=jt.jobTitleName&sortOrder=DESC",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": 4,
+          "title": "VP - Sales & Marketing",
+          "description": "",
+          "note": "",
+          "jobSpecification": {
+            "id": null,
+            "filename": null,
+            "fileType": null,
+            "fileSize": null
+          }
+        },
+        {
+          "id": 5,
+          "title": "VP - Client Services",
+          "description": "",
+          "note": "",
+          "jobSpecification": {
+            "id": null,
+            "filename": null,
+            "fileType": null,
+            "fileSize": null
+          }
+        }
+      ],
+      "meta": {
+        "total": 35
+      },
+      "rels": [],
+      "_note": "data trimmed to 2 records for the example"
+    }
+  }
+}

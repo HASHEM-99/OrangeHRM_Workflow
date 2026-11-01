@@ -1,0 +1,214 @@
+{
+ "runId": "20261031T190729Z",
+ "slug": "20261031T190729Z_Admin-M5-Automation",
+ "startedAt": "2026-10-31T19:07:48.720Z",
+ "environment": "OrangeHRM OS 5.9 public demo (shared; resets about 00:00 and 12:00 UTC); Playwright Test 1.64.1 + Chromium 156.0.8078.4 (revision 1248); executed by Claude Code in IntelliJ IDEA (connection recorded in environment.json)",
+ "counts": {
+  "Passed": 1,
+  "Failed": 1,
+  "Blocked": 4,
+  "Skipped": 0,
+  "Not Executed": 22
+ },
+ "cases": [
+  {
+   "id": "TC-AUTH-001",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-AUTH-002",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-AUTH-004",
+   "status": "Failed",
+   "classification": "**Incorrect automation implementation** (Confirmed by run 20261101T092436Z; recorded as \"proposed, not yet verified by a run\" until then). The test's second-context precondition (\"in the second browser context, log in as <RUN>_ess\") was not met, because the context wasn't logged out; with the context started logged out, TC-AUTH-004 and the chain behind it passed.",
+   "defects": [],
+   "experiments": [
+    "EXP-024 (**Unresolved** (two reruns did not resolve it; per the skill's rule, a third identical, unexplained repetition without new evidence would not be a productive next step — the next step should add diagnostics, not just retry again))",
+    "EXP-026 (**Accepted.** TC-AUTH-004 passes for the stated reason (the second context now starts logged out, so the disabled ESS user is really refused and later really logged in), validation is preserved, and the 5 tests behind it in the chain ran and passed with clean cleanup. EXP-024 stays as recorded (its cause is now explained by this entry).)"
+   ]
+  },
+  {
+   "id": "TC-NAV-001",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-NAV-002",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-NAV-003",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-001",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-002",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-009",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-010",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-011",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-012",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-013",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-015",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-016",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-017",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-023",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-025",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-030",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-031",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-041",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-044",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-140",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-141",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-142",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-143",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-144",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-148",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+[
+ {
+  "macro": "login"
+ },
+ {
+  "tool": "browser_resize",
+  "args": {
+   "width": 1920,
+   "height": 1080
+  },
+  "name": "resize"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/viewSalaryList/empNumber/116",
+  "waitText": "Assigned Salary Components",
+  "settle": 3,
+  "name": "pim-salary-116",
+  "network": true,
+  "networkFilter": "/api/v2/admin/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Salary Add",
+   "target": "button:has-text(\"Add\") >> nth=0"
+  },
+  "name": "pim-salary-116-add-open"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "pim-salary-116-settle"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Pay Grade dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Pay Grade\")) .oxd-select-text"
+  },
+  "name": "pim-salary-116-paygrade-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-salary-116-paygrade-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-salary-116-paygrade-close"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "pim-salary-116-form"
+ }
+]

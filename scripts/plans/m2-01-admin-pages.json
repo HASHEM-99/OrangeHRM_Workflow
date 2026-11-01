@@ -1,0 +1,346 @@
+[
+ {
+  "macro": "login"
+ },
+ {
+  "tool": "browser_resize",
+  "args": {
+   "width": 1920,
+   "height": 1080
+  },
+  "name": "resize"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewSystemUsers",
+  "waitText": "System Users",
+  "settle": 3,
+  "name": "users",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveSystemUser",
+  "waitText": "Add User",
+  "settle": 3,
+  "name": "user-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewJobTitleList",
+  "waitText": "Job Titles",
+  "settle": 3,
+  "name": "job-titles",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveJobTitle",
+  "waitText": "Add Job Title",
+  "settle": 3,
+  "name": "job-title-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewPayGrades",
+  "waitText": "Pay Grades",
+  "settle": 3,
+  "name": "pay-grades",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/payGrade",
+  "waitText": "Add Pay Grade",
+  "settle": 3,
+  "name": "pay-grade-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/employmentStatus",
+  "waitText": "Employment Status",
+  "settle": 3,
+  "name": "employment-status",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveEmploymentStatus",
+  "waitText": "Add Employment Status",
+  "settle": 3,
+  "name": "employment-status-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/jobCategory",
+  "waitText": "Job Categories",
+  "settle": 3,
+  "name": "job-categories",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveJobCategory",
+  "waitText": "Add Job Category",
+  "settle": 3,
+  "name": "job-category-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/workShift",
+  "waitText": "Work Shifts",
+  "settle": 3,
+  "name": "work-shifts",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveWorkShifts",
+  "waitText": "Add Work Shift",
+  "settle": 3,
+  "name": "work-shift-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewOrganizationGeneralInformation",
+  "waitText": "General Information",
+  "settle": 3,
+  "name": "org-general",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewLocations",
+  "waitText": "Locations",
+  "settle": 3,
+  "name": "locations",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveLocation",
+  "waitText": "Add Location",
+  "settle": 3,
+  "name": "location-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewCompanyStructure",
+  "waitText": "Organization Structure",
+  "settle": 3,
+  "name": "structure",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewSkills",
+  "waitText": "Skills",
+  "settle": 3,
+  "name": "skills",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveSkills",
+  "waitText": "Add Skill",
+  "settle": 3,
+  "name": "skill-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewEducation",
+  "waitText": "Education",
+  "settle": 3,
+  "name": "education",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveEducation",
+  "waitText": "Add Education",
+  "settle": 3,
+  "name": "education-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewLicenses",
+  "waitText": "Licenses",
+  "settle": 3,
+  "name": "licenses",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveLicenses",
+  "waitText": "Add License",
+  "settle": 3,
+  "name": "license-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewLanguages",
+  "waitText": "Languages",
+  "settle": 3,
+  "name": "languages",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveLanguages",
+  "waitText": "Add Language",
+  "settle": 3,
+  "name": "language-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/membership",
+  "waitText": "Memberships",
+  "settle": 3,
+  "name": "memberships",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveMemberships",
+  "waitText": "Add Membership",
+  "settle": 3,
+  "name": "membership-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/nationality",
+  "waitText": "Nationalities",
+  "settle": 3,
+  "name": "nationalities",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveNationality",
+  "waitText": "Add Nationality",
+  "settle": 3,
+  "name": "nationality-add",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/addTheme",
+  "waitText": "Corporate Branding",
+  "settle": 3,
+  "name": "corporate-branding",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/listMailConfiguration",
+  "waitText": "Email Configuration",
+  "settle": 3,
+  "name": "email-config",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewEmailNotification",
+  "waitText": "Email Subscriptions",
+  "settle": 3,
+  "name": "email-subscriptions",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/localization",
+  "waitText": "Localization",
+  "settle": 3,
+  "name": "localization",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/languagePackage",
+  "waitText": "Language Packages",
+  "settle": 3,
+  "name": "language-packages",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewModules",
+  "waitText": "Module Configuration",
+  "settle": 3,
+  "name": "modules",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/openIdProvider",
+  "waitText": "Providers",
+  "settle": 3,
+  "name": "social-auth",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/registerOAuthClient",
+  "waitText": "OAuth Client",
+  "settle": 3,
+  "name": "oauth-clients",
+  "bodies": true,
+  "screenshot": true
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/ldapConfiguration",
+  "waitText": "LDAP",
+  "settle": 3,
+  "name": "ldap",
+  "bodies": true,
+  "screenshot": true
+ }
+]

@@ -1,0 +1,188 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/directory/viewDirectory
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f9e3]:
+  - generic:
+    - complementary [ref=f9e4]:
+      - navigation "Sidepanel" [ref=f9e5]:
+        - generic [ref=f9e6]:
+          - link [ref=f9e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f9e9]
+          - text: 
+        - generic [ref=f9e10]:
+          - generic [ref=f9e11]:
+            - generic [ref=f9e12]:
+              - textbox "Search" [ref=f9e15]
+              - button "" [ref=f9e16] [cursor=pointer]
+            - separator [ref=f9e18]
+          - list [ref=f9e19]:
+            - listitem [ref=f9e20]:
+              - link "Admin" [ref=f9e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f9e25]:
+              - link "PIM" [ref=f9e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f9e41]:
+              - link "Leave" [ref=f9e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f9e46]:
+              - link "Time" [ref=f9e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f9e54]:
+              - link "Recruitment" [ref=f9e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f9e62]:
+              - link "My Info" [ref=f9e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f9e70]:
+              - link "Performance" [ref=f9e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f9e80]:
+              - link "Dashboard" [ref=f9e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f9e85]:
+              - link "Directory" [ref=f9e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f9e90]:
+              - link "Maintenance" [ref=f9e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f9e96]:
+              - link "Claim" [ref=f9e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f9e105]:
+              - link "Buzz" [ref=f9e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f9e110]:
+      - generic [ref=f9e111]:
+        - generic [ref=f9e112]:
+          - text: 
+          - heading "Directory" [level=6] [ref=f9e114]
+        - link [ref=f9e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f9e117] [cursor=pointer]
+        - list [ref=f9e123]:
+          - listitem [ref=f9e124]:
+            - generic [ref=f9e125] [cursor=pointer]:
+              - img "profile picture" [ref=f9e126]
+              - paragraph [ref=f9e127]: Muhammad Rehman
+              - generic [ref=f9e128]: 
+      - navigation "Topbar Menu" [ref=f9e130]:
+        - list [ref=f9e131]:
+          - button "" [ref=f9e133] [cursor=pointer]
+  - generic [ref=f9e135]:
+    - generic [ref=f9e137]:
+      - generic [ref=f9e138]:
+        - generic [ref=f9e139]:
+          - heading "Directory" [level=5] [ref=f9e141]
+          - button "" [ref=f9e144] [cursor=pointer]
+        - separator [ref=f9e146]
+        - generic [ref=f9e148]:
+          - generic [ref=f9e150]:
+            - generic [ref=f9e152]:
+              - generic [ref=f9e153]: Employee Name
+              - textbox "Type for hints..." [ref=f9e158]
+            - generic [ref=f9e160]:
+              - generic [ref=f9e161]: Job Title
+              - generic [ref=f9e165] [cursor=pointer]:
+                - generic [ref=f9e166]: "-- Select --"
+                - generic [ref=f9e167]: 
+            - generic [ref=f9e170]:
+              - generic [ref=f9e171]: Location
+              - generic [ref=f9e175] [cursor=pointer]:
+                - generic [ref=f9e176]: "-- Select --"
+                - generic [ref=f9e177]: 
+          - separator [ref=f9e179]
+          - generic [ref=f9e180]:
+            - button "Reset" [ref=f9e181] [cursor=pointer]
+            - button "Search" [ref=f9e182] [cursor=pointer]
+      - generic [ref=f9e184]:
+        - generic [ref=f9e185]: (159) Records Found
+        - generic [ref=f9e189]:
+          - generic [ref=f9e191] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e192]: A8DCo 4Ys 010Z
+            - img "Profile Picture" [ref=f9e194]
+            - text: 
+          - generic [ref=f9e196] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e197]: James 2
+            - img "Profile Picture" [ref=f9e199]
+            - text: 
+          - generic [ref=f9e201] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e202]: 123445 34 444444
+            - img "Profile Picture" [ref=f9e204]
+            - text: 
+          - generic [ref=f9e206] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e207]: 99N75 425 5TlV
+            - img "Profile Picture" [ref=f9e209]
+            - text: 
+          - generic [ref=f9e211] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e212]: yedghjb1 ru84 90jsnd
+            - img "Profile Picture" [ref=f9e214]
+            - text: 
+          - generic [ref=f9e216] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e217]: Ranga Akunuri
+            - img "Profile Picture" [ref=f9e219]
+            - text: 
+          - generic [ref=f9e221] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e222]: Timothy Lewis Amiano
+            - img "Profile Picture" [ref=f9e224]
+            - text: 
+          - generic [ref=f9e226] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e227]: Peter Mac Anderson
+            - img "Profile Picture" [ref=f9e229]
+            - paragraph [ref=f9e230]: Chief Financial Officer
+            - generic [ref=f9e231]:
+              - generic [ref=f9e232]: 
+              - paragraph [ref=f9e234]: Administration
+          - generic [ref=f9e236] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e237]: asd asd asd
+            - img "Profile Picture" [ref=f9e239]
+            - text: 
+          - generic [ref=f9e241] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e242]: OrangeLab Assessment
+            - img "Profile Picture" [ref=f9e244]
+            - text: 
+          - generic [ref=f9e246] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e247]: OrangeLab Assessment
+            - img "Profile Picture" [ref=f9e249]
+            - text: 
+          - generic [ref=f9e251] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e252]: OrangeLab Assessment
+            - img "Profile Picture" [ref=f9e254]
+            - text: 
+          - generic [ref=f9e256] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e257]: EditTest1793277372721 Automation
+            - img "Profile Picture" [ref=f9e259]
+            - text: 
+          - generic [ref=f9e261] [cursor=pointer]:
+            - text: 
+            - paragraph [ref=f9e262]: QA1793275648269Updated Automation
+            - img "Profile Picture" [ref=f9e264]
+            - text: 
+    - generic [ref=f9e266]:
+      - paragraph [ref=f9e267]: OrangeHRM OS 5.9
+      - paragraph [ref=f9e268]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f9e269] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

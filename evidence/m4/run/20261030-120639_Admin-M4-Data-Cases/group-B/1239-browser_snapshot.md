@@ -1,0 +1,126 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f170e3]:
+  - generic:
+    - complementary [ref=f170e4]:
+      - navigation "Sidepanel" [ref=f170e5]:
+        - generic [ref=f170e6]:
+          - link [ref=f170e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f170e9]
+          - text: 
+        - generic [ref=f170e10]:
+          - generic [ref=f170e11]:
+            - generic [ref=f170e12]:
+              - textbox "Search" [ref=f170e15]
+              - button "" [ref=f170e16] [cursor=pointer]
+            - separator [ref=f170e18]
+          - list [ref=f170e19]:
+            - listitem [ref=f170e20]:
+              - link "Admin" [ref=f170e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f170e25]:
+              - link "PIM" [ref=f170e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f170e41]:
+              - link "Leave" [ref=f170e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f170e46]:
+              - link "Time" [ref=f170e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f170e54]:
+              - link "Recruitment" [ref=f170e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f170e62]:
+              - link "My Info" [ref=f170e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f170e70]:
+              - link "Performance" [ref=f170e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f170e80]:
+              - link "Dashboard" [ref=f170e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f170e85]:
+              - link "Directory" [ref=f170e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f170e90]:
+              - link "Maintenance" [ref=f170e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f170e96]:
+              - link "Claim" [ref=f170e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f170e105]:
+              - link "Buzz" [ref=f170e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f170e110]:
+      - generic [ref=f170e111]:
+        - generic [ref=f170e112]:
+          - text: 
+          - heading "Dashboard" [level=6] [ref=f170e114]
+        - link [ref=f170e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f170e117] [cursor=pointer]
+        - list [ref=f170e123]:
+          - listitem [ref=f170e124]:
+            - generic [ref=f170e125] [cursor=pointer]:
+              - img "profile picture" [ref=f170e126]
+              - paragraph [ref=f170e127]: Muhammad Rehman
+              - generic [ref=f170e128]: 
+      - navigation "Topbar Menu" [ref=f170e130]:
+        - list [ref=f170e131]:
+          - button "" [ref=f170e133] [cursor=pointer]
+  - generic [ref=f170e135]:
+    - generic [ref=f170e137]:
+      - generic [ref=f170e139]:
+        - generic [ref=f170e141]:
+          - generic [ref=f170e142]: 
+          - paragraph [ref=f170e143]: Time at Work
+        - separator [ref=f170e144]
+      - generic [ref=f170e148]:
+        - generic [ref=f170e150]:
+          - generic [ref=f170e151]: 
+          - paragraph [ref=f170e152]: My Actions
+        - separator [ref=f170e153]
+        - generic [ref=f170e155]:
+          - img "No Content" [ref=f170e156]
+          - paragraph [ref=f170e157]: No Pending Actions to Perform
+      - generic [ref=f170e159]:
+        - generic [ref=f170e161]:
+          - generic [ref=f170e162]: 
+          - paragraph [ref=f170e163]: Quick Launch
+        - separator [ref=f170e164]
+      - generic [ref=f170e168]:
+        - generic [ref=f170e170]:
+          - generic [ref=f170e171]: 
+          - paragraph [ref=f170e172]: Buzz Latest Posts
+        - separator [ref=f170e173]
+      - generic [ref=f170e177]:
+        - generic [ref=f170e178]:
+          - paragraph [ref=f170e183]: Employees on Leave Today
+          - generic [ref=f170e184] [cursor=pointer]: 
+        - separator [ref=f170e185]
+      - generic [ref=f170e189]:
+        - generic [ref=f170e191]:
+          - generic [ref=f170e192]: 
+          - paragraph [ref=f170e193]: Employee Distribution by Sub Unit
+        - separator [ref=f170e194]
+      - generic [ref=f170e198]:
+        - generic [ref=f170e200]:
+          - generic [ref=f170e201]: 
+          - paragraph [ref=f170e202]: Employee Distribution by Location
+        - separator [ref=f170e203]
+    - generic [ref=f170e206]:
+      - paragraph [ref=f170e207]: OrangeHRM OS 5.9
+      - paragraph [ref=f170e208]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f170e209] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

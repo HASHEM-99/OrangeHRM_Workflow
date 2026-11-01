@@ -1,0 +1,41 @@
+{
+  "_source": "evidence/m2/04-api-gets (probe users-filter-username), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users?username=Admin",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": 1,
+          "userName": "Admin",
+          "deleted": false,
+          "status": true,
+          "employee": {
+            "empNumber": 7,
+            "employeeId": "55555",
+            "firstName": "John",
+            "middleName": "Mike",
+            "lastName": "Doe",
+            "terminationId": null
+          },
+          "userRole": {
+            "id": 1,
+            "name": "Admin",
+            "displayName": "Admin"
+          }
+        }
+      ],
+      "meta": {
+        "total": 1
+      },
+      "rels": []
+    }
+  }
+}

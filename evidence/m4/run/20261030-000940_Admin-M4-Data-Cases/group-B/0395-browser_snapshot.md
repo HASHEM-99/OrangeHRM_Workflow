@@ -1,0 +1,81 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLocations
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f62e232]:
+  - row [ref=f62e234]:
+    - cell "" [ref=f62e235]:
+      - generic [ref=f62e238] [cursor=pointer]:
+        - checkbox "" [ref=f62e239]
+        - generic [ref=f62e240]: 
+    - cell "Canadian Regional HQ" [ref=f62e242]
+    - cell "Ottawa" [ref=f62e244]
+    - cell "Canada" [ref=f62e246]
+    - cell "1-876-267-6999" [ref=f62e248]
+    - cell "0" [ref=f62e250]
+    - cell [ref=f62e252]:
+      - generic [ref=f62e253]:
+        - button "" [ref=f62e254] [cursor=pointer]
+        - button "" [ref=f62e256] [cursor=pointer]
+  - row [ref=f62e259]:
+    - cell "" [ref=f62e260]:
+      - generic [ref=f62e263] [cursor=pointer]:
+        - checkbox "" [ref=f62e264]
+        - generic [ref=f62e265]: 
+    - cell "HQ - CA, USA" [ref=f62e267]
+    - cell "California" [ref=f62e269]
+    - cell "United States" [ref=f62e271]
+    - cell "1-888-452-1508" [ref=f62e273]
+    - cell "0" [ref=f62e275]
+    - cell [ref=f62e277]:
+      - generic [ref=f62e278]:
+        - button "" [ref=f62e279] [cursor=pointer]
+        - button "" [ref=f62e281] [cursor=pointer]
+  - row [ref=f62e284]:
+    - cell "" [ref=f62e285]:
+      - generic [ref=f62e288] [cursor=pointer]:
+        - checkbox "" [ref=f62e289]
+        - generic [ref=f62e290]: 
+    - cell "New York Sales Office" [ref=f62e292]
+    - cell "New York" [ref=f62e294]
+    - cell "United States" [ref=f62e296]
+    - cell "1 (866) 781-7104" [ref=f62e298]
+    - cell "2" [ref=f62e300]
+    - cell [ref=f62e302]:
+      - generic [ref=f62e303]:
+        - button "" [ref=f62e304] [cursor=pointer]
+        - button "" [ref=f62e306] [cursor=pointer]
+  - row [ref=f62e309]:
+    - cell "" [ref=f62e310]:
+      - generic [ref=f62e313] [cursor=pointer]:
+        - checkbox "" [ref=f62e314]
+        - generic [ref=f62e315]: 
+    - cell "QA_AI_1030a_Location" [ref=f62e317]
+    - cell [ref=f62e319]
+    - cell "Canada" [ref=f62e320]
+    - cell [ref=f62e322]
+    - cell "0" [ref=f62e323]
+    - cell [ref=f62e325]:
+      - generic [ref=f62e326]:
+        - button "" [ref=f62e327] [cursor=pointer]
+        - button "" [ref=f62e329] [cursor=pointer]
+  - row [ref=f62e332]:
+    - cell "" [ref=f62e333]:
+      - generic [ref=f62e336] [cursor=pointer]:
+        - checkbox "" [ref=f62e337]
+        - generic [ref=f62e338]: 
+    - cell "Texas R&D" [ref=f62e340]
+    - cell "Texas" [ref=f62e342]
+    - cell "United States" [ref=f62e344]
+    - cell "1 (866) 791-7204" [ref=f62e346]
+    - cell "5" [ref=f62e348]
+    - cell [ref=f62e350]:
+      - generic [ref=f62e351]:
+        - button "" [ref=f62e352] [cursor=pointer]
+        - button "" [ref=f62e354] [cursor=pointer]
+```

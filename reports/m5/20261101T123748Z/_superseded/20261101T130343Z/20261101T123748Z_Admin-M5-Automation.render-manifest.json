@@ -1,0 +1,206 @@
+{
+ "runId": "20261101T123748Z",
+ "slug": "20261101T123748Z_Admin-M5-Automation",
+ "generated_at": "2026-11-01T12:51:32.929Z",
+ "validate": false,
+ "runOnly": false,
+ "counts": {
+  "Passed": 23,
+  "Failed": 5,
+  "Blocked": 0,
+  "Skipped": 0,
+  "Not Executed": 0
+ },
+ "replacements": {
+  "20261101T123748Z_Admin-M5-Automation.md": {
+   " (see NDC_Integration/Artifacts/Logs/)": 1,
+   "Proposed SPEC.md updates": 1,
+   "No SPEC.md updates proposed this round (Round 11's pending proposals are unchanged).": 1
+  },
+  "20261101T123748Z_Admin-M5-Automation.html": {
+   "NDC Integration - QA Execution Report": 1,
+   "Proposed SPEC.md updates": 1,
+   "No SPEC.md updates proposed this run.": 1
+  },
+  "20261101T123748Z_Admin-M5-Automation_TimeBreakdown.html": {
+   "NDC Integration - Execution Time Breakdown": 1
+  }
+ },
+ "leftover_terms": {
+  "20261101T123748Z_Admin-M5-Automation.md": [],
+  "20261101T123748Z_Admin-M5-Automation.html": [],
+  "20261101T123748Z_Admin-M5-Automation_TimeBreakdown.html": []
+ },
+ "publication_scan": "clean",
+ "screenshots": {
+  "checker": "scripts/m5/screenshot-check.mjs",
+  "published": [
+   {
+    "case": "TC-AUTH-001",
+    "file": "evidence/m5/20261101T123748Z/TC-AUTH-001-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-AUTH-002",
+    "file": "evidence/m5/20261101T123748Z/TC-AUTH-002-final-screen.png",
+    "check": "masked-login"
+   },
+   {
+    "case": "TC-AUTH-004",
+    "file": "evidence/m5/20261101T123748Z/TC-AUTH-004-ess-login-while-disabled.png",
+    "check": "masked-login"
+   },
+   {
+    "case": "TC-AUTH-004",
+    "file": "evidence/m5/20261101T123748Z/TC-AUTH-004-ess-login-after-re-enable.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-AUTH-004",
+    "file": "evidence/m5/20261101T123748Z/TC-AUTH-004-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-NAV-001",
+    "file": "evidence/m5/20261101T123748Z/TC-NAV-001-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-NAV-002",
+    "file": "evidence/m5/20261101T123748Z/TC-NAV-002-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-NAV-003",
+    "file": "evidence/m5/20261101T123748Z/TC-NAV-003-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-001",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-001-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-002",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-002-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-009",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-009-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-010",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-010-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-011",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-011-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-012",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-012-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-013",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-013-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-015",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-015-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-016",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-016-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-017",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-017-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-023",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-023-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-025",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-025-ess-session.png",
+    "check": "masked-login"
+   },
+   {
+    "case": "TC-ADM-025",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-025-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-030",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-030-ess-session.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-030",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-030-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-031",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-031-ess-session.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-031",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-031-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-041",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-041-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-044",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-044-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-140",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-140-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-141",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-141-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-142",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-142-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-143",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-143-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-144",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-144-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-148",
+    "file": "evidence/m5/20261101T123748Z/TC-ADM-148-final-screen.png",
+    "check": "clean"
+   }
+  ],
+  "withheld": []
+ }
+}

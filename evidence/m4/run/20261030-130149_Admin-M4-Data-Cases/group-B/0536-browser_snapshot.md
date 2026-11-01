@@ -1,0 +1,19 @@
+# browser_snapshot
+
+args: {"target":".oxd-dialog-sheet"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLanguages
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- document [ref=f84e308]:
+  - button "×" [ref=f84e309] [cursor=pointer]
+  - paragraph [ref=f84e311]: Are you Sure?
+  - paragraph [ref=f84e313]: The selected record will be permanently deleted. Are you sure you want to continue?
+  - generic [ref=f84e314]:
+    - button "No, Cancel" [ref=f84e315] [cursor=pointer]
+    - button " Yes, Delete" [ref=f84e316] [cursor=pointer]:
+      - generic [ref=f84e317]: 
+      - text: Yes, Delete
+```

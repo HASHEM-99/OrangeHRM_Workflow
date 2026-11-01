@@ -1,0 +1,211 @@
+{
+ "runId": "20261101T134209Z",
+ "slug": "20261101T134209Z_Admin-M5-Automation",
+ "startedAt": "2026-11-01T13:51:32.290Z",
+ "environment": "OrangeHRM OS 5.9 public demo (shared; resets about 00:00 and 12:00 UTC); Playwright Test 1.64.1 + Chromium 156.0.8078.4 (revision 1248); executed by Claude Code in IntelliJ IDEA (connection recorded in environment.json)",
+ "counts": {
+  "Passed": 25,
+  "Failed": 3,
+  "Blocked": 0,
+  "Skipped": 0,
+  "Not Executed": 0
+ },
+ "cases": [
+  {
+   "id": "TC-AUTH-001",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-AUTH-002",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-AUTH-004",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-NAV-001",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-NAV-002",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-NAV-003",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-001",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-002",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-009",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-010",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-011",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-012",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-013",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-015",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-016",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-017",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-023",
+   "status": "Failed",
+   "classification": "Open question for review (Q-031), not a confirmed defect",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-025",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-030",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-031",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-041",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-044",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-140",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-141",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-142",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-143",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-144",
+   "status": "Failed",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-148",
+   "status": "Failed",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  }
+ ]
+}

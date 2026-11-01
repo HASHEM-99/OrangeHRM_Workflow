@@ -1,0 +1,173 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f136e3]:
+  - generic:
+    - complementary [ref=f136e4]:
+      - navigation "Sidepanel" [ref=f136e5]:
+        - generic [ref=f136e6]:
+          - link [ref=f136e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f136e9]
+          - text: 
+        - generic [ref=f136e10]:
+          - generic [ref=f136e11]:
+            - generic [ref=f136e12]:
+              - textbox "Search" [ref=f136e15]
+              - button "" [ref=f136e16] [cursor=pointer]
+            - separator [ref=f136e18]
+          - list [ref=f136e19]:
+            - listitem [ref=f136e20]:
+              - link "Leave" [ref=f136e21] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f136e25]:
+              - link "Time" [ref=f136e26] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f136e33]:
+              - link "My Info" [ref=f136e34] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f136e41]:
+              - link "Performance" [ref=f136e42] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f136e51]:
+              - link "Dashboard" [ref=f136e52] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f136e56]:
+              - link "Directory" [ref=f136e57] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f136e61]:
+              - link "Claim" [ref=f136e62] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f136e70]:
+              - link "Buzz" [ref=f136e71] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f136e75]:
+      - generic [ref=f136e76]:
+        - generic [ref=f136e77]:
+          - text: 
+          - heading "Dashboard" [level=6] [ref=f136e79]
+        - list [ref=f136e81]:
+          - listitem [ref=f136e82]:
+            - generic [ref=f136e83] [cursor=pointer]:
+              - img "profile picture" [ref=f136e84]
+              - paragraph [ref=f136e85]: QA_AI_1030a Employee
+              - generic [ref=f136e86]: 
+      - navigation "Topbar Menu" [ref=f136e88]:
+        - list [ref=f136e89]:
+          - button "" [ref=f136e91] [cursor=pointer]
+  - generic [ref=f136e93]:
+    - generic [ref=f136e95]:
+      - generic [ref=f136e97]:
+        - generic [ref=f136e99]:
+          - generic [ref=f136e100]: 
+          - paragraph [ref=f136e101]: Time at Work
+        - separator [ref=f136e102]
+        - generic [ref=f136e150]:
+          - generic [ref=f136e151]:
+            - img "profile picture" [ref=f136e153]
+            - generic [ref=f136e154]:
+              - paragraph [ref=f136e155]: Not Punched In
+              - paragraph
+          - generic [ref=f136e156]:
+            - generic [ref=f136e157]: 0h 0m Today
+            - button "" [ref=f136e158] [cursor=pointer]
+          - separator [ref=f136e160]
+          - generic [ref=f136e161]:
+            - generic [ref=f136e162]:
+              - paragraph [ref=f136e163]: This Week
+              - paragraph [ref=f136e164]: Oct 26 - Nov 01
+            - generic [ref=f136e165]:
+              - generic [ref=f136e166]: 
+              - paragraph [ref=f136e167]: 0h 0m
+      - generic [ref=f136e106]:
+        - generic [ref=f136e108]:
+          - generic [ref=f136e109]: 
+          - paragraph [ref=f136e110]: My Actions
+        - separator [ref=f136e111]
+        - generic [ref=f136e113]:
+          - img "No Content" [ref=f136e114]
+          - paragraph [ref=f136e115]: No Pending Actions to Perform
+      - generic [ref=f136e117]:
+        - generic [ref=f136e119]:
+          - generic [ref=f136e120]: 
+          - paragraph [ref=f136e121]: Quick Launch
+        - separator [ref=f136e122]
+        - generic [ref=f136e171]:
+          - generic [ref=f136e172]:
+            - button "Apply Leave" [ref=f136e173] [cursor=pointer]
+            - generic "Apply Leave" [ref=f136e176]:
+              - paragraph [ref=f136e177]: Apply Leave
+          - generic [ref=f136e178]:
+            - button "My Leave" [ref=f136e179] [cursor=pointer]
+            - generic "My Leave" [ref=f136e184]:
+              - paragraph [ref=f136e185]: My Leave
+          - generic [ref=f136e186]:
+            - button "My Timesheet" [ref=f136e187] [cursor=pointer]
+            - generic "My Timesheet" [ref=f136e190]:
+              - paragraph [ref=f136e191]: My Timesheet
+      - generic [ref=f136e126]:
+        - generic [ref=f136e128]:
+          - generic [ref=f136e129]: 
+          - paragraph [ref=f136e130]: Buzz Latest Posts
+        - separator [ref=f136e131]
+        - generic [ref=f136e193]:
+          - generic [ref=f136e194]:
+            - generic [ref=f136e195] [cursor=pointer]:
+              - img "profile picture" [ref=f136e197]
+              - generic [ref=f136e198]:
+                - paragraph [ref=f136e199]: No Name Only Game
+                - paragraph [ref=f136e200]: 2026-30-10 03:33 PM
+            - separator [ref=f136e201]
+            - paragraph [ref=f136e202]: Automated test post from TC-50
+          - generic [ref=f136e203]:
+            - generic [ref=f136e204] [cursor=pointer]:
+              - img "profile picture" [ref=f136e206]
+              - generic [ref=f136e207]:
+                - paragraph [ref=f136e208]: No Name Only Game
+                - paragraph [ref=f136e209]: 2026-30-10 03:30 PM
+            - separator [ref=f136e210]
+            - paragraph [ref=f136e211]: test
+          - generic [ref=f136e212]:
+            - generic [ref=f136e213] [cursor=pointer]:
+              - img "profile picture" [ref=f136e215]
+              - generic [ref=f136e216]:
+                - paragraph [ref=f136e217]: No Name Only Game
+                - paragraph [ref=f136e218]: 2026-30-10 03:28 PM
+            - separator [ref=f136e219]
+            - paragraph [ref=f136e220]: Automation Test post - 9876543212
+          - generic [ref=f136e221]:
+            - generic [ref=f136e222] [cursor=pointer]:
+              - img "profile picture" [ref=f136e224]
+              - generic [ref=f136e225]:
+                - paragraph [ref=f136e226]: No Name Only Game
+                - paragraph [ref=f136e227]: 2026-30-10 02:56 PM
+            - separator [ref=f136e228]
+            - paragraph [ref=f136e229]: Automation Test Post - 1793364991018
+          - generic [ref=f136e230]:
+            - generic [ref=f136e231] [cursor=pointer]:
+              - img "profile picture" [ref=f136e233]
+              - generic [ref=f136e234]:
+                - paragraph [ref=f136e235]: No Name Only Game
+                - paragraph [ref=f136e236]: 2026-30-10 02:51 PM
+            - separator [ref=f136e237]
+            - paragraph [ref=f136e238]: Automation Status Update [UVFRnW] at 2026-10-30 18:21:46
+      - generic [ref=f136e135]:
+        - paragraph [ref=f136e141]: Employees on Leave Today
+        - separator [ref=f136e142]
+        - generic [ref=f136e240]:
+          - img "No Content" [ref=f136e241]
+          - paragraph [ref=f136e242]: No Employees are on Leave Today
+    - generic [ref=f136e145]:
+      - paragraph [ref=f136e146]: OrangeHRM OS 5.9
+      - paragraph [ref=f136e147]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f136e148] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

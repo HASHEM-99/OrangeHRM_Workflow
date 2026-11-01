@@ -1,0 +1,43 @@
+{
+ "at": "2026-11-01T13:35:02.050Z",
+ "candidate": "QAFNZC8",
+ "candidateLength": 7,
+ "checks": [
+  {
+   "typed": "QAFNZC8",
+   "length": 7,
+   "fieldValue": "QAFNZC8",
+   "messages": []
+  },
+  {
+   "typed": "1234567890",
+   "length": 10,
+   "fieldValue": "1234567890",
+   "messages": []
+  },
+  {
+   "typed": "12345678901",
+   "length": 11,
+   "fieldValue": "12345678901",
+   "messages": [
+    "Should not exceed 10 characters"
+   ]
+  },
+  {
+   "typed": "QAZZZZZZZZZZ",
+   "length": 12,
+   "fieldValue": "QAZZZZZZZZZZ",
+   "messages": [
+    "Should not exceed 10 characters"
+   ]
+  }
+ ],
+ "autoFilled": "0491",
+ "maxlengthAttribute": null,
+ "saveClicked": false,
+ "uniqueCheck": {
+  "status": 200,
+  "valid": true
+ },
+ "existingWithCandidate": 0
+}

@@ -1,0 +1,152 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewCompanyStructure
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f17e3]:
+  - generic:
+    - complementary [ref=f17e4]:
+      - navigation "Sidepanel" [ref=f17e5]:
+        - generic [ref=f17e6]:
+          - link [ref=f17e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f17e9]
+          - text: 
+        - generic [ref=f17e10]:
+          - generic [ref=f17e11]:
+            - generic [ref=f17e12]:
+              - textbox "Search" [ref=f17e15]
+              - button "" [ref=f17e16] [cursor=pointer]
+            - separator [ref=f17e18]
+          - list [ref=f17e19]:
+            - listitem [ref=f17e20]:
+              - link "Admin" [ref=f17e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f17e25]:
+              - link "PIM" [ref=f17e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f17e41]:
+              - link "Leave" [ref=f17e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f17e46]:
+              - link "Time" [ref=f17e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f17e54]:
+              - link "Recruitment" [ref=f17e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f17e62]:
+              - link "My Info" [ref=f17e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f17e70]:
+              - link "Performance" [ref=f17e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f17e80]:
+              - link "Dashboard" [ref=f17e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f17e85]:
+              - link "Directory" [ref=f17e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f17e90]:
+              - link "Maintenance" [ref=f17e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f17e96]:
+              - link "Claim" [ref=f17e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f17e105]:
+              - link "Buzz" [ref=f17e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f17e110]:
+      - generic [ref=f17e111]:
+        - generic [ref=f17e112]:
+          - text: 
+          - generic [ref=f17e113]:
+            - heading "Admin" [level=6] [ref=f17e114]
+            - heading "/ Organization" [level=6] [ref=f17e115]
+        - link [ref=f17e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f17e118] [cursor=pointer]
+        - list [ref=f17e124]:
+          - listitem [ref=f17e125]:
+            - generic [ref=f17e126] [cursor=pointer]:
+              - img "profile picture" [ref=f17e127]
+              - paragraph [ref=f17e128]: Zoë<b>x</b> Don
+              - generic [ref=f17e129]: 
+      - navigation "Topbar Menu" [ref=f17e131]:
+        - list [ref=f17e132]:
+          - listitem [ref=f17e133] [cursor=pointer]:
+            - generic [ref=f17e134]:
+              - text: User Management
+              - generic [ref=f17e135]: 
+          - listitem [ref=f17e136] [cursor=pointer]:
+            - generic [ref=f17e137]:
+              - text: Job
+              - generic [ref=f17e138]: 
+          - listitem [ref=f17e139] [cursor=pointer]:
+            - generic [ref=f17e140]:
+              - text: Organization
+              - generic [ref=f17e141]: 
+          - listitem [ref=f17e142] [cursor=pointer]:
+            - generic [ref=f17e143]:
+              - text: Qualifications
+              - generic [ref=f17e144]: 
+          - listitem [ref=f17e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f17e146]:
+              - /url: "#"
+          - listitem [ref=f17e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f17e148]:
+              - /url: "#"
+          - listitem [ref=f17e149] [cursor=pointer]:
+            - generic [ref=f17e150]:
+              - text: Configuration
+              - generic [ref=f17e151]: 
+          - button "" [ref=f17e153] [cursor=pointer]
+  - generic [ref=f17e155]:
+    - generic [ref=f17e158]:
+      - generic [ref=f17e159]:
+        - heading "Organization Structure" [level=6] [ref=f17e160]
+        - generic [ref=f17e162] [cursor=pointer]:
+          - text: Edit
+          - checkbox "Edit" [ref=f17e163]
+      - separator [ref=f17e165]
+      - generic [ref=f17e166]:
+        - paragraph [ref=f17e167]: OrangeHRM
+        - text: 
+      - list [ref=f17e169]:
+        - listitem [ref=f17e170]:
+          - list [ref=f17e171]:
+            - listitem [ref=f17e172]:
+              - generic [ref=f17e173]: "100: Administration"
+            - listitem [ref=f17e178]:
+              - generic [ref=f17e179]:
+                - button "" [ref=f17e181] [cursor=pointer]
+                - generic [ref=f17e183]: Engineering
+            - listitem [ref=f17e187]:
+              - generic [ref=f17e188]:
+                - button "" [ref=f17e190] [cursor=pointer]
+                - generic [ref=f17e192]: Sales & Marketing
+            - listitem [ref=f17e196]:
+              - generic [ref=f17e197]:
+                - button "" [ref=f17e199] [cursor=pointer]
+                - generic [ref=f17e201]: Client Services
+            - listitem [ref=f17e205]:
+              - generic [ref=f17e206]: Finance
+            - listitem [ref=f17e211]:
+              - generic [ref=f17e212]: Human Resources
+            - listitem [ref=f17e217]:
+              - generic [ref=f17e218]: "1: hola"
+            - listitem [ref=f17e223]:
+              - generic [ref=f17e224]: juan perez
+            - listitem [ref=f17e229]:
+              - generic [ref=f17e230]: "U2: Unit swarmm2 renamed"
+    - generic [ref=f17e235]:
+      - paragraph [ref=f17e236]: OrangeHRM OS 5.9
+      - paragraph [ref=f17e237]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f17e238] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

@@ -1,0 +1,1 @@
+Run 10 crashed at ~14:05 UTC: the C: drive was full (0.01 GB free); the JSONL was truncated by a failed rewrite (harness fixed: temp file + rename). TC-ADM-060 and 063 had passed; no QA_AI_ record was left (sweep 2026-10-30T18:13Z clean).

@@ -1,0 +1,394 @@
+{
+  "plan": "scripts/plans/m2-04-api-gets.json",
+  "outDir": "evidence/m2/04-api-gets",
+  "startedAt": "2026-10-29T13:01:25.979Z",
+  "durationMs": 124502,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_evaluate",
+      "name": "api-users-default",
+      "error": false,
+      "file": "08-api-users-default.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_evaluate",
+      "name": "api-users-limit2",
+      "error": false,
+      "file": "09-api-users-limit2.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_evaluate",
+      "name": "api-users-limit2-offset2",
+      "error": false,
+      "file": "10-api-users-limit2-offset2.md"
+    },
+    {
+      "step": 11,
+      "tool": "browser_evaluate",
+      "name": "api-users-sort-desc",
+      "error": false,
+      "file": "11-api-users-sort-desc.md"
+    },
+    {
+      "step": 12,
+      "tool": "browser_evaluate",
+      "name": "api-users-filter-username",
+      "error": false,
+      "file": "12-api-users-filter-username.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_evaluate",
+      "name": "api-users-filter-role-admin",
+      "error": false,
+      "file": "13-api-users-filter-role-admin.md"
+    },
+    {
+      "step": 14,
+      "tool": "browser_evaluate",
+      "name": "api-users-filter-role-ess",
+      "error": false,
+      "file": "14-api-users-filter-role-ess.md"
+    },
+    {
+      "step": 15,
+      "tool": "browser_evaluate",
+      "name": "api-users-filter-status-false",
+      "error": false,
+      "file": "15-api-users-filter-status-false.md"
+    },
+    {
+      "step": 16,
+      "tool": "browser_evaluate",
+      "name": "api-users-unknown-param",
+      "error": false,
+      "file": "16-api-users-unknown-param.md"
+    },
+    {
+      "step": 17,
+      "tool": "browser_evaluate",
+      "name": "api-users-bad-sortfield",
+      "error": false,
+      "file": "17-api-users-bad-sortfield.md"
+    },
+    {
+      "step": 18,
+      "tool": "browser_evaluate",
+      "name": "api-users-bad-sortorder",
+      "error": false,
+      "file": "18-api-users-bad-sortorder.md"
+    },
+    {
+      "step": 19,
+      "tool": "browser_evaluate",
+      "name": "api-users-negative-limit",
+      "error": false,
+      "file": "19-api-users-negative-limit.md"
+    },
+    {
+      "step": 20,
+      "tool": "browser_evaluate",
+      "name": "api-users-one-missing",
+      "error": false,
+      "file": "20-api-users-one-missing.md"
+    },
+    {
+      "step": 21,
+      "tool": "browser_evaluate",
+      "name": "api-users-one-nonnumeric",
+      "error": false,
+      "file": "21-api-users-one-nonnumeric.md"
+    },
+    {
+      "step": 22,
+      "tool": "browser_evaluate",
+      "name": "api-username-check-existing",
+      "error": false,
+      "file": "22-api-username-check-existing.md"
+    },
+    {
+      "step": 23,
+      "tool": "browser_evaluate",
+      "name": "api-username-check-new",
+      "error": false,
+      "file": "23-api-username-check-new.md"
+    },
+    {
+      "step": 24,
+      "tool": "browser_evaluate",
+      "name": "api-username-check-case",
+      "error": false,
+      "file": "24-api-username-check-case.md"
+    },
+    {
+      "step": 25,
+      "tool": "browser_evaluate",
+      "name": "api-job-titles-default",
+      "error": false,
+      "file": "25-api-job-titles-default.md"
+    },
+    {
+      "step": 26,
+      "tool": "browser_evaluate",
+      "name": "api-job-titles-sort-desc",
+      "error": false,
+      "file": "26-api-job-titles-sort-desc.md"
+    },
+    {
+      "step": 27,
+      "tool": "browser_evaluate",
+      "name": "api-job-titles-one-missing",
+      "error": false,
+      "file": "27-api-job-titles-one-missing.md"
+    },
+    {
+      "step": 28,
+      "tool": "browser_evaluate",
+      "name": "api-job-categories-badsort",
+      "error": false,
+      "file": "28-api-job-categories-badsort.md"
+    },
+    {
+      "step": 29,
+      "tool": "browser_evaluate",
+      "name": "api-employment-statuses",
+      "error": false,
+      "file": "29-api-employment-statuses.md"
+    },
+    {
+      "step": 30,
+      "tool": "browser_evaluate",
+      "name": "api-pay-grades",
+      "error": false,
+      "file": "30-api-pay-grades.md"
+    },
+    {
+      "step": 31,
+      "tool": "browser_evaluate",
+      "name": "api-work-shifts",
+      "error": false,
+      "file": "31-api-work-shifts.md"
+    },
+    {
+      "step": 32,
+      "tool": "browser_evaluate",
+      "name": "api-work-shift-employees",
+      "error": false,
+      "file": "32-api-work-shift-employees.md"
+    },
+    {
+      "step": 33,
+      "tool": "browser_evaluate",
+      "name": "api-locations",
+      "error": false,
+      "file": "33-api-locations.md"
+    },
+    {
+      "step": 34,
+      "tool": "browser_evaluate",
+      "name": "api-subunits",
+      "error": false,
+      "file": "34-api-subunits.md"
+    },
+    {
+      "step": 35,
+      "tool": "browser_evaluate",
+      "name": "api-subunits-one-root",
+      "error": false,
+      "file": "35-api-subunits-one-root.md"
+    },
+    {
+      "step": 36,
+      "tool": "browser_evaluate",
+      "name": "api-organization",
+      "error": false,
+      "file": "36-api-organization.md"
+    },
+    {
+      "step": 37,
+      "tool": "browser_evaluate",
+      "name": "api-skills",
+      "error": false,
+      "file": "37-api-skills.md"
+    },
+    {
+      "step": 38,
+      "tool": "browser_evaluate",
+      "name": "api-educations",
+      "error": false,
+      "file": "38-api-educations.md"
+    },
+    {
+      "step": 39,
+      "tool": "browser_evaluate",
+      "name": "api-licenses",
+      "error": false,
+      "file": "39-api-licenses.md"
+    },
+    {
+      "step": 40,
+      "tool": "browser_evaluate",
+      "name": "api-languages",
+      "error": false,
+      "file": "40-api-languages.md"
+    },
+    {
+      "step": 41,
+      "tool": "browser_evaluate",
+      "name": "api-memberships",
+      "error": false,
+      "file": "41-api-memberships.md"
+    },
+    {
+      "step": 42,
+      "tool": "browser_evaluate",
+      "name": "api-nationalities",
+      "error": false,
+      "file": "42-api-nationalities.md"
+    },
+    {
+      "step": 43,
+      "tool": "browser_evaluate",
+      "name": "api-nationalities-total",
+      "error": false,
+      "file": "43-api-nationalities-total.md"
+    },
+    {
+      "step": 44,
+      "tool": "browser_evaluate",
+      "name": "api-email-configuration",
+      "error": false,
+      "file": "44-api-email-configuration.md"
+    },
+    {
+      "step": 45,
+      "tool": "browser_evaluate",
+      "name": "api-email-subscriptions",
+      "error": false,
+      "file": "45-api-email-subscriptions.md"
+    },
+    {
+      "step": 46,
+      "tool": "browser_evaluate",
+      "name": "api-localization",
+      "error": false,
+      "file": "46-api-localization.md"
+    },
+    {
+      "step": 47,
+      "tool": "browser_evaluate",
+      "name": "api-i18n-languages-active",
+      "error": false,
+      "file": "47-api-i18n-languages-active.md"
+    },
+    {
+      "step": 48,
+      "tool": "browser_evaluate",
+      "name": "api-modules",
+      "error": false,
+      "file": "48-api-modules.md"
+    },
+    {
+      "step": 49,
+      "tool": "browser_evaluate",
+      "name": "api-theme",
+      "error": false,
+      "file": "49-api-theme.md"
+    },
+    {
+      "step": 50,
+      "tool": "browser_evaluate",
+      "name": "api-oauth-clients",
+      "error": false,
+      "file": "50-api-oauth-clients.md"
+    },
+    {
+      "step": 51,
+      "tool": "browser_evaluate",
+      "name": "api-openid-providers",
+      "error": false,
+      "file": "51-api-openid-providers.md"
+    },
+    {
+      "step": 52,
+      "tool": "browser_evaluate",
+      "name": "api-ldap-config",
+      "error": false,
+      "file": "52-api-ldap-config.md"
+    },
+    {
+      "step": 53,
+      "tool": "browser_evaluate",
+      "name": "api-unique-jobtitle",
+      "error": false,
+      "file": "53-api-unique-jobtitle.md"
+    },
+    {
+      "step": 54,
+      "tool": "browser_evaluate",
+      "name": "api-core-about",
+      "error": false,
+      "file": "54-api-core-about.md"
+    },
+    {
+      "step": 55,
+      "tool": "browser_evaluate",
+      "name": "api-data-groups",
+      "error": false,
+      "file": "55-api-data-groups.md"
+    }
+  ]
+}

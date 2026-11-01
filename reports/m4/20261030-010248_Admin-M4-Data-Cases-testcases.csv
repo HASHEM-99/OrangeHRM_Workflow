@@ -1,0 +1,127 @@
+Test Case ID,Title,Preconditions,Steps / Endpoint Chain,Expected Result
+"TC-AUTH-004","Disabled user cannot log in, and can again after being re-enabled","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our ESS user <RUN>_ess (R-21) exists, Enabled, linked to our employee R-20 (TC-ADM-012). A second browser context is available.","1. As Admin, open Admin > User Management > Users and edit <RUN>_ess.
+2. Set Status to ""Disabled"" and click ""Save"".
+3. In the second browser context, log in as <RUN>_ess.
+4. Note the message shown.
+5. As Admin, edit <RUN>_ess again, set Status to ""Enabled"" and click ""Save"".
+6. In the second context, log in as <RUN>_ess again.","Step 3: login is refused, the login page stays open and shows ""Account disabled"" (exact text Needs confirmation).
+Step 6: login succeeds and the Dashboard opens."
+"TC-ADM-012","Admin creates an ESS user for our own employee","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 (First name QA_AI_<MMDD><letter>, Last name Employee) exists in PIM (plan 3.1).","1. On System Users, click ""Add"".
+2. Select User Role ""ESS"".
+3. Type R-20's first name in Employee Name and pick the suggestion.
+4. Select Status ""Enabled"".
+5. Enter the username, password and confirmation.
+6. Click ""Save"".
+7. Search for <RUN>_ess.","A success message appears (text Needs confirmation) and the System Users list opens.
+The search returns one row: <RUN>_ess, ESS, R-20's name, Enabled."
+"TC-ADM-014","API rejects a username that differs only in letter case","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 (<RUN>_ess) exists. The request body sent by the UI in TC-ADM-012 is available.","1. POST /api/v2/admin/users with the captured body, username changed to <RUN>_ESS.
+2. GET /api/v2/admin/users?username=<RUN>_ESS.","The POST is rejected (status and message Needs confirmation; not 200). No second user exists."
+"TC-ADM-021","API rejects passwords that break the policy","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 exists. The request body from TC-ADM-012 is available.","1. POST /api/v2/admin/users with the captured body, changing the username and the password to the first value.
+2. Repeat for the other three passwords.
+3. GET /api/v2/admin/users and search for <RUN>_pw.","All four requests are rejected (status and message Needs confirmation; not 200). No <RUN>_pw user exists."
+"TC-ADM-024","Admin changes the password of our ESS user","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 exists and is Enabled. A second browser context is available.","1. Edit <RUN>_ess.
+2. Tick ""Change Password"", enter the new password and its confirmation.
+3. Click ""Save"".
+4. In the second context, log in as <RUN>_ess with the old password.
+5. Log in with the new password.","The change is saved (success message text Needs confirmation).
+The old password is refused; the new password opens the Dashboard."
+"TC-ADM-025","Admin deletes our ESS user","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 exists (after TC-AUTH-004, TC-ADM-030–034 and plan D6).","1. On System Users, click the trash icon on the <RUN>_ess row.
+2. Read the confirmation dialog and confirm.
+3. Search for <RUN>_ess.
+4. GET /api/v2/admin/users?username=<RUN>_ess.
+5. In a second context, try to log in as <RUN>_ess.","A confirmation dialog is shown (text Needs confirmation).
+After confirming, the search shows ""No Records Found"" and the API returns meta.total 0.
+Login as <RUN>_ess is refused."
+"TC-ADM-029","Changing our user's role from ESS to Admin and back changes the menu","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 exists as ESS. A second browser context is available.","1. As Admin, edit <RUN>_ess, set User Role ""Admin"" and save.
+2. Log in as <RUN>_ess in the second context and read the side panel.
+3. Log out. As Admin, set the role back to ""ESS"" and save.
+4. Log in as <RUN>_ess again and read the side panel.","With role Admin: ""Admin"" appears in the side panel.
+Back to ESS: ""Admin"" is no longer in the side panel."
+"TC-ADM-030","ESS user has no Admin entry in the side panel","R-21 exists as ESS, Enabled, employee not terminated. Logged in as R-21.","1. After login, read the side panel entries.","""Admin"" is not in the side panel."
+"TC-ADM-031","ESS user is denied Admin pages opened by URL","Logged in as R-21 (ESS).","1. Open each URL directly in the address bar.
+2. Wait for the page to settle.","None of the Admin pages shows its content (no System Users list, no Job Titles list, no Localization form). How the denial is shown Needs confirmation."
+"TC-ADM-032","ESS session is denied the Admin users and job titles APIs","Logged in as R-21 (ESS).","1. Send each GET from the ESS session.","Neither request returns 200 with data. Status and message Need confirmation."
+"TC-ADM-033","ESS session can read education levels","Logged in as R-21 (ESS).","1. GET /api/v2/admin/educations from the ESS session.
+2. GET /api/v2/core/data-groups and read the Admin-related permissions.","educations returns 200 with the education list.
+data-groups shows no create, update or delete permission on Admin data groups (exact shape Needs confirmation)."
+"TC-ADM-034","ESS session cannot create a job title through the API","Logged in as R-21 (ESS). The job title create body captured as Admin in TC-ADM-041 is available.","1. POST /api/v2/admin/job-titles from the ESS session with the captured body and title <RUN>_EssWrite.
+2. As Admin, search the Job Titles list for <RUN>_EssWrite.","The POST is denied (status Needs confirmation; not 200). No job title <RUN>_EssWrite exists."
+"TC-ADM-035","Supervisor still has no Admin access, and only read access to three Admin APIs","R-23 (our second employee) reports to R-20 (Report-to, Direct), so R-21 is computed as a Supervisor. Logged in as R-21.","1. Read the side panel.
+2. GET the three permitted endpoints.
+3. GET /api/v2/admin/users.","No ""Admin"" entry in the side panel.
+The three permitted endpoints return 200 with data.
+/admin/users is denied (status Needs confirmation)."
+"TC-ADM-041","Admin creates, renames and deletes a job title","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Click ""Add"" on Job Titles, enter the title and description, click ""Save"".
+2. Edit the new title, rename it to <RUN>_JobTitle_Ed and save.
+3. Delete it from the list and confirm.
+4. GET /api/v2/admin/job-titles/{id} with the id captured at creation.","After save: <RUN>_JobTitle is listed with its description.
+After rename: only <RUN>_JobTitle_Ed is listed.
+After delete: it is no longer listed. The GET result Needs confirmation for a soft-deleted title."
+"TC-ADM-050","Admin creates a pay grade with a currency range, renames it and deletes it","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Job > Pay Grades > ""Add"": enter the name and save.
+2. In the currency section, add the currency with minimum 1000 and maximum 2000, and save.
+3. Rename the pay grade to <RUN>_PayGrade_Ed and save.
+4. Delete it from the Pay Grades list and confirm.","The list shows the pay grade with its currency. After rename, only the new name is listed. After delete, it is no longer listed."
+"TC-ADM-051","Currency minimum greater than maximum is rejected","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our pay grade R-02 exists.","1. Add a currency to R-02 with minimum 2000 and maximum 1000.
+2. Click ""Save"".","The currency is not saved. Message text Needs confirmation."
+"TC-ADM-052","Currency amounts must be below 1,000,000,000 with at most two decimals","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our pay grade R-02 exists.","1. Enter maximum 999999999.99 (minimum 1) and save.
+2. Edit it to 1000000000 and save.
+3. Edit it to 1.234 and save.","999999999.99 is accepted. 1000000000 and 1.234 are rejected and not saved. Message texts Need confirmation."
+"TC-ADM-056","Duplicate pay grade name is flagged as already existing","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our pay grade R-02 exists.","1. Open Add Pay Grade and type R-02's name.
+2. Click ""Cancel"".","""Already exists"" under Name."
+"TC-ADM-060","Admin creates, renames and deletes an employment status","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Job > Employment Status > ""Add"": enter the name and save.
+2. Rename it to <RUN>_EmpStatus_Ed and save.
+3. Delete it and confirm.","Listed after save; only the new name after rename; gone after delete."
+"TC-ADM-063","Admin creates, renames and deletes a job category","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Job > Job Categories > ""Add"": enter the name and save.
+2. Rename it to <RUN>_JobCat_Ed and save.
+3. Delete it and confirm.","Listed after save; only the new name after rename; gone after delete."
+"TC-ADM-066","Admin creates, renames and deletes a work shift","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Job > Work Shifts > ""Add"". Read the default From and To.
+2. Enter the name and save.
+3. Rename it to <RUN>_Shift_Ed and save.
+4. Delete it and confirm.","The form opens with From 09:00 AM and To 05:00 PM. The shift is listed after save, renamed after edit, and gone after delete."
+"TC-ADM-069","Work shift end time must be after the start time","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our work shift R-05 is open for edit.","1. Set From 05:00 PM and To 09:00 AM.
+2. Click ""Save"".
+3. Set From and To both to 09:00 AM.
+4. Click ""Save"".","To earlier than From: ""To time should be after from time""; nothing is saved.
+From equal to To: not saved (Source); message Needs confirmation."
+"TC-ADM-073","Admin creates, renames and deletes a location","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Organization > Locations > ""Add"": enter the name, pick a country and save.
+2. Rename it to <RUN>_Location_Ed and save.
+3. Delete it and confirm.","Listed with its country and Number of Employees 0 after save; renamed after edit; gone after delete."
+"TC-ADM-081","Admin adds, renames and deletes a sub unit under the root","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. On Structure with Edit switched on.","1. Add a unit under the root with the name <RUN>_Unit and save.
+2. Rename it to <RUN>_Unit_Ed and save.
+3. Delete it and confirm.","The unit appears under the root, then shows the new name, then is gone. The root is unchanged."
+"TC-ADM-090","Admin creates, renames and deletes a skill","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Qualifications > Skills > ""Add"": enter the name and description and save.
+2. Rename it to <RUN>_Skill_Ed and save.
+3. Delete it and confirm.","Listed after save; renamed after edit; gone after delete."
+"TC-ADM-093","Admin creates, renames and deletes an education level","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Qualifications > Education > ""Add"": enter the level and save.
+2. Rename it to <RUN>_Edu_Ed and save.
+3. Delete it and confirm.","Listed after save; renamed after edit; gone after delete."
+"TC-ADM-096","Admin creates, renames and deletes a license","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Qualifications > Licenses > ""Add"": enter the name and save.
+2. Rename it to <RUN>_License_Ed and save.
+3. Delete it and confirm.","Listed after save; renamed after edit; gone after delete."
+"TC-ADM-098","Duplicate license name is flagged as already existing","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our license R-10 exists.","1. Open Add License and type R-10's name.
+2. Click ""Cancel"".","""Already exists"" under Name."
+"TC-ADM-099","Admin creates, renames and deletes a language","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Qualifications > Languages > ""Add"": enter the name and save.
+2. Rename it to <RUN>_Lang_Ed and save.
+3. Delete it and confirm.","Listed after save; renamed after edit; gone after delete."
+"TC-ADM-102","Admin creates, renames and deletes a membership","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Qualifications > Memberships > ""Add"": enter the name and save.
+2. Rename it to <RUN>_Member_Ed and save.
+3. Delete it and confirm.","Listed after save; renamed after edit; gone after delete."
+"TC-ADM-107","Admin creates, renames and deletes a nationality","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Admin > Nationalities > ""Add"": enter the name and save.
+2. Rename it to <RUN>_Nation_Ed and save.
+3. Delete it and confirm.","Listed after save; renamed after edit; gone after delete."
+"TC-ADM-143","New, renamed and deleted job title is reflected in the other modules","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Runs inside TC-ADM-041.","1. After creating R-01, open the five dropdowns listed in TC-ADM-140 and look for it.
+2. After renaming it, look for the new name.
+3. After deleting it, look again.","After create: offered in all five. After rename: offered under the new name only. After delete: no longer offered."
+"TC-ADM-144","New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Runs inside TC-ADM-060, 063, 073 and 081.","1. After each create, rename and delete, open the dropdowns listed in TC-ADM-141 for that entity.","Each record is offered after create, offered under its new name after rename, and gone after delete."
+"TC-ADM-145","New, renamed and deleted pay grade, qualification, membership and nationality are reflected in PIM","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Runs inside TC-ADM-050, 090, 093, 096, 099, 102 and 107.","1. After each create, rename and delete, open the matching PIM dropdown on an existing employee (do not save).","Each record is offered after create, under its new name after rename, and not after delete."
+"TC-ADM-148","Deleting our employee in PIM removes their system user from Admin","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 with user R-22 linked, both created in the current run (ids captured at creation). Final cleanup step. R-20 may or may not be terminated (plan 4.3 is excluded until Q-022).","1. Ownership gate (read-only): GET /api/v2/pim/employees/{R-20}. Confirm the empNumber equals the id captured at creation and the first name is this run's QA_AI_<MMDD><letter>.
+2. GET /api/v2/admin/users?empNumber={R-20}. Confirm the only user is <RUN>_ess2 and its id equals the one captured at creation.
+3. Dependency gate (read-only): GET /api/v2/pim/employees/{R-20}/supervisors and /subordinates. Confirm both are empty (R-23 from D5b already deleted).
+4. If any gate check fails or can't be established: stop, record the case as Not Executed (skipped), and ask the reviewer. Don't delete.
+5. Note R-22 in Admin > Users.
+6. In PIM, delete R-20 and confirm.
+7. Search for <RUN>_ess2 in Admin > Users.
+8. GET /api/v2/admin/users?username=<RUN>_ess2.","Steps 1–3: R-20 and R-22 are confirmed as this run's own records, with no other user or link depending on them.
+After the delete: R-20 is gone from PIM, the search shows ""No Records Found"", and the API total is 0."
+"TC-API-014","API rejects duplicate names for reference data","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Each of our D1 records R-01 … R-13 (except R-06 location) exists while its own step runs. The create body of each was captured from the UI.","1. For each entity, POST the captured body with our record's exact name.
+2. GET the list and count records with that name.","Each POST is rejected (status and message Need confirmation; not 200). Only one record has the name."

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrangeHRM Admin - M5 Automation Execution Report</title>
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Consolas,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+      --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+      --line:#232E40; --line-strong:#324058;
+      --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+      --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+      --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+      --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+      --shadow:rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+    --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+    --line:#232E40; --line-strong:#324058;
+    --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+    --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+    --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+    --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+    --shadow:rgba(0,0,0,0.5);
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:var(--font-sans);
+        font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+  a{ color:var(--accent-ink); }
+  .wrap{ max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+  .dashboard-card{ background:var(--surface); border:1px solid var(--line-strong); border-radius:24px; padding:24px; }
+  code,.mono{ font-family:var(--font-mono); font-size:.92em; }
+  .header{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:24px; }
+  .header-main{ flex:1 1 auto; min-width:280px; }
+  .header h1{ font-size:32px; font-weight:800; margin:0 0 8px; }
+  .header .meta{ color:var(--ink-muted); font-size:13px; }
+  .section-num{ font-size:17px; font-weight:700; color:var(--ink); margin:32px 0 14px; text-transform:none; letter-spacing:normal; border-bottom:none; padding-bottom:0; }
+  .summary-layout{ display:flex; align-items:center; gap:36px; flex-wrap:wrap; margin-bottom:28px; }
+  .donut-block{ display:flex; align-items:center; gap:20px; flex-shrink:0; }
+  .stats-block{ flex:1 1 360px; min-width:280px; display:flex; flex-direction:column; gap:14px; }
+  .scard{ text-align:center; }
+  .scard .lbl{ font-size:15px; font-weight:700; color:var(--ink-muted); margin-top:4px; }
+  .scard .val{ font-size:24px; font-weight:700; color:var(--ink); }
+  .scard .val.pass{ color:var(--good); }
+  .scard .val.fail{ color:var(--critical); }
+  .scard .val.blocked{ color:var(--serious); }
+  .scard-total .lbl{ font-size:17px; margin-top:6px; }
+  .scard-total .val{ font-size:28px; }
+  .time-breakdown-link{ display:inline-block; margin-top:6px; font-size:12px; font-weight:600; color:var(--accent-ink); text-decoration:underline; }
+  summary.section-summary-flex > .section-count-badges,
+  summary.section-summary-flex > .section-count-badge{ float:right; }
+  .section-count-badge{ display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; padding:6px 20px;
+      text-transform:none; letter-spacing:normal; flex-shrink:0; }
+  .section-count-badge .scb-val{ font-size:20px; font-weight:700; color:var(--accent-ink); line-height:1.2; }
+  .section-count-badge .scb-lbl{ font-size:11px; color:var(--ink-muted); margin-top:1px; }
+  .section-count-badges{ display:flex; gap:10px; flex-shrink:0; }
+  .scb-val.serious{ color:var(--serious); }
+  .scb-val.accent{ color:var(--accent-ink); }
+  .summary-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; }
+  .donut{ width:280px; height:280px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .donut-hole{ width:190px; height:190px; border-radius:50%; background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .donut-pct{ font-size:34px; font-weight:800; color:var(--ink); }
+  .donut-sub{ font-size:15px; color:var(--ink-muted); }
+  .donut-legend{ display:flex; flex-direction:column; gap:10px; }
+  .litem{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2); white-space:nowrap; }
+  .litem .lcount{ margin-left:4px; color:var(--ink-muted); }
+  .swatch{ width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+  .swatch.pass{ background:var(--good); }
+  .swatch.fail{ background:var(--critical); }
+  .swatch.blocked{ background:var(--serious); }
+  h2{ font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 12px; }
+  .section-collapse{ margin:0; }
+  .section-collapse > summary{ font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 12px; cursor:pointer; }
+  .section-collapse > summary::-webkit-details-marker{ color:var(--ink-muted); }
+  .tc-section > summary{ margin-top:0; }
+  .tc-category{ background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; margin-bottom:10px; }
+  .tc-category > summary{ display:flex; align-items:center; gap:10px; padding:14px 16px; cursor:pointer; list-style:none; }
+  .tc-category > summary::-webkit-details-marker{ display:none; }
+  .cat-icon{ font-size:16px; flex-shrink:0; width:22px; display:inline-flex; align-items:center; justify-content:center; }
+  .cat-name{ font-weight:700; color:var(--ink); flex-shrink:0; }
+  .cat-counts{ display:flex; gap:14px; margin-left:auto; font-size:12px; }
+  .cc{ font-weight:600; }
+  .cc.pass{ color:var(--good); }
+  .cc.fail{ color:var(--critical); }
+  .cc.blocked{ color:var(--serious); }
+  .cat-chev{ display:inline-block; width:9px; flex-shrink:0; color:var(--ink-muted); font-size:10px; transition:transform .15s ease; }
+  .cat-chev::before{ content:'\25B8'; }
+  details.tc-category[open] > summary .cat-chev{ transform:rotate(90deg); }
+  .tc-category-body{ padding:0 16px 16px; }
+  .tc-category.cat-empty{ display:none; }
+  .tc{ background:var(--surface); border:1px solid var(--line-strong); border-left-width:4px; border-radius:12px; padding:16px 18px; margin-bottom:8px; }
+  .tc.PASS{ border-left-color:var(--good); }
+  .tc.FAIL{ border-left-color:var(--critical); }
+  .tc.BLOCKED{ border-left-color:var(--serious); }
+  .tc-head{ display:flex; justify-content:space-between; gap:10px; font-weight:600; }
+  .badge{ font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px; }
+  .badge.PASS{ background:var(--good-wash); color:var(--good); }
+  .badge.FAIL{ background:var(--critical-wash); color:var(--critical); }
+  .badge.BLOCKED{ background:var(--serious-wash); color:var(--serious); }
+  .tc .row{ margin-top:6px; font-size:13px; color:var(--ink-2); overflow-wrap:anywhere; }
+  .tc .row b{ color:var(--ink); }
+  .view-tc-wrap{ margin-top:10px; }
+  .view-tc > summary{ display:block; text-align:right; color:var(--accent-ink); text-decoration:underline; cursor:pointer; font-size:12px; font-weight:600; list-style:none; }
+  .view-tc > summary::-webkit-details-marker{ display:none; }
+  .view-tc-body{ margin-top:8px; padding:14px 16px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; font-size:13px; }
+  .vtc-h{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); margin:12px 0 4px; }
+  .vtc-h:first-child{ margin-top:0; }
+  .vtc-p{ color:var(--ink-2); overflow-wrap:anywhere; }
+  .vtc-steps{ margin:0; padding-left:18px; color:var(--ink-2); }
+  .vtc-steps li{ margin-bottom:4px; overflow-wrap:anywhere; }
+  details.evidence, details.hops{ margin-top:6px; }
+  details.evidence summary, details.hops summary{ cursor:pointer; font-size:12px; color:var(--accent-ink); }
+  details.evidence .ev-body{ margin-top:4px; padding:8px 10px; background:var(--surface-2); border-radius:6px; font-size:12px; overflow-wrap:anywhere; }
+  .hop{ padding:6px 0; border-top:1px solid var(--line); font-size:12px; }
+  .hop:first-child{ border-top:none; }
+  .hop-endpoint{ font-weight:600; color:var(--ink); }
+  .hop .hd{ color:var(--ink-muted); margin-top:2px; overflow-wrap:anywhere; }
+  .hop .hd.hop-reqres.js-hidden{ display:none; }
+  .hop-reqres-toggle{ margin-left:8px; font-size:11px; font-weight:600; color:var(--accent-ink); text-decoration:underline; cursor:pointer; }
+  .hop-reqres-panel{ margin-top:10px; display:flex; flex-direction:column; gap:18px; }
+  .hop-reqres-panel.js-hidden{ display:none; }
+  .rr-title{ font-size:15px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .rr-line{ font-size:13px; color:var(--ink-2); margin-bottom:10px; font-family:var(--font-mono); overflow-wrap:anywhere; }
+  .rr-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-muted); margin:10px 0 6px; }
+  .rr-box{ background:#0B0E15; color:#D7DEE8; border-radius:10px; padding:14px 16px; font-family:var(--font-mono); font-size:12.5px; overflow:auto; }
+  .rr-headers-box .rr-h-line{ margin-bottom:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .rr-headers-box .rr-h-line:last-child{ margin-bottom:0; }
+  .rr-body-box{ max-height:340px; }
+  .rr-body-box pre{ margin:0; white-space:pre; }
+  .rr-redacted{ color:#8290A6; }
+  .rr-note{ font-size:11px; color:var(--ink-muted); font-style:italic; margin-top:6px; }
+  .tc-status-row{ display:flex; align-items:center; gap:10px; }
+  .tc-reqres-toggle{ margin-left:auto; }
+  .tc-reqres-panel{ margin-top:10px; display:flex; flex-direction:column; gap:18px; }
+  .tc-reqres-panel.js-hidden{ display:none; }
+  .finding{ border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:13px; overflow-wrap:anywhere; }
+  .finding.defect{ background:var(--serious-wash); border:1px solid var(--serious); }
+  .finding.unknown_resolution{ background:var(--accent-wash); border:1px solid var(--accent); }
+  .finding .kind{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+  .cleanup{ background:var(--warning-wash); border:1px solid var(--warning); border-radius:12px; padding:12px 14px; }
+  .cleanup ul{ margin:6px 0 0; padding-left:18px; }
+  .cleanup li{ margin-bottom:6px; overflow-wrap:anywhere; }
+  .empty{ color:var(--ink-muted); font-size:13px; font-style:italic; }
+.meta-card{ margin-top:8px; }
+.fields{ display:flex; flex-direction:column; gap:4px; margin:4px 0 6px; }
+.fields.run-meta{ margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.field-row{ display:flex; flex-wrap:wrap; gap:4px 28px; }
+.field{ font-size:14px; display:flex; gap:6px; }
+.field .k{ color:var(--ink-2); font-weight:700; font-size:15px; letter-spacing:normal; text-transform:none; flex-shrink:0; }
+.field .k::after{ content:':'; }
+.field .v{ color:var(--ink); }
+.tc-actions{ display:flex; justify-content:flex-end; gap:8px; margin:32px 0 8px; }
+.tc-actions button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+.tc-cat-actions{ display:flex; justify-content:flex-end; gap:8px; margin:4px 0 10px; }
+.tc-cat-actions button{ padding:5px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:11px; font-weight:600; cursor:pointer; }
+.tc-cat-actions button:hover{ background:var(--surface-2); }
+.tc-actions button:hover{ background:var(--surface-2); }
+.tc-toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; position:sticky; top:0; z-index:5; }
+.tc-toolbar input[type="search"]{ flex:1 1 240px; min-width:180px; padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+.tc-toolbar select{ padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+.tc-toolbar button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+.tc-toolbar button:hover{ background:var(--surface-2); }
+#tcResetFilters{ color:var(--critical); border-color:var(--critical); }
+#tcResetFilters:hover{ background:var(--critical-wash); }
+.tc-toolbar .tc-count{ font-size:12px; color:var(--ink-muted); margin-left:auto; white-space:nowrap; }
+details.tc > summary.tc-head{ cursor:pointer; list-style:none; }
+details.tc > summary.tc-head::-webkit-details-marker{ display:none; }
+.tc-head .chev{ display:inline-block; width:9px; flex-shrink:0; color:var(--ink-muted); font-size:10px; transition:transform .15s ease; align-self:center; }
+.tc-head .chev::before{ content:'\25B8'; }
+details.tc[open] > summary.tc-head .chev{ transform:rotate(90deg); }
+details.tc.js-hidden{ display:none; }
+.tc-no-results{ padding:28px 20px; text-align:center; color:var(--critical); font-size:18px; font-weight:700; background:var(--critical-wash); border:1px solid var(--critical); border-radius:12px; margin-bottom:10px; }
+.tc-no-results.js-hidden{ display:none; }
+.erratum{ background:var(--warning-wash); border:1px solid var(--warning); border-radius:12px; padding:14px 18px; margin-bottom:24px; font-size:13px; color:var(--ink); line-height:1.55; }
+.erratum .e-title{ font-weight:700; color:var(--warning); margin-bottom:4px; font-size:13px; }
+/* --- optional-block CSS (kept so every run's report can use them; unused rules are harmless) --- */
+.scard .val.accent{ color:var(--accent-ink); }
+.tc-subhead{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:14px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+.tc-subhead:first-child{ margin-top:4px; }
+.tc-subhead-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+.tc-subhead-label.pos{ color:var(--good); }
+.tc-subhead-label.neg{ color:var(--critical); }
+.tc-subhead-counts{ display:flex; gap:12px; font-size:11px; }
+.rr-attempt-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-ink); margin:0 0 4px; }
+</style>
+</head><body>
+<section id="m5-summary" style="margin:16px auto;max-width:1200px;padding:16px;border:1px solid #c9d1dc;border-radius:8px;font:14px/1.5 system-ui,sans-serif">
+<style>#m5-summary table{border-collapse:collapse;width:100%;margin:8px 0}#m5-summary td,#m5-summary th{border:1px solid #d5dbe3;padding:4px 6px;text-align:left;vertical-align:top}
+.m5-b{padding:1px 6px;border-radius:8px;font-weight:600}.m5-passed{background:#dcfce7}.m5-failed{background:#fee2e2}.m5-blocked{background:#fef3c7}.m5-skipped,.m5-not-executed{background:#e5e7eb}</style>
+<h2>M5 automation summary (wrapper section)</h2>
+<p><b>Run</b> 20261031T190729Z · <b>Environment</b> OrangeHRM OS 5.9 public demo (shared; resets about 00:00 and 12:00 UTC); Playwright Test 1.64.1 + Chromium 156.0.8078.4 (revision 1248); executed by Claude Code in IntelliJ IDEA (connection recorded in environment.json) · <b>Started</b> 2026-10-31T19:07:48.720Z UTC</p>
+<p><b>Selected</b> 28 · <span class="m5-b m5-passed">Passed</span> 1 · <span class="m5-b m5-failed">Failed</span> 1 · <span class="m5-b m5-blocked">Blocked</span> 4 · <span class="m5-b m5-skipped">Skipped</span> 0 · <span class="m5-b m5-not-executed">Not Executed</span> 22</p>
+<p>The skill's own counts include only Passed, Failed and Blocked (its verdict set). Skipped and Not Executed cases are listed here.</p>
+<h3>Application defects (confirmed by the healing investigation)</h3>
+<p>None confirmed for this run.</p>
+<h3>Automation, data or environment failures, and failures awaiting investigation</h3>
+<table><tr><th>Test case</th><th>Status</th><th>Classification</th><th>Experiments</th></tr><tr><td>TC-AUTH-004</td><td><span class="m5-b m5-failed">Failed</span></td><td>**Incorrect automation implementation** (proposed). The test's second-context precondition (&quot;in the second browser context, log in as &lt;RUN&gt;_ess&quot;) is not met, because the context isn't logged out. Not yet verified by a run.</td><td>EXP-024 (**Unresolved** (two reruns did not resolve it; per the skill's rule, a third identical, unexplained repetition without new evidence would not be a productive next step — the next step should add diagnostics, not just retry again)), EXP-026 (**Accepted.** TC-AUTH-004 passes for the stated reason (the second context now starts logged out, so the disabled ESS user is really refused and later really logged in), validation is preserved, and the 5 tests behind it in the chain ran and passed with clean cleanup. EXP-024 stays as recorded (its cause is now explained by this entry).)</td></tr><tr><td>TC-ADM-025</td><td><span class="m5-b m5-blocked">Blocked</span></td><td>awaiting investigation</td><td>—</td></tr><tr><td>TC-ADM-030</td><td><span class="m5-b m5-blocked">Blocked</span></td><td>awaiting investigation</td><td>—</td></tr><tr><td>TC-ADM-031</td><td><span class="m5-b m5-blocked">Blocked</span></td><td>awaiting investigation</td><td>—</td></tr><tr><td>TC-ADM-148</td><td><span class="m5-b m5-blocked">Blocked</span></td><td>awaiting investigation</td><td>—</td></tr></table>
+<h3>All selected cases</h3>
+<table><tr><th>Test case</th><th>Title</th><th>Status</th><th>Expected</th><th>Actual</th><th>Evidence</th></tr>
+<tr><td>TC-AUTH-001</td><td>Admin logs in with valid credentials</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>The Dashboard opens at /web/index.php/dashboard/index, and the logged-in user's name is shown in the header.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-AUTH-002</td><td>Admin logs out from the user menu</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>The login page is shown with the &quot;Login&quot; heading.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-AUTH-004</td><td>Disabled user cannot log in, and can again after being re-enabled</td><td><span class="m5-b m5-failed">Failed</span></td><td>Step 3: login is refused, the login page stays open and shows &quot;Account disabled&quot; (exact text Needs confirmation).
+Step 6: login succeeds and the Dashboard opens.</td><td>Failed: Error: expect(locator).toBeVisible() failed Locator: getByRole('heading', { name: 'Login', exact: true }) Expected: visible Timeout: 10000ms Error: element(s) not found Call log:</td><td>—</td></tr>
+<tr><td>TC-NAV-001</td><td>Admin entry in the side panel opens System Users</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>The side panel lists Admin, PIM, Leave, Time, Recruitment, My Info, Performance, Dashboard, Directory, Maintenance, Claim, Buzz, in that order.
+&quot;Admin&quot; opens /web/index.php/admin/viewSystemUsers with the heading &quot;System Users&quot;.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-NAV-002</td><td>Admin top menu lists every Admin page</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>User Management: Users.
+Job: Job Titles, Pay Grades, Employment Status, Job Categories, Work Shifts.
+Organization: General Information, Locations, Structure.
+Qualifications: Skills, Education, Licenses, Languages, Memberships.
+Nationalities and Corporate Branding are direct items.
+Configuration: Email Configuration, Email Subscriptions, Localization, Language Packages, Modules, Social Media Authentication, Register OAuth Client, LDAP Configuration.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-NAV-003</td><td>Every Admin page opens and loads its data</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>Each page shows its own heading and content, with no error message.
+Every /api/v2/admin/* call made by the page returns 200.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-001</td><td>System Users page shows its filters, columns and record count</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>Filters: Username, User Role, Employee Name (&quot;Type for hints...&quot;), Status. Buttons: Reset, Search, Add.
+Columns: Username, User Role, Employee Name, Status, Actions. Every row has the delete (trash) and edit (pencil) icons. Every row shows a selection checkbox except the logged-in user's own row, which is not selectable.
+The label reads &quot;(n) Records Found&quot;, where n equals meta.total.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-002</td><td>Searching by an exact username returns only that user</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>&quot;(1) Record Found&quot; is shown, with one row: Username &quot;Admin&quot;, User Role &quot;Admin&quot;.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-009</td><td>Add User form shows the six required fields</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>URL /web/index.php/admin/saveSystemUser, heading &quot;Add User&quot;.
+Fields: User Role*, Employee Name*, Status*, Username*, Password*, Confirm Password*.
+Buttons: Cancel, Save. Cancel returns to System Users.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-010</td><td>Username shorter than 5 characters is rejected</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>&quot;abcd&quot;: &quot;Should be at least 5 characters&quot; under Username.
+&quot;qaaib&quot;: no message.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-011</td><td>Username longer than 40 characters is rejected</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>40 characters: no message.
+41 characters: &quot;Should not exceed 40 characters&quot;.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-012</td><td>Admin creates an ESS user for our own employee</td><td><span class="m5-b m5-passed">Passed</span></td><td>A success message appears (text Needs confirmation) and the System Users list opens.
+The search returns one row: &lt;RUN&gt;_ess, ESS, R-20's name, Enabled.</td><td>All assertions held. Recorded only (Needs confirmation, Q-026): Success message after Save: Success Successfully Saved ×; Success message after Save: Success Successfully Saved ×</td><td>—</td></tr>
+<tr><td>TC-ADM-013</td><td>Existing username is flagged whatever its letter case</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>Both values show &quot;Already exists&quot; under Username.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-015</td><td>Password shorter than 7 characters is rejected by the form</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>6 characters: &quot;Should have at least 7 characters&quot;.
+7 characters: no length message.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-016</td><td>Password without a number is rejected by the form</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>&quot;Your password must contain minimum 1 number&quot; under Password.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-017</td><td>Password containing a space is rejected by the form</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>&quot;Your password should not contain spaces&quot; under Password.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-023</td><td>Saving an empty Add User form flags every required field</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>The form stays open. &quot;Required&quot; appears under User Role, Employee Name, Status, Username, Password and Confirm Password. No user is created.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-025</td><td>Admin deletes our ESS user</td><td><span class="m5-b m5-blocked">Blocked</span></td><td>A confirmation dialog is shown (text Needs confirmation).
+After confirming, the search shows &quot;No Records Found&quot; and the API returns meta.total 0.
+Login as &lt;RUN&gt;_ess is refused.</td><td>Blocked: prerequisite TC-AUTH-004 failed in the serial chain</td><td>—</td></tr>
+<tr><td>TC-ADM-030</td><td>ESS user has no Admin entry in the side panel</td><td><span class="m5-b m5-blocked">Blocked</span></td><td>&quot;Admin&quot; is not in the side panel.</td><td>Blocked: prerequisite TC-AUTH-004 failed in the serial chain</td><td>—</td></tr>
+<tr><td>TC-ADM-031</td><td>ESS user is denied Admin pages opened by URL</td><td><span class="m5-b m5-blocked">Blocked</span></td><td>None of the Admin pages shows its content (no System Users list, no Job Titles list, no Localization form). How the denial is shown Needs confirmation.</td><td>Blocked: prerequisite TC-AUTH-004 failed in the serial chain</td><td>—</td></tr>
+<tr><td>TC-ADM-041</td><td>Admin creates, renames and deletes a job title</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>After save: &lt;RUN&gt;_JobTitle is listed with its description.
+After rename: only &lt;RUN&gt;_JobTitle_Ed is listed.
+After delete: it is no longer listed. The GET result Needs confirmation for a soft-deleted title.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-044</td><td>Existing job title is flagged as already existing</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>&quot;Already exists&quot; under Job Title.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-140</td><td>Job title options in PIM, Recruitment, Performance and Directory match Admin's list</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>Every dropdown offers exactly the Admin job titles.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-141</td><td>Employment status, job category, sub unit and location options match Admin</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>Each dropdown offers exactly the Admin values. The PIM list Sub Unit filter includes the root; the Job tab and Leave filter exclude it.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-142</td><td>Pay grade, skill, membership and nationality options in PIM match Admin</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>Pay grades, memberships and nationalities match exactly. Skills match Admin skills minus the ones the employee already has.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-143</td><td>New, renamed and deleted job title is reflected in the other modules</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>After create: offered in all five. After rename: offered under the new name only. After delete: no longer offered.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-144</td><td>New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave</td><td><span class="m5-b m5-not-executed">Not Executed</span></td><td>Each record is offered after create, offered under its new name after rename, and gone after delete.</td><td>Not Executed: not part of this run</td><td>—</td></tr>
+<tr><td>TC-ADM-148</td><td>Deleting our employee in PIM removes their system user from Admin</td><td><span class="m5-b m5-blocked">Blocked</span></td><td>Steps 1–3: R-20 and R-22 are confirmed as this run's own records, with no other user or link depending on them.
+After the delete: R-20 is gone from PIM, the search shows &quot;No Records Found&quot;, and the API total is 0.</td><td>Blocked: prerequisite TC-AUTH-004 failed in the serial chain</td><td>—</td></tr>
+</table>
+<p>Failure details for the healing skill: <a href="failure-handoff.md">failure-handoff.md</a> · Healing log: <a href="../../../docs/healing-experiments.md">docs/healing-experiments.md</a> · Results CSV: <a href="automation-results.csv">automation-results.csv</a></p>
+</section><div class="wrap">
+
+<div class="header"><div class="header-main">
+<h1>QA Execution Report</h1>
+</div></div>
+
+<div class="meta-card dashboard-card">
+<div class="fields">
+<div class="field"><span class="k">Scope</span><span class="v">Admin module (D-019); other modules only to verify Admin dependencies</span></div>
+<div class="field-row">
+<div class="field"><span class="k">Coverage</span><span class="v">28 selected cases: Passed 1, Failed 1, Blocked 4, Skipped 0, Not Executed 22. Skipped and Not Executed cases are listed in the M5 section.</span></div>
+<div class="field"><span class="k">Description</span><span class="v">Automated execution (M5) with Playwright Test + TypeScript, run by Claude Code. Data cases use only QA_AI_ records tracked by id and removed by the run (teardown + sweep).</span></div>
+</div>
+</div>
+<div class="fields run-meta">
+<div class="field-row">
+<div class="field"><span class="k">Supplier</span><span class="v">OrangeHRM OS 5.9 (API 2.8.0)</span></div>
+<div class="field"><span class="k">Credentials Selector</span><span class="v">Admin (.env) + run-generated QA_AI_ users</span></div>
+<div class="field"><span class="k">Environment</span><span class="v">OrangeHRM OS 5.9 public demo (shared; resets about 00:00 and 12:00 UTC); Playwright Test 1.64.1 + Chromium 156.0.8078.4 (revision 1248); executed by Claude Code in IntelliJ IDEA (connection recorded in environment.json) &middot; https://opensource-demo.orangehrmlive.com/</span></div>
+<div class="field"><span class="k">Project Type</span><span class="v">UI</span></div>
+</div>
+<div class="field"><span class="k">Started</span><span class="v">2026-10-31 19:07:48 UTC</span></div>
+<div class="field"><span class="k">Ended</span><span class="v">2026-10-31 19:09:19 UTC</span></div>
+<div class="field"><span class="k">Status</span><span class="v">COMPLETE</span></div>
+</div>
+</div>
+
+<h2 class="section-num">1. Executive Summary</h2>
+<div class="summary-layout">
+<div class="donut-block">
+<div class="donut" style="background:conic-gradient(var(--good) 0% 16.67%, var(--critical) 16.67% 33.33%, var(--serious) 33.33% 100%)">
+<div class="donut-hole"><div class="donut-pct">17%</div><div class="donut-sub">pass rate</div></div>
+</div>
+<div class="donut-legend">
+<div class="litem"><span class="swatch pass"></span>Passed <span class="lcount">1 / 6</span></div>
+<div class="litem"><span class="swatch fail"></span>Failed <span class="lcount">1 / 6</span></div>
+<div class="litem"><span class="swatch blocked"></span>Blocked <span class="lcount">4 / 6</span></div>
+</div>
+</div>
+<div class="stats-block">
+<div class="scard scard-total dashboard-card"><div class="val">6</div><div class="lbl">Total Executed Test Cases</div></div>
+<div class="summary-cards">
+<div class="scard dashboard-card"><div class="val pass">1</div><div class="lbl">Passed</div></div>
+<div class="scard dashboard-card"><div class="val fail">1</div><div class="lbl">Failed</div></div>
+<div class="scard dashboard-card"><div class="val blocked">4</div><div class="lbl">Blocked</div></div>
+</div>
+<div class="scard scard-total dashboard-card"><div class="val">1m 31s</div><div class="lbl">Execution Duration</div><a class="time-breakdown-link" href="./20261031T190729Z_Admin-M5-Automation_TimeBreakdown.html">View Time Breakdown</a></div>
+</div>
+</div>
+
+<div class="tc-actions">
+<button type="button" id="tcExpandAll">Expand all</button>
+<button type="button" id="tcCollapseAll">Collapse all</button>
+</div>
+
+<details class="section-collapse tc-section" open>
+<summary>Test case results</summary>
+
+<div class="tc-toolbar dashboard-card">
+<input type="search" id="tcSearch" placeholder="Search by ID, title, endpoint, PNR...">
+<select id="tcStatusFilter">
+<option value="">All statuses</option>
+<option value="PASS">PASS</option>
+<option value="FAIL">FAIL</option>
+<option value="BLOCKED">BLOCKED</option>
+</select>
+<select id="tcCategoryFilter">
+<option value="">All categories</option>
+<option value="negative">Negative</option>
+<option value="positive">Positive</option>
+<option value="authorization">Authorization</option>
+<option value="integration">Integration</option>
+</select>
+<button type="button" id="tcResetFilters">Reset</button>
+<span id="tcCount" class="tc-count"></span>
+</div>
+<div id="tcNoResults" class="tc-no-results js-hidden">No test cases match your search. Try a different keyword, or clear the search/filters above.</div>
+
+<details class="tc-category" data-cat="negative" open>
+<summary><span class="cat-icon">&#10060;</span><span class="cat-name">Negative</span><span class="cat-counts"><span class="cc pass">0 passed</span><span class="cc fail">1 failed</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc FAIL">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-AUTH-004</span> - Disabled user cannot log in, and can again after being re-enabled</span><span class="badge FAIL">FAIL</span></summary>
+<div class="row"><b>Feature:</b> Authentication: Disabled user cannot log in, and can again after being re-enabled</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> Step 3: login is refused, the login page stays open and shows "Account disabled" (exact text Needs confirmation).
+Step 6: login succeeds and the Dashboard opens.</div>
+<div class="row"><b>Actual:</b> Failed: Error: expect(locator).toBeVisible() failed Locator: getByRole('heading', { name: 'Login', exact: true }) Expected: visible Timeout: 10000ms Error: element(s) not found Call log:</div>
+<div class="row"><b>Status:</b> <span class="badge FAIL">FAIL</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Spec specs/data/30-ess-user-lifecycle.spec.ts; Playwright run 20261031T190729Z; healing EXP-024 (**Unresolved** (two reruns did not resolve it; per the skill's rule, a third identical, unexplained repetition without new evidence would not be a productive next step — the next step should add diagnostics, not just retry again)), EXP-026 (**Accepted.** TC-AUTH-004 passes for the stated reason (the second context now starts logged out, so the disabled ESS user is really refused and later really logged in), validation is preserved, and the 5 tests behind it in the chain ran and passed with clean cleanup. EXP-024 stays as recorded (its cause is now explained by this entry).)</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our ESS user &lt;RUN&gt;_ess (R-21) exists, Enabled, linked to our employee R-20 (TC-ADM-012). A second browser context is available.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>As Admin, open Admin &gt; User Management &gt; Users and edit &lt;RUN&gt;_ess.</li><li>Set Status to "Disabled" and click "Save".</li><li>In the second browser context, log in as &lt;RUN&gt;_ess.</li><li>Note the message shown.</li><li>As Admin, edit &lt;RUN&gt;_ess again, set Status to "Enabled" and click "Save".</li><li>In the second context, log in as &lt;RUN&gt;_ess again.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Step 3: login is refused, the login page stays open and shows "Account disabled" (exact text Needs confirmation).
+Step 6: login succeeds and the Dashboard opens.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Failed: Error: expect(locator).toBeVisible() failed Locator: getByRole('heading', { name: 'Login', exact: true }) Expected: visible Timeout: 10000ms Error: element(s) not found Call log:</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+<details class="tc-category" data-cat="positive" open>
+<summary><span class="cat-icon">&#9989;</span><span class="cat-name">Positive</span><span class="cat-counts"><span class="cc pass">1 passed</span><span class="cc fail">0 failed</span><span class="cc blocked">1 blocked</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-012</span> - Admin creates an ESS user for our own employee</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> User Management: Admin creates an ESS user for our own employee</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> Success message after Save: Success Successfully Saved ×; Success message after Save: Success Successfully Saved ×</div>
+<div class="row"><b>Expected:</b> A success message appears (text Needs confirmation) and the System Users list opens.
+The search returns one row: <RUN>_ess, ESS, R-20's name, Enabled.</div>
+<div class="row"><b>Actual:</b> All assertions held. Recorded only (Needs confirmation, Q-026): Success message after Save: Success Successfully Saved ×; Success message after Save: Success Successfully Saved ×</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Spec specs/data/30-ess-user-lifecycle.spec.ts; Playwright run 20261031T190729Z</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 (First name QA_AI_&lt;MMDD&gt;&lt;letter&gt;, Last name Employee) exists in PIM (plan 3.1).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>On System Users, click "Add".</li><li>Select User Role "ESS".</li><li>Type R-20's first name in Employee Name and pick the suggestion.</li><li>Select Status "Enabled".</li><li>Enter the username, password and confirmation.</li><li>Click "Save".</li><li>Search for &lt;RUN&gt;_ess.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">A success message appears (text Needs confirmation) and the System Users list opens.
+The search returns one row: &lt;RUN&gt;_ess, ESS, R-20's name, Enabled.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">All assertions held. Recorded only (Needs confirmation, Q-026): Success message after Save: Success Successfully Saved ×; Success message after Save: Success Successfully Saved ×</div></div></details></div>
+</details>
+
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-025</span> - Admin deletes our ESS user</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> User Management: Admin deletes our ESS user</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> A confirmation dialog is shown (text Needs confirmation).
+After confirming, the search shows "No Records Found" and the API returns meta.total 0.
+Login as <RUN>_ess is refused.</div>
+<div class="row"><b>Actual:</b> Blocked: prerequisite TC-AUTH-004 failed in the serial chain</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Spec specs/data/30-ess-user-lifecycle.spec.ts; Playwright run 20261031T190729Z</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 exists (after TC-AUTH-004, TC-ADM-030–034 and plan D6).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>On System Users, click the trash icon on the &lt;RUN&gt;_ess row.</li><li>Read the confirmation dialog and confirm.</li><li>Search for &lt;RUN&gt;_ess.</li><li>GET /api/v2/admin/users?username=&lt;RUN&gt;_ess.</li><li>In a second context, try to log in as &lt;RUN&gt;_ess.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">A confirmation dialog is shown (text Needs confirmation).
+After confirming, the search shows "No Records Found" and the API returns meta.total 0.
+Login as &lt;RUN&gt;_ess is refused.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: prerequisite TC-AUTH-004 failed in the serial chain</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+<details class="tc-category" data-cat="authorization" open>
+<summary><span class="cat-icon">undefined</span><span class="cat-name">Authorization</span><span class="cat-counts"><span class="cc pass">0 passed</span><span class="cc fail">0 failed</span><span class="cc blocked">2 blocked</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-030</span> - ESS user has no Admin entry in the side panel</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> Access Control: ESS user has no Admin entry in the side panel</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> "Admin" is not in the side panel.</div>
+<div class="row"><b>Actual:</b> Blocked: prerequisite TC-AUTH-004 failed in the serial chain</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Spec specs/data/30-ess-user-lifecycle.spec.ts; Playwright run 20261031T190729Z</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">R-21 exists as ESS, Enabled, employee not terminated. Logged in as R-21.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>After login, read the side panel entries.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">"Admin" is not in the side panel.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: prerequisite TC-AUTH-004 failed in the serial chain</div></div></details></div>
+</details>
+
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-031</span> - ESS user is denied Admin pages opened by URL</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> Access Control: ESS user is denied Admin pages opened by URL</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> None of the Admin pages shows its content (no System Users list, no Job Titles list, no Localization form). How the denial is shown Needs confirmation.</div>
+<div class="row"><b>Actual:</b> Blocked: prerequisite TC-AUTH-004 failed in the serial chain</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Spec specs/data/30-ess-user-lifecycle.spec.ts; Playwright run 20261031T190729Z</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as R-21 (ESS).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Open each URL directly in the address bar.</li><li>Wait for the page to settle.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">None of the Admin pages shows its content (no System Users list, no Job Titles list, no Localization form). How the denial is shown Needs confirmation.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: prerequisite TC-AUTH-004 failed in the serial chain</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+<details class="tc-category" data-cat="integration" open>
+<summary><span class="cat-icon">&#128279;</span><span class="cat-name">Integration</span><span class="cat-counts"><span class="cc pass">0 passed</span><span class="cc fail">0 failed</span><span class="cc blocked">1 blocked</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-148</span> - Deleting our employee in PIM removes their system user from Admin</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> Dependencies: Deleting our employee in PIM removes their system user from Admin</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> Steps 1–3: R-20 and R-22 are confirmed as this run's own records, with no other user or link depending on them.
+After the delete: R-20 is gone from PIM, the search shows "No Records Found", and the API total is 0.</div>
+<div class="row"><b>Actual:</b> Blocked: prerequisite TC-AUTH-004 failed in the serial chain</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Spec specs/data/30-ess-user-lifecycle.spec.ts; Playwright run 20261031T190729Z</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 with user R-22 linked, both created in the current run (ids captured at creation). Final cleanup step. R-20 may or may not be terminated (plan 4.3 is excluded until Q-022).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Ownership gate (read-only): GET /api/v2/pim/employees/{R-20}. Confirm the empNumber equals the id captured at creation and the first name is this run's QA_AI_&lt;MMDD&gt;&lt;letter&gt;.</li><li>GET /api/v2/admin/users?empNumber={R-20}. Confirm the only user is &lt;RUN&gt;_ess2 and its id equals the one captured at creation.</li><li>Dependency gate (read-only): GET /api/v2/pim/employees/{R-20}/supervisors and /subordinates. Confirm both are empty (R-23 from D5b already deleted).</li><li>If any gate check fails or can't be established: stop, record the case as Not Executed (skipped), and ask the reviewer. Don't delete.</li><li>Note R-22 in Admin &gt; Users.</li><li>In PIM, delete R-20 and confirm.</li><li>Search for &lt;RUN&gt;_ess2 in Admin &gt; Users.</li><li>GET /api/v2/admin/users?username=&lt;RUN&gt;_ess2.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Steps 1–3: R-20 and R-22 are confirmed as this run's own records, with no other user or link depending on them.
+After the delete: R-20 is gone from PIM, the search shows "No Records Found", and the API total is 0.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: prerequisite TC-AUTH-004 failed in the serial chain</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+</details>
+
+<details class="section-collapse" open>
+<summary class="section-summary-flex">Findings<span class="section-count-badges"><span class="section-count-badge"><span class="scb-val serious">0</span><span class="scb-lbl">Defects</span></span><span class="section-count-badge"><span class="scb-val accent">0</span><span class="scb-lbl">Unknown-resolution</span></span></span></summary>
+<p class="empty">No findings logged for this run.</p>
+</details>
+
+<details class="section-collapse" open>
+<summary class="section-summary-flex">Proposed requirement (PRD) updates<span class="section-count-badge"><span class="scb-val">0</span><span class="scb-lbl">Proposed Updates</span></span></summary>
+<div style="font-size:13px; color:var(--ink-2);">
+<p class="empty">No PRD updates proposed in this run.</p>
+</div>
+</details>
+
+</div>
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('details.tc'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('details.section-collapse'));
+  var categories = Array.prototype.slice.call(document.querySelectorAll('details.tc-category'));
+  var search = document.getElementById('tcSearch');
+  var statusSel = document.getElementById('tcStatusFilter');
+  var categorySel = document.getElementById('tcCategoryFilter');
+  var countEl = document.getElementById('tcCount');
+  var noResultsEl = document.getElementById('tcNoResults');
+  var resetBtn = document.getElementById('tcResetFilters');
+  var expandBtn = document.getElementById('tcExpandAll');
+  var collapseBtn = document.getElementById('tcCollapseAll');
+
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    var status = statusSel.value;
+    var category = categorySel.value;
+    var visible = 0;
+    cards.forEach(function(card){
+      var matchesStatus = !status || card.classList.contains(status);
+      var matchesText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var matchesCategory = !category || card.closest('details.tc-category').getAttribute('data-cat') === category;
+      var show = matchesStatus && matchesText && matchesCategory;
+      card.classList.toggle('js-hidden', !show);
+      if (show) visible++;
+      if (show && q) card.open = true;
+    });
+    categories.forEach(function(cat){
+      var anyVisible = cat.querySelector('details.tc:not(.js-hidden)');
+      var matchesCategory = !category || cat.getAttribute('data-cat') === category;
+      cat.classList.toggle('cat-empty', !anyVisible || !matchesCategory);
+      if (anyVisible && matchesCategory && (q || status || category)) cat.open = true;
+    });
+    countEl.textContent = visible + ' / ' + cards.length + ' shown';
+    noResultsEl.classList.toggle('js-hidden', visible !== 0);
+  }
+
+  search.addEventListener('input', applyFilter);
+  statusSel.addEventListener('change', applyFilter);
+  categorySel.addEventListener('change', applyFilter);
+  resetBtn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    search.value = '';
+    statusSel.value = '';
+    categorySel.value = '';
+    applyFilter();
+  });
+  expandBtn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    cards.forEach(function(c){ c.open = true; });
+    sections.forEach(function(s){ s.open = true; });
+    categories.forEach(function(c){ c.open = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('details.tc details'), function(d){ d.open = true; });
+  });
+  collapseBtn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    cards.forEach(function(c){ c.open = false; });
+    sections.forEach(function(s){ s.open = false; });
+    categories.forEach(function(c){ c.open = false; });
+    Array.prototype.forEach.call(document.querySelectorAll('details.tc details'), function(d){ d.open = false; });
+  });
+
+  categories.forEach(function(cat){
+    var catCards = Array.prototype.slice.call(cat.querySelectorAll('details.tc'));
+    var catExpandBtn = cat.querySelector('.tc-cat-expand');
+    var catCollapseBtn = cat.querySelector('.tc-cat-collapse');
+    catExpandBtn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      catCards.forEach(function(c){ c.open = true; });
+    });
+    catCollapseBtn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      catCards.forEach(function(c){ c.open = false; });
+    });
+  });
+
+  applyFilter();
+
+  Array.prototype.slice.call(document.querySelectorAll('.hop')).forEach(function(hop){
+    if (hop.classList.contains('ui-step')) return;
+    var panel = hop.querySelector('.hop-reqres-panel');
+    var endpointSpan = hop.querySelector('.hop-endpoint');
+    var toggle = document.createElement('a');
+    toggle.href = '#';
+    toggle.className = 'hop-reqres-toggle';
+    toggle.textContent = 'View req & response';
+
+    if (panel) {
+      panel.classList.add('js-hidden');
+      toggle.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        var hidden = panel.classList.toggle('js-hidden');
+        toggle.textContent = hidden ? 'View req & response' : 'Hide req & response';
+      });
+      endpointSpan.parentNode.insertBefore(toggle, endpointSpan.nextSibling);
+      return;
+    }
+
+    var hds = Array.prototype.slice.call(hop.querySelectorAll('.hd'));
+    var reqEl = hds[0];
+    var resEl = hds[1];
+    if (!reqEl || !resEl) return;
+    reqEl.classList.add('hop-reqres', 'js-hidden');
+    resEl.classList.add('hop-reqres', 'js-hidden');
+    toggle.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var hidden = reqEl.classList.toggle('js-hidden');
+      resEl.classList.toggle('js-hidden', hidden);
+      toggle.textContent = hidden ? 'View req & response' : 'Hide req & response';
+    });
+    endpointSpan.parentNode.insertBefore(toggle, endpointSpan.nextSibling);
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('.tc-reqres-anchor')).forEach(function(anchor){
+    var card = anchor.closest('details.tc');
+    var panel = card ? card.querySelector(':scope > .tc-reqres-panel') : null;
+    if (!panel) return;
+    panel.classList.add('js-hidden');
+    var toggle = document.createElement('a');
+    toggle.href = '#';
+    toggle.className = 'hop-reqres-toggle tc-reqres-toggle';
+    toggle.textContent = 'View req & response';
+    toggle.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var hidden = panel.classList.toggle('js-hidden');
+      toggle.textContent = hidden ? 'View req & response' : 'Hide req & response';
+    });
+    anchor.parentNode.insertBefore(toggle, anchor.nextSibling);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDC Integration - QA Execution Report</title>
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+    --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Consolas,"Courier New",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:where(:not([data-theme="light"])){
+      color-scheme: dark;
+      --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+      --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+      --line:#232E40; --line-strong:#324058;
+      --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+      --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+      --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+      --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+      --shadow:rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --paper:#0A0E15; --surface:#111826; --surface-2:#16202F;
+    --ink:#EDF1F7; --ink-2:#B7C2D1; --ink-muted:#8290A6;
+    --line:#232E40; --line-strong:#324058;
+    --accent:#3987E5; --accent-ink:#8FBBEF; --accent-wash:#152A45;
+    --good:#35C24A; --warning:#E3A730; --serious:#E88A5E; --critical:#EA5B5B;
+    --good-wash:rgba(53,194,74,0.16); --warning-wash:rgba(227,167,48,0.16);
+    --serious-wash:rgba(232,138,94,0.16); --critical-wash:rgba(234,91,91,0.18);
+    --shadow:rgba(0,0,0,0.5);
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --paper:#F3F5F8; --surface:#FFFFFF; --surface-2:#EAEEF4;
+    --ink:#10151F; --ink-2:#45536B; --ink-muted:#7C8AA0;
+    --line:#DDE3EC; --line-strong:#C6CEDC;
+    --accent:#2A78D6; --accent-ink:#1C5CAB; --accent-wash:#E4EEFA;
+    --good:#0CA30C; --warning:#C98A17; --serious:#D9673C; --critical:#D03B3B;
+    --good-wash:rgba(12,163,12,0.12); --warning-wash:rgba(250,178,25,0.16);
+    --serious-wash:rgba(236,131,90,0.14); --critical-wash:rgba(208,59,59,0.12);
+    --shadow:rgba(16,21,31,0.08);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:var(--font-sans);
+        font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+  a{ color:var(--accent-ink); }
+  .wrap{ max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+  .dashboard-card{ background:var(--surface); border:1px solid var(--line-strong); border-radius:24px; padding:24px; }
+  code,.mono{ font-family:var(--font-mono); font-size:.92em; }
+  .header{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:24px; }
+  .header-main{ flex:1 1 auto; min-width:280px; }
+  .header h1{ font-size:32px; font-weight:800; margin:0 0 8px; }
+  .header .meta{ color:var(--ink-muted); font-size:13px; }
+  .section-num{ font-size:17px; font-weight:700; color:var(--ink); margin:32px 0 14px; text-transform:none; letter-spacing:normal; border-bottom:none; padding-bottom:0; }
+  .summary-layout{ display:flex; align-items:center; gap:36px; flex-wrap:wrap; margin-bottom:28px; }
+  .donut-block{ display:flex; align-items:center; gap:20px; flex-shrink:0; }
+  .stats-block{ flex:1 1 360px; min-width:280px; display:flex; flex-direction:column; gap:14px; }
+  .scard{ text-align:center; }
+  .scard .lbl{ font-size:15px; font-weight:700; color:var(--ink-muted); margin-top:4px; }
+  .scard .val{ font-size:24px; font-weight:700; color:var(--ink); }
+  .scard .val.pass{ color:var(--good); }
+  .scard .val.fail{ color:var(--critical); }
+  .scard .val.blocked{ color:var(--serious); }
+  .scard-total .lbl{ font-size:17px; margin-top:6px; }
+  .scard-total .val{ font-size:28px; }
+  .time-breakdown-link{ display:inline-block; margin-top:6px; font-size:12px; font-weight:600; color:var(--accent-ink); text-decoration:underline; }
+  summary.section-summary-flex > .section-count-badges,
+  summary.section-summary-flex > .section-count-badge{ float:right; }
+  .section-count-badge{ display:flex; flex-direction:column; align-items:center; justify-content:center;
+      background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; padding:6px 20px;
+      text-transform:none; letter-spacing:normal; flex-shrink:0; }
+  .section-count-badge .scb-val{ font-size:20px; font-weight:700; color:var(--accent-ink); line-height:1.2; }
+  .section-count-badge .scb-lbl{ font-size:11px; color:var(--ink-muted); margin-top:1px; }
+  .section-count-badges{ display:flex; gap:10px; flex-shrink:0; }
+  .scb-val.serious{ color:var(--serious); }
+  .scb-val.accent{ color:var(--accent-ink); }
+  .summary-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; }
+  .donut{ width:280px; height:280px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .donut-hole{ width:190px; height:190px; border-radius:50%; background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .donut-pct{ font-size:34px; font-weight:800; color:var(--ink); }
+  .donut-sub{ font-size:15px; color:var(--ink-muted); }
+  .donut-legend{ display:flex; flex-direction:column; gap:10px; }
+  .litem{ display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2); white-space:nowrap; }
+  .litem .lcount{ margin-left:4px; color:var(--ink-muted); }
+  .swatch{ width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+  .swatch.pass{ background:var(--good); }
+  .swatch.fail{ background:var(--critical); }
+  .swatch.blocked{ background:var(--serious); }
+  h2{ font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 12px; }
+  .section-collapse{ margin:0; }
+  .section-collapse > summary{ font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-2);
+      border-bottom:1px solid var(--line); padding-bottom:6px; margin:32px 0 12px; cursor:pointer; }
+  .section-collapse > summary::-webkit-details-marker{ color:var(--ink-muted); }
+  .tc-section > summary{ margin-top:0; }
+  .tc-category{ background:var(--surface); border:1px solid var(--line-strong); border-radius:12px; margin-bottom:10px; }
+  .tc-category > summary{ display:flex; align-items:center; gap:10px; padding:14px 16px; cursor:pointer; list-style:none; }
+  .tc-category > summary::-webkit-details-marker{ display:none; }
+  .cat-icon{ font-size:16px; flex-shrink:0; width:22px; display:inline-flex; align-items:center; justify-content:center; }
+  .cat-name{ font-weight:700; color:var(--ink); flex-shrink:0; }
+  .cat-counts{ display:flex; gap:14px; margin-left:auto; font-size:12px; }
+  .cc{ font-weight:600; }
+  .cc.pass{ color:var(--good); }
+  .cc.fail{ color:var(--critical); }
+  .cc.blocked{ color:var(--serious); }
+  .cat-chev{ display:inline-block; width:9px; flex-shrink:0; color:var(--ink-muted); font-size:10px; transition:transform .15s ease; }
+  .cat-chev::before{ content:'\25B8'; }
+  details.tc-category[open] > summary .cat-chev{ transform:rotate(90deg); }
+  .tc-category-body{ padding:0 16px 16px; }
+  .tc-category.cat-empty{ display:none; }
+  .tc{ background:var(--surface); border:1px solid var(--line-strong); border-left-width:4px; border-radius:12px; padding:16px 18px; margin-bottom:8px; }
+  .tc.PASS{ border-left-color:var(--good); }
+  .tc.FAIL{ border-left-color:var(--critical); }
+  .tc.BLOCKED{ border-left-color:var(--serious); }
+  .tc-head{ display:flex; justify-content:space-between; gap:10px; font-weight:600; }
+  .badge{ font-size:11px; font-weight:700; padding:2px 8px; border-radius:5px; }
+  .badge.PASS{ background:var(--good-wash); color:var(--good); }
+  .badge.FAIL{ background:var(--critical-wash); color:var(--critical); }
+  .badge.BLOCKED{ background:var(--serious-wash); color:var(--serious); }
+  .tc .row{ margin-top:6px; font-size:13px; color:var(--ink-2); overflow-wrap:anywhere; }
+  .tc .row b{ color:var(--ink); }
+  .view-tc-wrap{ margin-top:10px; }
+  .view-tc > summary{ display:block; text-align:right; color:var(--accent-ink); text-decoration:underline; cursor:pointer; font-size:12px; font-weight:600; list-style:none; }
+  .view-tc > summary::-webkit-details-marker{ display:none; }
+  .view-tc-body{ margin-top:8px; padding:14px 16px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; font-size:13px; }
+  .vtc-h{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); margin:12px 0 4px; }
+  .vtc-h:first-child{ margin-top:0; }
+  .vtc-p{ color:var(--ink-2); overflow-wrap:anywhere; }
+  .vtc-steps{ margin:0; padding-left:18px; color:var(--ink-2); }
+  .vtc-steps li{ margin-bottom:4px; overflow-wrap:anywhere; }
+  details.evidence, details.hops{ margin-top:6px; }
+  details.evidence summary, details.hops summary{ cursor:pointer; font-size:12px; color:var(--accent-ink); }
+  details.evidence .ev-body{ margin-top:4px; padding:8px 10px; background:var(--surface-2); border-radius:6px; font-size:12px; overflow-wrap:anywhere; }
+  .hop{ padding:6px 0; border-top:1px solid var(--line); font-size:12px; }
+  .hop:first-child{ border-top:none; }
+  .hop-endpoint{ font-weight:600; color:var(--ink); }
+  .hop .hd{ color:var(--ink-muted); margin-top:2px; overflow-wrap:anywhere; }
+  .hop .hd.hop-reqres.js-hidden{ display:none; }
+  .hop-reqres-toggle{ margin-left:8px; font-size:11px; font-weight:600; color:var(--accent-ink); text-decoration:underline; cursor:pointer; }
+  .hop-reqres-panel{ margin-top:10px; display:flex; flex-direction:column; gap:18px; }
+  .hop-reqres-panel.js-hidden{ display:none; }
+  .rr-title{ font-size:15px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+  .rr-line{ font-size:13px; color:var(--ink-2); margin-bottom:10px; font-family:var(--font-mono); overflow-wrap:anywhere; }
+  .rr-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-muted); margin:10px 0 6px; }
+  .rr-box{ background:#0B0E15; color:#D7DEE8; border-radius:10px; padding:14px 16px; font-family:var(--font-mono); font-size:12.5px; overflow:auto; }
+  .rr-headers-box .rr-h-line{ margin-bottom:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .rr-headers-box .rr-h-line:last-child{ margin-bottom:0; }
+  .rr-body-box{ max-height:340px; }
+  .rr-body-box pre{ margin:0; white-space:pre; }
+  .rr-redacted{ color:#8290A6; }
+  .rr-note{ font-size:11px; color:var(--ink-muted); font-style:italic; margin-top:6px; }
+  .tc-status-row{ display:flex; align-items:center; gap:10px; }
+  .tc-reqres-toggle{ margin-left:auto; }
+  .tc-reqres-panel{ margin-top:10px; display:flex; flex-direction:column; gap:18px; }
+  .tc-reqres-panel.js-hidden{ display:none; }
+  .finding{ border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:13px; overflow-wrap:anywhere; }
+  .finding.defect{ background:var(--serious-wash); border:1px solid var(--serious); }
+  .finding.unknown_resolution{ background:var(--accent-wash); border:1px solid var(--accent); }
+  .finding .kind{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+  .cleanup{ background:var(--warning-wash); border:1px solid var(--warning); border-radius:12px; padding:12px 14px; }
+  .cleanup ul{ margin:6px 0 0; padding-left:18px; }
+  .cleanup li{ margin-bottom:6px; overflow-wrap:anywhere; }
+  .empty{ color:var(--ink-muted); font-size:13px; font-style:italic; }
+.meta-card{ margin-top:8px; }
+.fields{ display:flex; flex-direction:column; gap:4px; margin:4px 0 6px; }
+.fields.run-meta{ margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+.field-row{ display:flex; flex-wrap:wrap; gap:4px 28px; }
+.field{ font-size:14px; display:flex; gap:6px; }
+.field .k{ color:var(--ink-2); font-weight:700; font-size:15px; letter-spacing:normal; text-transform:none; flex-shrink:0; }
+.field .k::after{ content:':'; }
+.field .v{ color:var(--ink); }
+.tc-actions{ display:flex; justify-content:flex-end; gap:8px; margin:32px 0 8px; }
+.tc-actions button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+.tc-cat-actions{ display:flex; justify-content:flex-end; gap:8px; margin:4px 0 10px; }
+.tc-cat-actions button{ padding:5px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:11px; font-weight:600; cursor:pointer; }
+.tc-cat-actions button:hover{ background:var(--surface-2); }
+.tc-actions button:hover{ background:var(--surface-2); }
+.tc-toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 14px; position:sticky; top:0; z-index:5; }
+.tc-toolbar input[type="search"]{ flex:1 1 240px; min-width:180px; padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+.tc-toolbar select{ padding:7px 10px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:13px; }
+.tc-toolbar button{ padding:7px 12px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-2); font-size:12px; font-weight:600; cursor:pointer; }
+.tc-toolbar button:hover{ background:var(--surface-2); }
+#tcResetFilters{ color:var(--critical); border-color:var(--critical); }
+#tcResetFilters:hover{ background:var(--critical-wash); }
+.tc-toolbar .tc-count{ font-size:12px; color:var(--ink-muted); margin-left:auto; white-space:nowrap; }
+details.tc > summary.tc-head{ cursor:pointer; list-style:none; }
+details.tc > summary.tc-head::-webkit-details-marker{ display:none; }
+.tc-head .chev{ display:inline-block; width:9px; flex-shrink:0; color:var(--ink-muted); font-size:10px; transition:transform .15s ease; align-self:center; }
+.tc-head .chev::before{ content:'\25B8'; }
+details.tc[open] > summary.tc-head .chev{ transform:rotate(90deg); }
+details.tc.js-hidden{ display:none; }
+.tc-no-results{ padding:28px 20px; text-align:center; color:var(--critical); font-size:18px; font-weight:700; background:var(--critical-wash); border:1px solid var(--critical); border-radius:12px; margin-bottom:10px; }
+.tc-no-results.js-hidden{ display:none; }
+.erratum{ background:var(--warning-wash); border:1px solid var(--warning); border-radius:12px; padding:14px 18px; margin-bottom:24px; font-size:13px; color:var(--ink); line-height:1.55; }
+.erratum .e-title{ font-weight:700; color:var(--warning); margin-bottom:4px; font-size:13px; }
+/* --- optional-block CSS (kept so every run's report can use them; unused rules are harmless) --- */
+.scard .val.accent{ color:var(--accent-ink); }
+.tc-subhead{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:14px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+.tc-subhead:first-child{ margin-top:4px; }
+.tc-subhead-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+.tc-subhead-label.pos{ color:var(--good); }
+.tc-subhead-label.neg{ color:var(--critical); }
+.tc-subhead-counts{ display:flex; gap:12px; font-size:11px; }
+.rr-attempt-label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-ink); margin:0 0 4px; }
+</style>
+</head><body><div class="wrap">
+
+<div class="header"><div class="header-main">
+<h1>QA Execution Report</h1>
+</div></div>
+
+<div class="meta-card dashboard-card">
+<div class="fields">
+<div class="field"><span class="k">Scope</span><span class="v">Admin module (D-019); other modules only to verify Admin dependencies</span></div>
+<div class="field-row">
+<div class="field"><span class="k">Coverage</span><span class="v">36 data cases of the 113 Valid in Scope = Yes cases. The 77 non-destructive cases ran in run 1 (20261029-233547).</span></div>
+<div class="field"><span class="k">Description</span><span class="v">Manual execution (M4) through the pinned Playwright MCP (Chrome) and the demo REST API v2 with session-cookie auth. Data cases use only QA_AI_ records from the approved test data plan.</span></div>
+</div>
+</div>
+<div class="fields run-meta">
+<div class="field-row">
+<div class="field"><span class="k">Supplier</span><span class="v">OrangeHRM OS 5.9 (API 2.8.0)</span></div>
+<div class="field"><span class="k">Credentials Selector</span><span class="v">Admin (demo login page) + run-generated QA_AI_ users</span></div>
+<div class="field"><span class="k">Environment</span><span class="v">staging (ndc-integration-stg-ne-3) &middot; https://opensource-demo.orangehrmlive.com/</span></div>
+<div class="field"><span class="k">Project Type</span><span class="v">Mixed (29 UI, 7 API)</span></div>
+</div>
+<div class="field"><span class="k">Started</span><span class="v">2026-10-30 12:06:39 UTC</span></div>
+<div class="field"><span class="k">Ended</span><span class="v">2026-10-30 12:58:34 UTC</span></div>
+<div class="field"><span class="k">Status</span><span class="v">COMPLETE</span></div>
+</div>
+</div>
+
+<h2 class="section-num">1. Executive Summary</h2>
+<div class="summary-layout">
+<div class="donut-block">
+<div class="donut" style="background:conic-gradient(var(--good) 0% 86.11%, var(--serious) 86.11% 100%)">
+<div class="donut-hole"><div class="donut-pct">86%</div><div class="donut-sub">pass rate</div></div>
+</div>
+<div class="donut-legend">
+<div class="litem"><span class="swatch pass"></span>Passed <span class="lcount">31 / 36</span></div>
+<div class="litem"><span class="swatch fail"></span>Failed <span class="lcount">0 / 36</span></div>
+<div class="litem"><span class="swatch blocked"></span>Blocked <span class="lcount">5 / 36</span></div>
+</div>
+</div>
+<div class="stats-block">
+<div class="scard scard-total dashboard-card"><div class="val">36</div><div class="lbl">Total Executed Test Cases</div></div>
+<div class="summary-cards">
+<div class="scard dashboard-card"><div class="val pass">31</div><div class="lbl">Passed</div></div>
+<div class="scard dashboard-card"><div class="val fail">0</div><div class="lbl">Failed</div></div>
+<div class="scard dashboard-card"><div class="val blocked">5</div><div class="lbl">Blocked</div></div>
+</div>
+<div class="scard scard-total dashboard-card"><div class="val">51m 55s</div><div class="lbl">Execution Duration</div><a class="time-breakdown-link" href="./20261030-120639_Admin-M4-Data-Cases_TimeBreakdown.html">View Time Breakdown</a></div>
+</div>
+</div>
+
+<div class="tc-actions">
+<button type="button" id="tcExpandAll">Expand all</button>
+<button type="button" id="tcCollapseAll">Collapse all</button>
+</div>
+
+<details class="section-collapse tc-section" open>
+<summary>Test case results</summary>
+
+<div class="tc-toolbar dashboard-card">
+<input type="search" id="tcSearch" placeholder="Search by ID, title, endpoint, PNR...">
+<select id="tcStatusFilter">
+<option value="">All statuses</option>
+<option value="PASS">PASS</option>
+<option value="FAIL">FAIL</option>
+<option value="BLOCKED">BLOCKED</option>
+</select>
+<select id="tcCategoryFilter">
+<option value="">All categories</option>
+<option value="positive">Positive</option>
+<option value="validation">Validation</option>
+<option value="negative">Negative</option>
+<option value="boundary">Boundary</option>
+<option value="integration">Integration</option>
+<option value="authorization">Authorization</option>
+</select>
+<button type="button" id="tcResetFilters">Reset</button>
+<span id="tcCount" class="tc-count"></span>
+</div>
+<div id="tcNoResults" class="tc-no-results js-hidden">No test cases match your search. Try a different keyword, or clear the search/filters above.</div>
+
+<details class="tc-category" data-cat="positive" open>
+<summary><span class="cat-icon">&#9989;</span><span class="cat-name">Positive</span><span class="cat-counts"><span class="cc pass">14 passed</span><span class="cc fail">0 failed</span><span class="cc blocked">3 blocked</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-041</span> - Admin creates, renames and deletes a job title</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Admin creates, renames and deletes a job title</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_JobTitle" on Add Job Title; Renamed it to "QA_AI_1030a_JobTitle_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete; GET by id after soft delete: HTTP 200 (expected result Needs confirmation)</div>
+<div class="row"><b>Expected:</b> After save: <RUN>_JobTitle is listed with its description.
+After rename: only <RUN>_JobTitle_Ed is listed.
+After delete: it is no longer listed. The GET result Needs confirmation for a soft-deleted title.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_JobTitle" saved and listed — id 30; ✔ Only the new name is listed; ✔ No longer listed after delete</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form and list, M2-R1); Source (soft delete); success texts Need confirmation. Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Click "Add" on Job Titles, enter the title and description, click "Save".</li><li>Edit the new title, rename it to &lt;RUN&gt;_JobTitle_Ed and save.</li><li>Delete it from the list and confirm.</li><li>GET /api/v2/admin/job-titles/{id} with the id captured at creation.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">After save: &lt;RUN&gt;_JobTitle is listed with its description.
+After rename: only &lt;RUN&gt;_JobTitle_Ed is listed.
+After delete: it is no longer listed. The GET result Needs confirmation for a soft-deleted title.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_JobTitle" saved and listed — id 30; ✔ Only the new name is listed; ✔ No longer listed after delete</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-060</span> - Admin creates, renames and deletes an employment status</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Admin creates, renames and deletes an employment status</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_EmpStatus" on Add Employment Status; Renamed it to "QA_AI_1030a_EmpStatus_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> Listed after save; only the new name after rename; gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_EmpStatus" saved and listed — id 7; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form, M2-R1); Source (create, update, hard delete). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Job &gt; Employment Status &gt; "Add": enter the name and save.</li><li>Rename it to &lt;RUN&gt;_EmpStatus_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed after save; only the new name after rename; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_EmpStatus" saved and listed — id 7; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-063</span> - Admin creates, renames and deletes a job category</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Admin creates, renames and deletes a job category</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_JobCat" on Add Job Category; Renamed it to "QA_AI_1030a_JobCat_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> Listed after save; only the new name after rename; gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_JobCat" saved and listed — id 11; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form, M2-R1); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Job &gt; Job Categories &gt; "Add": enter the name and save.</li><li>Rename it to &lt;RUN&gt;_JobCat_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed after save; only the new name after rename; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_JobCat" saved and listed — id 11; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-066</span> - Admin creates, renames and deletes a work shift</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Admin creates, renames and deletes a work shift</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_Shift" on Add Work Shift; Renamed it to "QA_AI_1030a_Shift_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> The form opens with From 09:00 AM and To 05:00 PM. The shift is listed after save, renamed after edit, and gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_Shift" saved and listed — id 3; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (defaults, M2-R2 workshift-required); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Job &gt; Work Shifts &gt; "Add". Read the default From and To.</li><li>Enter the name and save.</li><li>Rename it to &lt;RUN&gt;_Shift_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">The form opens with From 09:00 AM and To 05:00 PM. The shift is listed after save, renamed after edit, and gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_Shift" saved and listed — id 3; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-073</span> - Admin creates, renames and deletes a location</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Organization: Admin creates, renames and deletes a location</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_Location" on Add Location; Renamed it to "QA_AI_1030a_Location_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> Listed with its country and Number of Employees 0 after save; renamed after edit; gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_Location" saved and listed — id 7; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (list and form, M2-R1); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Organization &gt; Locations &gt; "Add": enter the name, pick a country and save.</li><li>Rename it to &lt;RUN&gt;_Location_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed with its country and Number of Employees 0 after save; renamed after edit; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_Location" saved and listed — id 7; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-090</span> - Admin creates, renames and deletes a skill</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Qualifications: Admin creates, renames and deletes a skill</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_Skill" on Add Skill; Renamed it to "QA_AI_1030a_Skill_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> Listed after save; renamed after edit; gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_Skill" saved and listed — id 27; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form, M2-R1); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Qualifications &gt; Skills &gt; "Add": enter the name and description and save.</li><li>Rename it to &lt;RUN&gt;_Skill_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed after save; renamed after edit; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_Skill" saved and listed — id 27; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-093</span> - Admin creates, renames and deletes an education level</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Qualifications: Admin creates, renames and deletes an education level</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_Edu" on Add Education; Renamed it to "QA_AI_1030a_Edu_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> Listed after save; renamed after edit; gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_Edu" saved and listed — id 5; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form label "Level", M2-R1); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Qualifications &gt; Education &gt; "Add": enter the level and save.</li><li>Rename it to &lt;RUN&gt;_Edu_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed after save; renamed after edit; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_Edu" saved and listed — id 5; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-096</span> - Admin creates, renames and deletes a license</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Qualifications: Admin creates, renames and deletes a license</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_License" on Add License; Renamed it to "QA_AI_1030a_License_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> Listed after save; renamed after edit; gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_License" saved and listed — id 7; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form, M2-R1); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Qualifications &gt; Licenses &gt; "Add": enter the name and save.</li><li>Rename it to &lt;RUN&gt;_License_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed after save; renamed after edit; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_License" saved and listed — id 7; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-099</span> - Admin creates, renames and deletes a language</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Qualifications: Admin creates, renames and deletes a language</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_Lang" on Add Language; Renamed it to "QA_AI_1030a_Lang_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> Listed after save; renamed after edit; gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_Lang" saved and listed — id 7; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form, M2-R1); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Qualifications &gt; Languages &gt; "Add": enter the name and save.</li><li>Rename it to &lt;RUN&gt;_Lang_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed after save; renamed after edit; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_Lang" saved and listed — id 7; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-102</span> - Admin creates, renames and deletes a membership</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Qualifications: Admin creates, renames and deletes a membership</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_Member" on Add Membership; Renamed it to "QA_AI_1030a_Member_Ed"; Deleted it from the list and confirmed</div>
+<div class="row"><b>Observed:</b> Delete dialog: text: Yes, Delete</div>
+<div class="row"><b>Expected:</b> Listed after save; renamed after edit; gone after delete.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_Member" saved and listed — id 5; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form, M2-R1); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Qualifications &gt; Memberships &gt; "Add": enter the name and save.</li><li>Rename it to &lt;RUN&gt;_Member_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed after save; renamed after edit; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_Member" saved and listed — id 5; ✔ Only the new name is listed; ✔ No longer listed after delete; ✔ GET by id returns 404 — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-107</span> - Admin creates, renames and deletes a nationality</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> Nationalities: Admin creates, renames and deletes a nationality</div>
+<div class="row"><b>Steps performed:</b> Created "QA_AI_1030a_Nation" on Add Nationality; Renamed it to "QA_AI_1030a_Nation_Ed"</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> Listed after save; renamed after edit; gone after delete.</div>
+<div class="row"><b>Actual:</b> Blocked: browser_snapshot failed: ### Error
+Error: ".oxd-table-body" does not match any elements.</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (form, M2-R1); Source (CRUD). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Nationalities &gt; "Add": enter the name and save.</li><li>Rename it to &lt;RUN&gt;_Nation_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Listed after save; renamed after edit; gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: browser_snapshot failed: ### Error
+Error: ".oxd-table-body" does not match any elements.</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-050</span> - Admin creates a pay grade with a currency range, renames it and deletes it</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Admin creates a pay grade with a currency range, renames it and deletes it</div>
+<div class="row"><b>Steps performed:</b> Created pay grade "QA_AI_1030a_PayGrade"; Added currency EUR - Euro, minimum 1000, maximum 2000; Renamed it to "QA_AI_1030a_PayGrade_Ed"; Deleted it and confirmed</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> The list shows the pay grade with its currency. After rename, only the new name is listed. After delete, it is no longer listed.</div>
+<div class="row"><b>Actual:</b> ✔ "QA_AI_1030a_PayGrade" saved — id 6; ✔ Currency 1000–2000 stored; ✔ Renamed; ✔ Gone after delete (GET 404) — HTTP 404</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (list columns Name, Currency, M2-R1); Source (create, currency, delete). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Admin &gt; Job &gt; Pay Grades &gt; "Add": enter the name and save.</li><li>In the currency section, add the currency with minimum 1000 and maximum 2000, and save.</li><li>Rename the pay grade to &lt;RUN&gt;_PayGrade_Ed and save.</li><li>Delete it from the Pay Grades list and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">The list shows the pay grade with its currency. After rename, only the new name is listed. After delete, it is no longer listed.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "QA_AI_1030a_PayGrade" saved — id 6; ✔ Currency 1000–2000 stored; ✔ Renamed; ✔ Gone after delete (GET 404) — HTTP 404</div></div></details></div>
+</details>
+
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-081</span> - Admin adds, renames and deletes a sub unit under the root</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> Organization: Admin adds, renames and deletes a sub unit under the root</div>
+<div class="row"><b>Steps performed:</b> Added "QA_AI_1030a_Unit" under the root; Save was not taken while the dialog was still loading; pressed Save again</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> The unit appears under the root, then shows the new name, then is gone. The root is unchanged.</div>
+<div class="row"><b>Actual:</b> Blocked: form still loading after 25s</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (SubunitAPI create, update, delete). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. On Structure with Edit switched on.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Add a unit under the root with the name &lt;RUN&gt;_Unit and save.</li><li>Rename it to &lt;RUN&gt;_Unit_Ed and save.</li><li>Delete it and confirm.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">The unit appears under the root, then shows the new name, then is gone. The root is unchanged.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: form still loading after 25s</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-012</span> - Admin creates an ESS user for our own employee</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> User Management: Admin creates an ESS user for our own employee</div>
+<div class="row"><b>Steps performed:</b> Precondition: created employee QA_AI_1030a Employee (empNumber 263) in PIM; Added user QA_AI_1030a_ess (ESS, Enabled) linked to it</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> A success message appears (text Needs confirmation) and the System Users list opens.
+The search returns one row: <RUN>_ess, ESS, R-20's name, Enabled.</div>
+<div class="row"><b>Actual:</b> ✔ User saved — id 110; ✔ Listed: username, ESS, employee name, Enabled</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (UserAPI create); Confirmed (list columns, M2-R1); toast text Needs confirmation. Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 (First name QA_AI_&lt;MMDD&gt;&lt;letter&gt;, Last name Employee) exists in PIM (plan 3.1).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>On System Users, click "Add".</li><li>Select User Role "ESS".</li><li>Type R-20's first name in Employee Name and pick the suggestion.</li><li>Select Status "Enabled".</li><li>Enter the username, password and confirmation.</li><li>Click "Save".</li><li>Search for &lt;RUN&gt;_ess.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">A success message appears (text Needs confirmation) and the System Users list opens.
+The search returns one row: &lt;RUN&gt;_ess, ESS, R-20's name, Enabled.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ User saved — id 110; ✔ Listed: username, ESS, employee name, Enabled</div></div></details></div>
+</details>
+
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-024</span> - Admin changes the password of our ESS user</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> User Management: Admin changes the password of our ESS user</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> The change is saved (success message text Needs confirmation).
+The old password is refused; the new password opens the Dashboard.</div>
+<div class="row"><b>Actual:</b> Blocked: browser_type failed: ### Error
+Error: "input[type="password"] >> nth=0" does not match any elements.</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (UserAPI update with password). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 exists and is Enabled. A second browser context is available.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Edit &lt;RUN&gt;_ess.</li><li>Tick "Change Password", enter the new password and its confirmation.</li><li>Click "Save".</li><li>In the second context, log in as &lt;RUN&gt;_ess with the old password.</li><li>Log in with the new password.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">The change is saved (success message text Needs confirmation).
+The old password is refused; the new password opens the Dashboard.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: browser_type failed: ### Error
+Error: "input[type="password"] &gt;&gt; nth=0" does not match any elements.</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-029</span> - Changing our user's role from ESS to Admin and back changes the menu</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> User Management: Changing our user's role from ESS to Admin and back changes the menu</div>
+<div class="row"><b>Steps performed:</b> Changed R-21 to Admin, logged in, changed back to ESS, logged in again</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> With role Admin: "Admin" appears in the side panel.
+Back to ESS: "Admin" is no longer in the side panel.</div>
+<div class="row"><b>Actual:</b> ✔ With role Admin: "Admin" in the side panel — Admin, PIM, Leave, Time; ✔ Back to ESS: "Admin" gone — Leave, Time, My Info, Performance</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (role-based menu, DS §2.2). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 exists as ESS. A second browser context is available.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>As Admin, edit &lt;RUN&gt;_ess, set User Role "Admin" and save.</li><li>Log in as &lt;RUN&gt;_ess in the second context and read the side panel.</li><li>Log out. As Admin, set the role back to "ESS" and save.</li><li>Log in as &lt;RUN&gt;_ess again and read the side panel.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">With role Admin: "Admin" appears in the side panel.
+Back to ESS: "Admin" is no longer in the side panel.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ With role Admin: "Admin" in the side panel — Admin, PIM, Leave, Time; ✔ Back to ESS: "Admin" gone — Leave, Time, My Info, Performance</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-025</span> - Admin deletes our ESS user</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> User Management: Admin deletes our ESS user</div>
+<div class="row"><b>Steps performed:</b> Deleted R-21 from the list, searched, checked the API and tried to log in</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> A confirmation dialog is shown (text Needs confirmation).
+After confirming, the search shows "No Records Found" and the API returns meta.total 0.
+Login as <RUN>_ess is refused.</div>
+<div class="row"><b>Actual:</b> ✔ Confirmation dialog shown — text: Yes, Delete; ✔ Search shows "No Records Found"; ✔ API total 0 — total 0; ✔ Login refused — /auth/login</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (soft delete, UserService); dialog text Needs confirmation. Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 exists (after TC-AUTH-004, TC-ADM-030–034 and plan D6).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>On System Users, click the trash icon on the &lt;RUN&gt;_ess row.</li><li>Read the confirmation dialog and confirm.</li><li>Search for &lt;RUN&gt;_ess.</li><li>GET /api/v2/admin/users?username=&lt;RUN&gt;_ess.</li><li>In a second context, try to log in as &lt;RUN&gt;_ess.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">A confirmation dialog is shown (text Needs confirmation).
+After confirming, the search shows "No Records Found" and the API returns meta.total 0.
+Login as &lt;RUN&gt;_ess is refused.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ Confirmation dialog shown — text: Yes, Delete; ✔ Search shows "No Records Found"; ✔ API total 0 — total 0; ✔ Login refused — /auth/login</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+<details class="tc-category" data-cat="validation" open>
+<summary><span class="cat-icon">&#9745;&#65039;</span><span class="cat-name">Validation</span><span class="cat-counts"><span class="cc pass">3 passed</span><span class="cc fail">0 failed</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-069</span> - Work shift end time must be after the start time</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Work shift end time must be after the start time</div>
+<div class="row"><b>Steps performed:</b> Set From 05:00 PM and To 09:00 AM, clicked Save; Set From 09:00 AM and To 09:00 AM, clicked Save</div>
+<div class="row"><b>Observed:</b> Message for equal times: To time should be after from time</div>
+<div class="row"><b>Expected:</b> To earlier than From: "To time should be after from time"; nothing is saved.
+From equal to To: not saved (Source); message Needs confirmation.</div>
+<div class="row"><b>Actual:</b> ✔ "To time should be after from time" shown; ✔ To earlier than From: not saved — stayed on form: true; stored 09:00–17:00; ✔ From equal to To: not saved — stayed on form: true; stored 09:00–17:00</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Confirmed (M2-R2 workshift-end-before-start); Source (end &gt; start). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our work shift R-05 is open for edit.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Set From 05:00 PM and To 09:00 AM.</li><li>Click "Save".</li><li>Set From and To both to 09:00 AM.</li><li>Click "Save".</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">To earlier than From: "To time should be after from time"; nothing is saved.
+From equal to To: not saved (Source); message Needs confirmation.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "To time should be after from time" shown; ✔ To earlier than From: not saved — stayed on form: true; stored 09:00–17:00; ✔ From equal to To: not saved — stayed on form: true; stored 09:00–17:00</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-098</span> - Duplicate license name is flagged as already existing</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Qualifications: Duplicate license name is flagged as already existing</div>
+<div class="row"><b>Steps performed:</b> Typed our license "QA_AI_1030a_License" on Add License</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> "Already exists" under Name.</div>
+<div class="row"><b>Actual:</b> ✔ "Already exists" under Name</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (unique rule; message Confirmed on other Admin forms, M2-R2). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our license R-10 exists.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Open Add License and type R-10's name.</li><li>Click "Cancel".</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">"Already exists" under Name.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "Already exists" under Name</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-056</span> - Duplicate pay grade name is flagged as already existing</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Duplicate pay grade name is flagged as already existing</div>
+<div class="row"><b>Steps performed:</b> Typed our pay grade "QA_AI_1030a_PayGrade"</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> "Already exists" under Name.</div>
+<div class="row"><b>Actual:</b> ✔ "Already exists" under Name</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (unique rule; same message Confirmed on other Admin forms, M2-R2). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our pay grade R-02 exists.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Open Add Pay Grade and type R-02's name.</li><li>Click "Cancel".</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">"Already exists" under Name.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ "Already exists" under Name</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+<details class="tc-category" data-cat="negative" open>
+<summary><span class="cat-icon">&#10060;</span><span class="cat-name">Negative</span><span class="cat-counts"><span class="cc pass">5 passed</span><span class="cc fail">0 failed</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-051</span> - Currency minimum greater than maximum is rejected</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Currency minimum greater than maximum is rejected</div>
+<div class="row"><b>Steps performed:</b> Added a currency with minimum 2000 and maximum 1000, clicked Save</div>
+<div class="row"><b>Observed:</b> Message: none</div>
+<div class="row"><b>Expected:</b> The currency is not saved. Message text Needs confirmation.</div>
+<div class="row"><b>Actual:</b> ✔ Not saved — 0 currencies stored</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (min &lt; max rule). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our pay grade R-02 exists.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Add a currency to R-02 with minimum 2000 and maximum</li><li></li><li>Click "Save".</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">The currency is not saved. Message text Needs confirmation.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ Not saved — 0 currencies stored</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-API-014</span> - API rejects duplicate names for reference data</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Endpoint Name:</b> API: API rejects duplicate names for reference data</div>
+<div class="row"><b>Request:</b> POST each entity's captured create body again with our own record's exact name</div>
+<div class="row"><b>Response:</b> </div>
+<div class="row"><b>Expected:</b> Each POST is rejected (status and message Need confirmation; not 200). Only one record has the name.</div>
+<div class="row"><b>Actual:</b> ✔ jobTitle: duplicate "QA_AI_1030a_JobTitle" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["title; ✔ empStatus: duplicate "QA_AI_1030a_EmpStatus" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ jobCat: duplicate "QA_AI_1030a_JobCat" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ workShift: duplicate "QA_AI_1030a_Shift" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ skill: duplicate "QA_AI_1030a_Skill" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ education: duplicate "QA_AI_1030a_Edu" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ license: duplicate "QA_AI_1030a_License" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ language: duplicate "QA_AI_1030a_Lang" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ membership: duplicate "QA_AI_1030a_Member" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ nationality: duplicate "QA_AI_1030a_Nation" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ payGrade: duplicate "QA_AI_1030a_PayGrade" rejected — HTTP 422</div>
+<div class="row tc-status-row"><b>Status:</b> <span class="badge PASS">PASS</span><span class="tc-reqres-anchor"></span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (unique rules per API, AS). Harness evidence: evidence/m4/run/</div></details>
+<div class="tc-reqres-panel">
+<div class="rr-attempt-label">jobTitle duplicate "QA_AI_1030a_JobTitle"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/job-titles</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "title": "QA_AI_1030a_JobTitle",
+    "description": "QA_AI test record",
+    "specification": null,
+    "note": ""
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "title"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">empStatus duplicate "QA_AI_1030a_EmpStatus"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/employment-statuses</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_EmpStatus"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">jobCat duplicate "QA_AI_1030a_JobCat"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/job-categories</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_JobCat"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">workShift duplicate "QA_AI_1030a_Shift"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/work-shifts</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_Shift",
+    "hoursPerDay": "8.00",
+    "startTime": "09:00",
+    "endTime": "17:00",
+    "empNumbers": []
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">skill duplicate "QA_AI_1030a_Skill"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/skills</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_Skill",
+    "description": "QA_AI test record"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">education duplicate "QA_AI_1030a_Edu"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/educations</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_Edu"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">license duplicate "QA_AI_1030a_License"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/licenses</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_License"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">language duplicate "QA_AI_1030a_Lang"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/languages</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_Lang"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">membership duplicate "QA_AI_1030a_Member"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/memberships</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_Member"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">nationality duplicate "QA_AI_1030a_Nation"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/nationalities</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_Nation"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">payGrade duplicate "QA_AI_1030a_PayGrade"</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/pay-grades</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "name": "QA_AI_1030a_PayGrade"
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "name"
+            ]
+        }
+    }
+}</pre></div>
+</div>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Each of our D1 records R-01 … R-13 (except R-06 location) exists while its own step runs. The create body of each was captured from the UI.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>For each entity, POST the captured body with our record's exact name.</li><li>GET the list and count records with that name.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Each POST is rejected (status and message Need confirmation; not 200). Only one record has the name.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ jobTitle: duplicate "QA_AI_1030a_JobTitle" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["title; ✔ empStatus: duplicate "QA_AI_1030a_EmpStatus" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ jobCat: duplicate "QA_AI_1030a_JobCat" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ workShift: duplicate "QA_AI_1030a_Shift" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ skill: duplicate "QA_AI_1030a_Skill" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ education: duplicate "QA_AI_1030a_Edu" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ license: duplicate "QA_AI_1030a_License" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ language: duplicate "QA_AI_1030a_Lang" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ membership: duplicate "QA_AI_1030a_Member" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ nationality: duplicate "QA_AI_1030a_Nation" rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["name"; ✔ payGrade: duplicate "QA_AI_1030a_PayGrade" rejected — HTTP 422</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-021</span> - API rejects passwords that break the policy</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Endpoint Name:</b> User Management: API rejects passwords that break the policy</div>
+<div class="row"><b>Request:</b> POST /admin/users four times with policy-breaking passwords</div>
+<div class="row"><b>Response:</b> </div>
+<div class="row"><b>Expected:</b> All four requests are rejected (status and message Needs confirmation; not 200). No <RUN>_pw user exists.</div>
+<div class="row"><b>Actual:</b> ✔ 6 characters: rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}; ✔ no number: rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}; ✔ contains a space: rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}; ✔ 65 characters: rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}</div>
+<div class="row tc-status-row"><b>Status:</b> <span class="badge PASS">PASS</span><span class="tc-reqres-anchor"></span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (password policy check on save) + Confirmed demo rules (F-01). Harness evidence: evidence/m4/run/</div></details>
+<div class="tc-reqres-panel">
+<div class="rr-attempt-label">6 characters</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "username": "QA_AI_1030a_pw1",
+    "password": "Abcde1",
+    "status": true,
+    "userRoleId": 2,
+    "empNumber": 263
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "password"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">no number</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "username": "QA_AI_1030a_pw2",
+    "password": "Abcdefgh!",
+    "status": true,
+    "userRoleId": 2,
+    "empNumber": 263
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "password"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">contains a space</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "username": "QA_AI_1030a_pw3",
+    "password": "Abc def1!x",
+    "status": true,
+    "userRoleId": 2,
+    "empNumber": 263
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "password"
+            ]
+        }
+    }
+}</pre></div>
+<div class="rr-attempt-label">65 characters</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "username": "QA_AI_1030a_pw4",
+    "password": "Aa1!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "status": true,
+    "userRoleId": 2,
+    "empNumber": 263
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "password"
+            ]
+        }
+    }
+}</pre></div>
+</div>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 exists. The request body from TC-ADM-012 is available.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>POST /api/v2/admin/users with the captured body, changing the username and the password to the first value.</li><li>Repeat for the other three passwords.</li><li>GET /api/v2/admin/users and search for &lt;RUN&gt;_pw.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">All four requests are rejected (status and message Needs confirmation; not 200). No &lt;RUN&gt;_pw user exists.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ 6 characters: rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}; ✔ no number: rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}; ✔ contains a space: rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}; ✔ 65 characters: rejected — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["password"]}}</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-014</span> - API rejects a username that differs only in letter case</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Endpoint Name:</b> User Management: API rejects a username that differs only in letter case</div>
+<div class="row"><b>Request:</b> POST /admin/users with username QA_AI_1030a_ESS</div>
+<div class="row"><b>Response:</b> </div>
+<div class="row"><b>Expected:</b> The POST is rejected (status and message Needs confirmation; not 200). No second user exists.</div>
+<div class="row"><b>Actual:</b> ✔ Rejected (not 200) — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["username"]}}; ✔ Still only one user with that name (any case) — 1 found</div>
+<div class="row tc-status-row"><b>Status:</b> <span class="badge PASS">PASS</span><span class="tc-reqres-anchor"></span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (UserAPI unique rule, case-insensitive per F-07). Harness evidence: evidence/m4/run/</div></details>
+<div class="tc-reqres-panel">
+<div class="rr-attempt-label">QA_AI_1030a_ESS</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "username": "QA_AI_1030a_ESS",
+    "password": "&lt;REDACTED&gt;",
+    "status": true,
+    "userRoleId": 2,
+    "empNumber": 263
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 422</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": "422",
+        "message": "Invalid Parameter",
+        "data": {
+            "invalidParamKeys": [
+                "username"
+            ]
+        }
+    }
+}</pre></div>
+</div>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 (&lt;RUN&gt;_ess) exists. The request body sent by the UI in TC-ADM-012 is available.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>POST /api/v2/admin/users with the captured body, username changed to &lt;RUN&gt;_ESS.</li><li>GET /api/v2/admin/users?username=&lt;RUN&gt;_ESS.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">The POST is rejected (status and message Needs confirmation; not 200). No second user exists.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ Rejected (not 200) — HTTP 422 {"status":"422","message":"Invalid Parameter","data":{"invalidParamKeys":["username"]}}; ✔ Still only one user with that name (any case) — 1 found</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-AUTH-004</span> - Disabled user cannot log in, and can again after being re-enabled</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Authentication: Disabled user cannot log in, and can again after being re-enabled</div>
+<div class="row"><b>Steps performed:</b> Disabled R-21, tried to log in, re-enabled it, logged in</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> Step 3: login is refused, the login page stays open and shows "Account disabled" (exact text Needs confirmation).
+Step 6: login succeeds and the Dashboard opens.</div>
+<div class="row"><b>Actual:</b> ✔ Disabled: login refused — /auth/login; ✔ Message "Account disabled" — Account disabled; ✔ Re-enabled: login succeeds — /dashboard/index</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (BR-001, AuthenticationService); message text Needs confirmation. Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our ESS user &lt;RUN&gt;_ess (R-21) exists, Enabled, linked to our employee R-20 (TC-ADM-012). A second browser context is available.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>As Admin, open Admin &gt; User Management &gt; Users and edit &lt;RUN&gt;_ess.</li><li>Set Status to "Disabled" and click "Save".</li><li>In the second browser context, log in as &lt;RUN&gt;_ess.</li><li>Note the message shown.</li><li>As Admin, edit &lt;RUN&gt;_ess again, set Status to "Enabled" and click "Save".</li><li>In the second context, log in as &lt;RUN&gt;_ess again.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Step 3: login is refused, the login page stays open and shows "Account disabled" (exact text Needs confirmation).
+Step 6: login succeeds and the Dashboard opens.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ Disabled: login refused — /auth/login; ✔ Message "Account disabled" — Account disabled; ✔ Re-enabled: login succeeds — /dashboard/index</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+<details class="tc-category" data-cat="boundary" open>
+<summary><span class="cat-icon">&#128207;</span><span class="cat-name">Boundary</span><span class="cat-counts"><span class="cc pass">1 passed</span><span class="cc fail">0 failed</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-052</span> - Currency amounts must be below 1,000,000,000 with at most two decimals</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Job: Currency amounts must be below 1,000,000,000 with at most two decimals</div>
+<div class="row"><b>Steps performed:</b> Edited the currency to maximum 999999999.99; Edited the maximum to 1000000000; Edited the maximum to 1.234</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> 999999999.99 is accepted. 1000000000 and 1.234 are rejected and not saved. Message texts Need confirmation.</div>
+<div class="row"><b>Actual:</b> ✔ 999999999.99 accepted — stored 999999999.99; ✔ 1000000000 rejected — stored 999999999.99; message none; ✔ 1.234 rejected — stored 999999999.99; message none</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (salary amount rules). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our pay grade R-02 exists.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Enter maximum 999999999.99 (minimum 1) and save.</li><li>Edit it to 1000000000 and save.</li><li>Edit it to 1.234 and save.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">999999999.99 is accepted. 1000000000 and 1.234 are rejected and not saved. Message texts Need confirmation.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ 999999999.99 accepted — stored 999999999.99; ✔ 1000000000 rejected — stored 999999999.99; message none; ✔ 1.234 rejected — stored 999999999.99; message none</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+<details class="tc-category" data-cat="integration" open>
+<summary><span class="cat-icon">&#128279;</span><span class="cat-name">Integration</span><span class="cat-counts"><span class="cc pass">2 passed</span><span class="cc fail">0 failed</span><span class="cc blocked">2 blocked</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-143</span> - New, renamed and deleted job title is reflected in the other modules</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Dependencies: New, renamed and deleted job title is reflected in the other modules</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> After create: offered in all five. After rename: offered under the new name only. After delete: no longer offered.</div>
+<div class="row"><b>Actual:</b> ✔ jobTitle after create: PIM list offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after create: Job tab offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after create: Recruitment vacancy offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after create: Performance KPI offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after create: Directory offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after rename: PIM list offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after rename: Job tab offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after rename: Recruitment vacancy offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after rename: Performance KPI offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after rename: Directory offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after delete: PIM list no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options; ✔ jobTitle after delete: Job tab no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options; ✔ jobTitle after delete: Recruitment vacancy no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options; ✔ jobTitle after delete: Performance KPI no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options; ✔ jobTitle after delete: Directory no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (mechanism Confirmed in M2: same endpoint or embedded list). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Runs inside TC-ADM-041.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>After creating R-01, open the five dropdowns listed in TC-ADM-140 and look for it.</li><li>After renaming it, look for the new name.</li><li>After deleting it, look again.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">After create: offered in all five. After rename: offered under the new name only. After delete: no longer offered.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ jobTitle after create: PIM list offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after create: Job tab offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after create: Recruitment vacancy offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after create: Performance KPI offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after create: Directory offers "QA_AI_1030a_JobTitle" — 29 options; ✔ jobTitle after rename: PIM list offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after rename: Job tab offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after rename: Recruitment vacancy offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after rename: Performance KPI offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after rename: Directory offers "QA_AI_1030a_JobTitle_Ed" — 29 options; ✔ jobTitle after delete: PIM list no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options; ✔ jobTitle after delete: Job tab no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options; ✔ jobTitle after delete: Recruitment vacancy no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options; ✔ jobTitle after delete: Performance KPI no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options; ✔ jobTitle after delete: Directory no longer offers "QA_AI_1030a_JobTitle_Ed" — 28 options</div></div></details></div>
+</details>
+
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-144</span> - New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> Dependencies: New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> Each record is offered after create, offered under its new name after rename, and gone after delete.</div>
+<div class="row"><b>Actual:</b> Blocked: incomplete: the lifecycle of subunit stopped before all three stages (create, rename, delete) could be checked</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (mechanism Confirmed in M2). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Runs inside TC-ADM-060, 063, 073 and 081.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>After each create, rename and delete, open the dropdowns listed in TC-ADM-141 for that entity.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Each record is offered after create, offered under its new name after rename, and gone after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: incomplete: the lifecycle of subunit stopped before all three stages (create, rename, delete) could be checked</div></div></details></div>
+</details>
+
+<details class="tc BLOCKED">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-145</span> - New, renamed and deleted pay grade, qualification, membership and nationality are reflected in PIM</span><span class="badge BLOCKED">BLOCKED</span></summary>
+<div class="row"><b>Feature:</b> Dependencies: New, renamed and deleted pay grade, qualification, membership and nationality are reflected in PIM</div>
+<div class="row"><b>Steps performed:</b> </div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> Each record is offered after create, under its new name after rename, and not after delete.</div>
+<div class="row"><b>Actual:</b> Blocked: incomplete: the lifecycle of nationality stopped before all three stages (create, rename, delete) could be checked</div>
+<div class="row"><b>Status:</b> <span class="badge BLOCKED">BLOCKED</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (mechanism Confirmed for pay grade, skill, membership, nationality; Education, License, Language runtime not yet seen, DEP-17). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Runs inside TC-ADM-050, 090, 093, 096, 099, 102 and 107.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>After each create, rename and delete, open the matching PIM dropdown on an existing employee (do not save).</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Each record is offered after create, under its new name after rename, and not after delete.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">Blocked: incomplete: the lifecycle of nationality stopped before all three stages (create, rename, delete) could be checked</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-148</span> - Deleting our employee in PIM removes their system user from Admin</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Dependencies: Deleting our employee in PIM removes their system user from Admin</div>
+<div class="row"><b>Steps performed:</b> Ownership gate: GET the employee, its users, supervisors and subordinates; Deleted R-20 in PIM</div>
+<div class="row"><b>Observed:</b> Gate: empNumber 263, first name QA_AI_1030a, users QA_AI_1030a_ess2, supervisors 0, subordinates 0</div>
+<div class="row"><b>Expected:</b> Steps 1–3: R-20 and R-22 are confirmed as this run's own records, with no other user or link depending on them.
+After the delete: R-20 is gone from PIM, the search shows "No Records Found", and the API total is 0.</div>
+<div class="row"><b>Actual:</b> ✔ R-20 gone from PIM (current and past) — not in the employee list; GET by id answered HTTP 422; ✔ User search shows "No Records Found"; ✔ API total 0 — total 0</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (EmployeeDao delete + ohrm_user FK ON DELETE CASCADE, re-checked). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 with user R-22 linked, both created in the current run (ids captured at creation). Final cleanup step. R-20 may or may not be terminated (plan 4.3 is excluded until Q-022).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Ownership gate (read-only): GET /api/v2/pim/employees/{R-20}. Confirm the empNumber equals the id captured at creation and the first name is this run's QA_AI_&lt;MMDD&gt;&lt;letter&gt;.</li><li>GET /api/v2/admin/users?empNumber={R-20}. Confirm the only user is &lt;RUN&gt;_ess2 and its id equals the one captured at creation.</li><li>Dependency gate (read-only): GET /api/v2/pim/employees/{R-20}/supervisors and /subordinates. Confirm both are empty (R-23 from D5b already deleted).</li><li>If any gate check fails or can't be established: stop, record the case as Not Executed (skipped), and ask the reviewer. Don't delete.</li><li>Note R-22 in Admin &gt; Users.</li><li>In PIM, delete R-20 and confirm.</li><li>Search for &lt;RUN&gt;_ess2 in Admin &gt; Users.</li><li>GET /api/v2/admin/users?username=&lt;RUN&gt;_ess2.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Steps 1–3: R-20 and R-22 are confirmed as this run's own records, with no other user or link depending on them.
+After the delete: R-20 is gone from PIM, the search shows "No Records Found", and the API total is 0.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ R-20 gone from PIM (current and past) — not in the employee list; GET by id answered HTTP 422; ✔ User search shows "No Records Found"; ✔ API total 0 — total 0</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+<details class="tc-category" data-cat="authorization" open>
+<summary><span class="cat-icon">undefined</span><span class="cat-name">Authorization</span><span class="cat-counts"><span class="cc pass">6 passed</span><span class="cc fail">0 failed</span></span><span class="cat-chev"></span></summary>
+<div class="tc-category-body">
+<div class="tc-cat-actions"><button type="button" class="tc-cat-expand">Expand all</button><button type="button" class="tc-cat-collapse">Collapse all</button></div>
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-030</span> - ESS user has no Admin entry in the side panel</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Access Control: ESS user has no Admin entry in the side panel</div>
+<div class="row"><b>Steps performed:</b> Logged in as QA_AI_1030a_ess (ESS)</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> "Admin" is not in the side panel.</div>
+<div class="row"><b>Actual:</b> ✔ Logged in — /dashboard/index; ✔ No "Admin" in the side panel — Leave, Time, My Info, Performance, Dashboard, Directory, Claim, Buzz</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (DS §2.2: all Admin screens are Admin-only). Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">R-21 exists as ESS, Enabled, employee not terminated. Logged in as R-21.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>After login, read the side panel entries.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">"Admin" is not in the side panel.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ Logged in — /dashboard/index; ✔ No "Admin" in the side panel — Leave, Time, My Info, Performance, Dashboard, Directory, Claim, Buzz</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-031</span> - ESS user is denied Admin pages opened by URL</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Feature:</b> Access Control: ESS user is denied Admin pages opened by URL</div>
+<div class="row"><b>Steps performed:</b> As ESS, opened three Admin URLs directly</div>
+<div class="row"><b>Observed:</b> </div>
+<div class="row"><b>Expected:</b> None of the Admin pages shows its content (no System Users list, no Job Titles list, no Localization form). How the denial is shown Needs confirmation.</div>
+<div class="row"><b>Actual:</b> ✔ /admin/viewSystemUsers: Admin content not shown — landed on /admin/viewSystemUsers; heading "Admin" heading "/ User Management"; ✔ /admin/viewJobTitleList: Admin content not shown — landed on /admin/viewJobTitleList; heading "Admin" heading "/ Job"; ✔ /admin/localization: Admin content not shown — landed on /admin/localization; heading "Admin" heading "/ Configuration"</div>
+<div class="row"><b>Status:</b> <span class="badge PASS">PASS</span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (DS §2.2); denial presentation Needs confirmation. Harness evidence: evidence/m4/run/</div></details>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as R-21 (ESS).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Open each URL directly in the address bar.</li><li>Wait for the page to settle.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">None of the Admin pages shows its content (no System Users list, no Job Titles list, no Localization form). How the denial is shown Needs confirmation.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ /admin/viewSystemUsers: Admin content not shown — landed on /admin/viewSystemUsers; heading "Admin" heading "/ User Management"; ✔ /admin/viewJobTitleList: Admin content not shown — landed on /admin/viewJobTitleList; heading "Admin" heading "/ Job"; ✔ /admin/localization: Admin content not shown — landed on /admin/localization; heading "Admin" heading "/ Configuration"</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-032</span> - ESS session is denied the Admin users and job titles APIs</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Endpoint Name:</b> Access Control: ESS session is denied the Admin users and job titles APIs</div>
+<div class="row"><b>Request:</b> As ESS, GET /admin/users and /admin/job-titles</div>
+<div class="row"><b>Response:</b> </div>
+<div class="row"><b>Expected:</b> Neither request returns 200 with data. Status and message Need confirmation.</div>
+<div class="row"><b>Actual:</b> ✔ /admin/users: denied (not 200 with data) — HTTP 403 {"status":403,"message":"Unauthorized"}; ✔ /admin/job-titles: denied (not 200 with data) — HTTP 403 {"status":403,"message":"Unauthorized"}</div>
+<div class="row tc-status-row"><b>Status:</b> <span class="badge PASS">PASS</span><span class="tc-reqres-anchor"></span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (DS §2.3 permissions). Harness evidence: evidence/m4/run/</div></details>
+<div class="tc-reqres-panel">
+<div class="rr-attempt-label">/admin/users</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre></pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 403</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": 403,
+        "message": "Unauthorized"
+    }
+}</pre></div>
+<div class="rr-attempt-label">/admin/job-titles</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/job-titles</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre></pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 403</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": 403,
+        "message": "Unauthorized"
+    }
+}</pre></div>
+</div>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as R-21 (ESS).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Send each GET from the ESS session.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">Neither request returns 200 with data. Status and message Need confirmation.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ /admin/users: denied (not 200 with data) — HTTP 403 {"status":403,"message":"Unauthorized"}; ✔ /admin/job-titles: denied (not 200 with data) — HTTP 403 {"status":403,"message":"Unauthorized"}</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-033</span> - ESS session can read education levels</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Endpoint Name:</b> Access Control: ESS session can read education levels</div>
+<div class="row"><b>Request:</b> As ESS, GET /admin/educations and /core/data-groups</div>
+<div class="row"><b>Response:</b> </div>
+<div class="row"><b>Expected:</b> educations returns 200 with the education list.
+data-groups shows no create, update or delete permission on Admin data groups (exact shape Needs confirmation).</div>
+<div class="row"><b>Actual:</b> ✔ educations: 200 with the list — HTTP 200, 4 items; ✔ data-groups: no create/update/delete on Admin data groups — HTTP 200</div>
+<div class="row tc-status-row"><b>Status:</b> <span class="badge PASS">PASS</span><span class="tc-reqres-anchor"></span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (DS §2.3: ESS has read access to education). Harness evidence: evidence/m4/run/</div></details>
+<div class="tc-reqres-panel">
+<div class="rr-attempt-label">/admin/educations</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/educations?limit=50</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre></pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 200</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "data": [
+        {
+            "id": 2,
+            "name": "Bachelor's Degree"
+        },
+        {
+            "id": 4,
+            "name": "College Undergraduate"
+        },
+        "__omitted__: 2 more items"
+    ],
+    "meta": {
+        "total": 4
+    },
+    "rels": []
+}</pre></div>
+<div class="rr-note">Large arrays, objects and long opaque tokens are truncated for report length (marked "__omitted__" / "[truncated]"); the full payload was inspected live. Raw supplier payloads are redacted per SPEC.md &sect;7.14.</div>
+<div class="rr-attempt-label">/core/data-groups</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/core/data-groups</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre></pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 200</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "data": {
+        "Marketplace": {
+            "canRead": true,
+            "canCreate": false,
+            "canUpdate": false,
+            "canDelete": false
+        },
+        "buzz_link": {
+            "canRead": true,
+            "canCreate": true,
+            "canUpdate": true,
+            "canDelete": false
+        },
+        "leave_report_my_leave_entitlements_and_usage": {
+            "canRead": true,
+            "canCreate": false,
+            "canUpdate": false,
+            "canDelete": false
+        },
+        "dashboard_leave_widget": {
+            "canRead": true,
+            "canCreate": false,
+            "canUpdate": false,
+            "canDelete": false
+        },
+        "dashboard_time_widget": {
+            "canRead": true,
+            "canCreate": false,
+            "canUpdate": false,
+            "canDelete": false
+        },
+        "dashboard_buzz_widget": {
+            "canRead": true,
+            "canCreate": false,
+            "canUpdate": false,
+            "canDelete": false
+        }
+    },
+    "meta": [],
+    "rels": []
+}</pre></div>
+</div>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as R-21 (ESS).</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>GET /api/v2/admin/educations from the ESS session.</li><li>GET /api/v2/core/data-groups and read the Admin-related permissions.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">educations returns 200 with the education list.
+data-groups shows no create, update or delete permission on Admin data groups (exact shape Needs confirmation).</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ educations: 200 with the list — HTTP 200, 4 items; ✔ data-groups: no create/update/delete on Admin data groups — HTTP 200</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-034</span> - ESS session cannot create a job title through the API</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Endpoint Name:</b> Access Control: ESS session cannot create a job title through the API</div>
+<div class="row"><b>Request:</b> As ESS, POST /admin/job-titles with title QA_AI_1030a_EssWrite</div>
+<div class="row"><b>Response:</b> </div>
+<div class="row"><b>Expected:</b> The POST is denied (status Needs confirmation; not 200). No job title <RUN>_EssWrite exists.</div>
+<div class="row"><b>Actual:</b> ✔ Denied (not 200) — HTTP 403 {"status":403,"message":"Unauthorized"}; ✔ No job title QA_AI_1030a_EssWrite exists</div>
+<div class="row tc-status-row"><b>Status:</b> <span class="badge PASS">PASS</span><span class="tc-reqres-anchor"></span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (DS §2.3: no write access for ESS). Harness evidence: evidence/m4/run/</div></details>
+<div class="tc-reqres-panel">
+<div class="rr-attempt-label">POST as ESS</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/job-titles</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+<div class="rr-h-line">Content-Type: application/json</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "title": "QA_AI_1030a_EssWrite",
+    "description": "QA_AI test record",
+    "specification": null,
+    "note": ""
+}</pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 403</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": 403,
+        "message": "Unauthorized"
+    }
+}</pre></div>
+</div>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">Logged in as R-21 (ESS). The job title create body captured as Admin in TC-ADM-041 is available.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>POST /api/v2/admin/job-titles from the ESS session with the captured body and title &lt;RUN&gt;_EssWrite.</li><li>As Admin, search the Job Titles list for &lt;RUN&gt;_EssWrite.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">The POST is denied (status Needs confirmation; not 200). No job title &lt;RUN&gt;_EssWrite exists.</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ Denied (not 200) — HTTP 403 {"status":403,"message":"Unauthorized"}; ✔ No job title QA_AI_1030a_EssWrite exists</div></div></details></div>
+</details>
+
+<details class="tc PASS">
+<summary class="tc-head"><span><span class="chev"></span><span class="mono">TC-ADM-035</span> - Supervisor still has no Admin access, and only read access to three Admin APIs</span><span class="badge PASS">PASS</span></summary>
+<div class="row"><b>Endpoint Name:</b> Access Control: Supervisor still has no Admin access, and only read access to three Admin APIs</div>
+<div class="row"><b>Request:</b> Created employee QA_AI_1030a Subordinate (empNumber 275); Set R-20 as the Direct supervisor of R-23 (Report-to); Logged in again as R-21 (now a Supervisor) and checked the menu and APIs; Cleanup: deleted R-23 in PIM</div>
+<div class="row"><b>Response:</b> </div>
+<div class="row"><b>Expected:</b> No "Admin" entry in the side panel.
+The three permitted endpoints return 200 with data.
+/admin/users is denied (status Needs confirmation).</div>
+<div class="row"><b>Actual:</b> ✔ Report-to saved (R-20 supervises R-23) — 1 supervisor(s); ✔ Supervisor still has no "Admin" in the side panel — PIM, Leave, Time, My Info, Performance, Dashboard, Directory, Claim, Buzz; ✔ /admin/job-titles: 200 with data — HTTP 200; ✔ /admin/employment-statuses: 200 with data — HTTP 200; ✔ /admin/subunits: 200 with data — HTTP 200; ✔ /admin/users: denied — HTTP 403</div>
+<div class="row tc-status-row"><b>Status:</b> <span class="badge PASS">PASS</span><span class="tc-reqres-anchor"></span></div>
+<details class="evidence"><summary>Evidence</summary><div class="ev-body">Source (DS §2.2, §2.3; DEP-33). Harness evidence: evidence/m4/run/</div></details>
+<div class="tc-reqres-panel">
+<div class="rr-attempt-label">/admin/job-titles</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/job-titles</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre></pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 200</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "data": [
+        {
+            "id": 34,
+            "title": ".test Job Title 42626",
+            "description": null,
+            "note": null,
+            "jobSpecification": {
+                "id": null,
+                "filename": null,
+                "fileType": null,
+                "fileSize": null
+            }
+        },
+        {
+            "id": 22,
+            "title": "Account Assistant",
+            "description": "",
+            "note": "",
+            "jobSpecification": {
+                "id": null,
+                "filename": null,
+                "fileType": null,
+                "fileSize": null
+            }
+        },
+        "__omitted__: 30 more items"
+    ],
+    "meta": {
+        "total": 32
+    },
+    "rels": []
+}</pre></div>
+<div class="rr-note">Large arrays, objects and long opaque tokens are truncated for report length (marked "__omitted__" / "[truncated]"); the full payload was inspected live. Raw supplier payloads are redacted per SPEC.md &sect;7.14.</div>
+<div class="rr-attempt-label">/admin/employment-statuses</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/employment-statuses</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre></pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 200</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "data": [
+        {
+            "id": 1,
+            "name": "Freelance"
+        },
+        {
+            "id": 2,
+            "name": "Full-Time Contract"
+        },
+        "__omitted__: 4 more items"
+    ],
+    "meta": {
+        "total": 6
+    },
+    "rels": []
+}</pre></div>
+<div class="rr-note">Large arrays, objects and long opaque tokens are truncated for report length (marked "__omitted__" / "[truncated]"); the full payload was inspected live. Raw supplier payloads are redacted per SPEC.md &sect;7.14.</div>
+<div class="rr-attempt-label">/admin/subunits</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/subunits</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre></pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 200</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "data": [
+        {
+            "id": 1,
+            "name": "OrangeHRM",
+            "unitId": "",
+            "description": "",
+            "level": 0,
+            "left": 1,
+            "right": 32
+        },
+        {
+            "id": 2,
+            "name": "Administration",
+            "unitId": "100",
+            "description": "IVS",
+            "level": 1,
+            "left": 2,
+            "right": 3
+        },
+        "__omitted__: 14 more items"
+    ],
+    "meta": [],
+    "rels": []
+}</pre></div>
+<div class="rr-note">Large arrays, objects and long opaque tokens are truncated for report length (marked "__omitted__" / "[truncated]"); the full payload was inspected live. Raw supplier payloads are redacted per SPEC.md &sect;7.14.</div>
+<div class="rr-attempt-label">/admin/users</div>
+<div class="rr-title">Request</div>
+<div class="rr-line">POST to https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users</div>
+<div class="rr-label">HEADERS</div>
+<div class="rr-box rr-headers-box">
+<div class="rr-h-line">Accept: application/json</div>
+<div class="rr-h-line">Cookie: [REDACTED]</div>
+</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre></pre></div>
+<div class="rr-title" style="margin-top:18px;">Response</div>
+<div class="rr-line">Status code 403</div>
+<div class="rr-label">BODY</div>
+<div class="rr-box rr-body-box"><pre>{
+    "error": {
+        "status": 403,
+        "message": "Unauthorized"
+    }
+}</pre></div>
+</div>
+<div class="view-tc-wrap"><details class="view-tc"><summary>View Test Case</summary><div class="view-tc-body"><div class="vtc-h">Preconditions</div><div class="vtc-p">R-23 (our second employee) reports to R-20 (Report-to, Direct), so R-21 is computed as a Supervisor. Logged in as R-21.</div><div class="vtc-h">Steps</div><ol class="vtc-steps"><li>Read the side panel.</li><li>GET the three permitted endpoints.</li><li>GET /api/v2/admin/users.</li></ol><div class="vtc-h">Expected Result</div><div class="vtc-p">No "Admin" entry in the side panel.
+The three permitted endpoints return 200 with data.
+/admin/users is denied (status Needs confirmation).</div><div class="vtc-h">Actual Result</div><div class="vtc-p">✔ Report-to saved (R-20 supervises R-23) — 1 supervisor(s); ✔ Supervisor still has no "Admin" in the side panel — PIM, Leave, Time, My Info, Performance, Dashboard, Directory, Claim, Buzz; ✔ /admin/job-titles: 200 with data — HTTP 200; ✔ /admin/employment-statuses: 200 with data — HTTP 200; ✔ /admin/subunits: 200 with data — HTTP 200; ✔ /admin/users: denied — HTTP 403</div></div></details></div>
+</details>
+
+</div>
+</details>
+
+</details>
+
+<details class="section-collapse" open>
+<summary class="section-summary-flex">Findings<span class="section-count-badges"><span class="section-count-badge"><span class="scb-val serious">0</span><span class="scb-lbl">Defects</span></span><span class="section-count-badge"><span class="scb-val accent">0</span><span class="scb-lbl">Unknown-resolution</span></span></span></summary>
+<p class="empty">No findings logged for this run.</p>
+</details>
+
+<details class="section-collapse" open>
+<summary class="section-summary-flex">Proposed SPEC.md updates<span class="section-count-badge"><span class="scb-val">0</span><span class="scb-lbl">Proposed Updates</span></span></summary>
+<div style="font-size:13px; color:var(--ink-2);">
+<p class="empty">No SPEC.md updates proposed this run.</p>
+</div>
+</details>
+
+</div>
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('details.tc'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('details.section-collapse'));
+  var categories = Array.prototype.slice.call(document.querySelectorAll('details.tc-category'));
+  var search = document.getElementById('tcSearch');
+  var statusSel = document.getElementById('tcStatusFilter');
+  var categorySel = document.getElementById('tcCategoryFilter');
+  var countEl = document.getElementById('tcCount');
+  var noResultsEl = document.getElementById('tcNoResults');
+  var resetBtn = document.getElementById('tcResetFilters');
+  var expandBtn = document.getElementById('tcExpandAll');
+  var collapseBtn = document.getElementById('tcCollapseAll');
+
+  function applyFilter(){
+    var q = search.value.trim().toLowerCase();
+    var status = statusSel.value;
+    var category = categorySel.value;
+    var visible = 0;
+    cards.forEach(function(card){
+      var matchesStatus = !status || card.classList.contains(status);
+      var matchesText = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var matchesCategory = !category || card.closest('details.tc-category').getAttribute('data-cat') === category;
+      var show = matchesStatus && matchesText && matchesCategory;
+      card.classList.toggle('js-hidden', !show);
+      if (show) visible++;
+      if (show && q) card.open = true;
+    });
+    categories.forEach(function(cat){
+      var anyVisible = cat.querySelector('details.tc:not(.js-hidden)');
+      var matchesCategory = !category || cat.getAttribute('data-cat') === category;
+      cat.classList.toggle('cat-empty', !anyVisible || !matchesCategory);
+      if (anyVisible && matchesCategory && (q || status || category)) cat.open = true;
+    });
+    countEl.textContent = visible + ' / ' + cards.length + ' shown';
+    noResultsEl.classList.toggle('js-hidden', visible !== 0);
+  }
+
+  search.addEventListener('input', applyFilter);
+  statusSel.addEventListener('change', applyFilter);
+  categorySel.addEventListener('change', applyFilter);
+  resetBtn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    search.value = '';
+    statusSel.value = '';
+    categorySel.value = '';
+    applyFilter();
+  });
+  expandBtn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    cards.forEach(function(c){ c.open = true; });
+    sections.forEach(function(s){ s.open = true; });
+    categories.forEach(function(c){ c.open = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('details.tc details'), function(d){ d.open = true; });
+  });
+  collapseBtn.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    cards.forEach(function(c){ c.open = false; });
+    sections.forEach(function(s){ s.open = false; });
+    categories.forEach(function(c){ c.open = false; });
+    Array.prototype.forEach.call(document.querySelectorAll('details.tc details'), function(d){ d.open = false; });
+  });
+
+  categories.forEach(function(cat){
+    var catCards = Array.prototype.slice.call(cat.querySelectorAll('details.tc'));
+    var catExpandBtn = cat.querySelector('.tc-cat-expand');
+    var catCollapseBtn = cat.querySelector('.tc-cat-collapse');
+    catExpandBtn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      catCards.forEach(function(c){ c.open = true; });
+    });
+    catCollapseBtn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      catCards.forEach(function(c){ c.open = false; });
+    });
+  });
+
+  applyFilter();
+
+  Array.prototype.slice.call(document.querySelectorAll('.hop')).forEach(function(hop){
+    if (hop.classList.contains('ui-step')) return;
+    var panel = hop.querySelector('.hop-reqres-panel');
+    var endpointSpan = hop.querySelector('.hop-endpoint');
+    var toggle = document.createElement('a');
+    toggle.href = '#';
+    toggle.className = 'hop-reqres-toggle';
+    toggle.textContent = 'View req & response';
+
+    if (panel) {
+      panel.classList.add('js-hidden');
+      toggle.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        var hidden = panel.classList.toggle('js-hidden');
+        toggle.textContent = hidden ? 'View req & response' : 'Hide req & response';
+      });
+      endpointSpan.parentNode.insertBefore(toggle, endpointSpan.nextSibling);
+      return;
+    }
+
+    var hds = Array.prototype.slice.call(hop.querySelectorAll('.hd'));
+    var reqEl = hds[0];
+    var resEl = hds[1];
+    if (!reqEl || !resEl) return;
+    reqEl.classList.add('hop-reqres', 'js-hidden');
+    resEl.classList.add('hop-reqres', 'js-hidden');
+    toggle.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var hidden = reqEl.classList.toggle('js-hidden');
+      resEl.classList.toggle('js-hidden', hidden);
+      toggle.textContent = hidden ? 'View req & response' : 'Hide req & response';
+    });
+    endpointSpan.parentNode.insertBefore(toggle, endpointSpan.nextSibling);
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('.tc-reqres-anchor')).forEach(function(anchor){
+    var card = anchor.closest('details.tc');
+    var panel = card ? card.querySelector(':scope > .tc-reqres-panel') : null;
+    if (!panel) return;
+    panel.classList.add('js-hidden');
+    var toggle = document.createElement('a');
+    toggle.href = '#';
+    toggle.className = 'hop-reqres-toggle tc-reqres-toggle';
+    toggle.textContent = 'View req & response';
+    toggle.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var hidden = panel.classList.toggle('js-hidden');
+      toggle.textContent = hidden ? 'View req & response' : 'Hide req & response';
+    });
+    anchor.parentNode.insertBefore(toggle, anchor.nextSibling);
+  });
+})();
+</script>
+</body></html>

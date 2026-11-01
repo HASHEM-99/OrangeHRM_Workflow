@@ -1,0 +1,20 @@
+{
+  "_source": "evidence/m2/api-probes/unauthenticated-gets.txt, 2026-10-29",
+  "_auth": "none",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "error": {
+        "status": 401,
+        "message": "Session expired"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+TC-NAV-002 rerun 20261101T091932Z (IntelliJ, executedInIntelliJ: true): status passed, retry 0, 0 errors, 7952 ms.
+Step list from the run's Playwright HTML report (playwright-report/20261101T091932Z, git-ignored), fixtures/hooks omitted.
+Per menu: Click = open tab; toBeVisible = first item; Evaluate = read items; Click = close action (Shell.ts:30, breadcrumb, EXP-025); toHaveCount = .oxd-dropdown-menu count 0; then the menu-named step = toEqual against the expected list.
+Pre-run check 09:19Z: chunk-vendors.js 2.8 s, app.js 1.3 s, login page 0.37 s (EXP-028 condition cleared).
+
+Wait for event "response"
+Navigate
+Expect "toBeVisible"
+Expect "toBeVisible"
+Click
+Expect "toBeVisible"
+Evaluate
+Click
+Expect "toHaveCount"
+User Management
+Click
+Expect "toBeVisible"
+Evaluate
+Click
+Expect "toHaveCount"
+Job
+Click
+Expect "toBeVisible"
+Evaluate
+Click
+Expect "toHaveCount"
+Organization
+Click
+Expect "toBeVisible"
+Evaluate
+Click
+Expect "toHaveCount"
+Qualifications
+Click
+Expect "toBeVisible"
+Evaluate
+Click
+Expect "toHaveCount"
+Configuration
+Expect "toBeVisible"
+Expect "toBeVisible"
+    Screenshot

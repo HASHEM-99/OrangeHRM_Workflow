@@ -1,0 +1,170 @@
+{
+  "plan": "C:/Users/<user>/AppData/Local/Temp/claude/c--Hashem-1--Software-Testing-Orange-HRM/1bd554af-7b33-4110-91a2-f4e354176f51/scratchpad/probe-cur.json",
+  "outDir": "evidence/m4/probe-currency",
+  "startedAt": "2026-10-30T00:58:01.278Z",
+  "durationMs": 126382,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_navigate",
+      "name": "pay-grades-navigate",
+      "error": false,
+      "file": "08-pay-grades-navigate.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_wait_for",
+      "name": "pay-grades-wait",
+      "error": false,
+      "file": "09-pay-grades-wait.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_wait_for",
+      "name": "pay-grades-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 11,
+      "tool": "browser_snapshot",
+      "name": "pay-grades-snapshot",
+      "error": false,
+      "file": "11-pay-grades-snapshot.md"
+    },
+    {
+      "step": 12,
+      "tool": "browser_network_requests",
+      "name": "pay-grades-network",
+      "error": false,
+      "file": "12-pay-grades-network.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_network_request",
+      "name": "pay-grades-body-admin_pay_grades",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 14,
+      "tool": "browser_click",
+      "name": "edit-first",
+      "error": false,
+      "file": "14-edit-first.md"
+    },
+    {
+      "step": 15,
+      "tool": "browser_wait_for",
+      "name": "wait-edit",
+      "error": false,
+      "file": "15-wait-edit.md"
+    },
+    {
+      "step": 16,
+      "tool": "browser_wait_for",
+      "name": "settle",
+      "error": false,
+      "file": "16-settle.md"
+    },
+    {
+      "step": 17,
+      "tool": "browser_click",
+      "name": "currency-add",
+      "error": false,
+      "file": "17-currency-add.md"
+    },
+    {
+      "step": 18,
+      "tool": "browser_wait_for",
+      "name": "settle2",
+      "error": false,
+      "file": "18-settle2.md"
+    },
+    {
+      "step": 19,
+      "tool": "browser_snapshot",
+      "name": "currency-form",
+      "error": false,
+      "file": "19-currency-form.md"
+    },
+    {
+      "step": 20,
+      "tool": "browser_click",
+      "name": "currency-open",
+      "error": false,
+      "file": "20-currency-open.md"
+    },
+    {
+      "step": 21,
+      "tool": "browser_wait_for",
+      "name": "settle3",
+      "error": false,
+      "file": "21-settle3.md"
+    },
+    {
+      "step": 22,
+      "tool": "browser_snapshot",
+      "name": "currency-options",
+      "error": false,
+      "file": "22-currency-options.md"
+    },
+    {
+      "step": 23,
+      "tool": "browser_press_key",
+      "name": "close",
+      "error": false,
+      "file": "23-close.md"
+    }
+  ]
+}

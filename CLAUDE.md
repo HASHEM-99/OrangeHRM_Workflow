@@ -3,7 +3,8 @@
 An AI-assisted QA workflow for the OrangeHRM open-source demo, covering requirements, exploration, test design, manual execution, Playwright automation with healing, and final reporting. It is delivered in milestones, and each one is gated by human review.
 
 - **Application under test (AUT):** https://opensource-demo.orangehrmlive.com/ (a shared public demo)
-- **API URL from the brief:** https://api.orangehrm.com/. This is **not yet verified**; see `docs/tooling-and-mcp-setup.md` §6.
+- **API under test:** `https://opensource-demo.orangehrmlive.com/web/index.php/api/v2` with session-cookie auth (D-021, verified in M2). The URL from the brief, `https://api.orangehrm.com/`, documents the commercial API and is **not suitable** (`docs/api-endpoint-inventory.md` §1.3).
+- **Scope:** **Admin module only** (D-019). Other modules are explored only for their dependency on Admin.
 - **Role:** Claude acts as a Senior QC Engineer. The user is the reviewer and makes the final decisions.
 
 ## Start of every session
@@ -33,7 +34,7 @@ An AI-assisted QA workflow for the OrangeHRM open-source demo, covering requirem
 - **Label the epistemic status** of every claim: `Confirmed` (observed, with evidence), `Documented` (from official docs, with a link), `Assumption`, or `Needs confirmation`.
 - **Statuses must reflect execution.** Only report `Passed`, `Failed`, `Blocked`, or `Not Executed` when they're backed by evidence. A test is never marked Passed without being run.
 - **A failure is not a defect until it's investigated.** Rule out test data, environment, and wrong expectations first.
-- **Don't weaken assertions** or change expected results just to make a test pass. Healing must follow `docs/healing-process.md` (M5).
+- **Don't weaken assertions** or change expected results just to make a test pass. Healing must follow `docs/healing-process.md` and the `qa-automation-healing` skill (M5).
 - **Keep traceability:** Requirement ID → Test Case ID → Execution result → Defect ID → Automation spec. IDs are stable once published; deprecate them, never reuse them.
 - **Self-review** each deliverable for gaps, duplicates, unsupported assumptions, and missing coverage before presenting it.
 
@@ -65,16 +66,18 @@ An AI-assisted QA workflow for the OrangeHRM open-source demo, covering requirem
 | `.mcp.json` | Project MCP servers (Playwright, Postman); contains no secrets |
 | `.claude/settings.json` | Project permissions (denies reading or editing `.env`) |
 | `.claude/skills/<name>/SKILL.md` | One reusable skill per workflow stage |
-| `docs/` | Plan, PRD, findings, standards, traceability, defects, and summaries |
-| `docs/logs/` | Review, decision, and experiment logs |
+| `docs/` | Plan, PRD, findings, standards, traceability, defects, and summaries. **Index: `docs/README.md`** |
+| `docs/logs/` | Review, decision, session and experiment logs. Experiments EXP-001 to EXP-011 are in `docs/logs/experiment-log.md`; M5 healing experiments (EXP-012 onward, same numbering) are in `docs/healing-experiments.md`, which `scripts/m5/` reads |
+| `docs/archive/` | Superseded versions of plans, checklists and skills, kept for the record |
+| `docs/healing-patches/` | Healing changes as reviewable diff/patch files |
 | `docs/templates/` | Templates, such as the skill template |
 | `prompts/` | Saved prompts used for each milestone |
-| `scripts/` | Utility scripts: MCP verification, `mcp-run.mjs` (plan runner), snapshot summariser, RTM builder; `scripts/plans/` holds exploration plans |
-| `evidence/mN/` | Curated, sanitized evidence per milestone (`evidence/playwright-mcp/` is raw and git-ignored) |
+| `scripts/` | Utility scripts. **Index: `scripts/README.md`**. M0–M3 utilities at the top level (MCP verification, `mcp-run.mjs` plan runner, snapshot summariser, RTM and test-case builders); `scripts/plans/` holds exploration plans; `scripts/m3/test-cases-source.mjs` is the test-case catalogue (data); `scripts/m4/` the M4 harness and report wrapper; `scripts/m5/` the M5 report pipeline |
+| `evidence/mN/` | Curated, sanitized evidence per milestone (`evidence/playwright-mcp/` is raw and git-ignored); M5 healing evidence in `evidence/m5/healing/` |
 | `api/` | Postman collections and environments (no secrets), plus sanitized API examples |
-| `test-data/` | Test case CSV and test data |
-| `reports/` | HTML/CSV/XLSX reports |
-| `tests/` | Playwright + TypeScript automation (created in M5) |
+| `test-data/` | Test case CSV (M3 deliverable) and its generated JSON. The automation's own data definitions are in `tests/data/` |
+| `reports/` | Top-level deliverables (`automation-execution.html`, `automation-results.csv`, `manual-execution-results.csv`) plus one folder per run in `reports/m4/` and `reports/m5/<runId>/` (earlier renderings kept in `_superseded/`) |
+| `tests/` | Playwright + TypeScript automation (M5): `specs/readonly/`, `specs/data/` (numbered, run in order), `setup/`, `pages/`, `fixtures/`, `support/`, `data/`. `tests/.auth/` holds the saved Admin session (git-ignored) |
 
 ## Conventions
 
@@ -108,10 +111,12 @@ An AI-assisted QA workflow for the OrangeHRM open-source demo, covering requirem
 |---|---|---|
 | M0 | `qa-project-setup` | Created |
 | M1 | `qa-app-exploration`, `qa-prd-generation` | Created |
-| M2 | `qa-deep-exploration` | Planned |
-| M3 | `qa-test-design-review` | Planned |
-| M4 | `qa-manual-execution` | Planned |
-| M5 | `qa-automation-healing` | Planned |
+| M2 | `qa-deep-exploration` | Created |
+| M3 | `qa-test-design-review` (uses the generic `qa-test-design-standard`) | Created |
+| M4 | `qa-manual-execution` + vendored `generate-qa-report` (D-039) | Created |
+| M5 | `qa-playwright-automation` (selection, UI automation, execution, failure handoff, reporting) and `qa-automation-healing` (failure investigation, fixing, healing log) (D-050) | Created |
 | M6 | `qa-final-reporting` | Planned |
+
+**`generate-qa-report` is used only through the project's wrapper scripts:** `scripts/m4/render-report.mjs` (M4) and `scripts/m5/build-report.mjs` (M5). **Never invoke the skill directly.** It is vendored unchanged (D-039), and its own description refers to another project's paths (`NDC_Integration/Artifacts/Logs/`) and to an `execute-test-cases` skill that this project doesn't have. The wrappers supply the project's paths, redaction and metadata corrections (D-042).
 
 New skills follow `docs/templates/skill-template.md`: purpose, inputs, outputs, instructions, and a quality checklist.

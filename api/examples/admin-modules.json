@@ -1,0 +1,31 @@
+{
+  "_source": "evidence/m2/04-api-gets (probe modules), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/modules",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "admin": true,
+        "pim": true,
+        "leave": true,
+        "time": true,
+        "recruitment": true,
+        "performance": true,
+        "maintenance": true,
+        "mobile": true,
+        "directory": true,
+        "claim": true,
+        "buzz": true
+      },
+      "meta": [],
+      "rels": []
+    }
+  }
+}

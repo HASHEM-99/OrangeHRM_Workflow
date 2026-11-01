@@ -1,0 +1,2921 @@
+[
+ {
+  "macro": "login"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-username-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-username-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "user-username-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "user-username-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-username-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-username-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-username-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-username-4chars-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-username-4chars-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "text": "abcd"
+  },
+  "name": "user-username-4chars-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-username-4chars-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-username-4chars-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-username-4chars-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-username-5chars-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-username-5chars-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "text": "qaaib"
+  },
+  "name": "user-username-5chars-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-username-5chars-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-username-5chars-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-username-5chars-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-username-40chars-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-username-40chars-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "text": "qaaibbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "name": "user-username-40chars-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-username-40chars-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-username-40chars-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-username-40chars-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-username-41chars-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-username-41chars-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "text": "qaaibbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "name": "user-username-41chars-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-username-41chars-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-username-41chars-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-username-41chars-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-username-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-username-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Username\\\\*?$\")) input",
+   "text": "Admin"
+  },
+  "name": "user-username-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-username-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 4
+  },
+  "name": "user-username-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-username-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-password-short-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-password-short-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": "input[type=\"password\"] >> nth=0",
+   "target": "input[type=\"password\"] >> nth=0",
+   "text": "abc"
+  },
+  "name": "user-password-short-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-password-short-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-password-short-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-password-short-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-password-lower8-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-password-lower8-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": "input[type=\"password\"] >> nth=0",
+   "target": "input[type=\"password\"] >> nth=0",
+   "text": "abcdefgh"
+  },
+  "name": "user-password-lower8-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-password-lower8-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-password-lower8-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-password-lower8-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-password-nospecial-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-password-nospecial-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": "input[type=\"password\"] >> nth=0",
+   "target": "input[type=\"password\"] >> nth=0",
+   "text": "Abcdefg1"
+  },
+  "name": "user-password-nospecial-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-password-nospecial-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-password-nospecial-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-password-nospecial-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-password-space-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-password-space-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": "input[type=\"password\"] >> nth=0",
+   "target": "input[type=\"password\"] >> nth=0",
+   "text": "Abc def1!x"
+  },
+  "name": "user-password-space-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-password-space-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-password-space-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-password-space-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-password-65chars-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-password-65chars-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": "input[type=\"password\"] >> nth=0",
+   "target": "input[type=\"password\"] >> nth=0",
+   "text": "Aa1!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "name": "user-password-65chars-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-password-65chars-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-password-65chars-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-password-65chars-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-password-mismatch-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-password-mismatch-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": "input[type=\"password\"] >> nth=0",
+   "target": "input[type=\"password\"] >> nth=0",
+   "text": "Qa_Ai_Strong#2026"
+  },
+  "name": "user-password-mismatch-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": "input[type=\"password\"] >> nth=1",
+   "target": "input[type=\"password\"] >> nth=1",
+   "text": "Qa_Ai_Strong#2027"
+  },
+  "name": "user-password-mismatch-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-password-mismatch-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "user-password-mismatch-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-password-mismatch-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSystemUser"
+  },
+  "name": "user-employee-nomatch-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add User",
+   "time": 30
+  },
+  "name": "user-employee-nomatch-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-autocomplete-text-input input",
+   "target": ".oxd-autocomplete-text-input input",
+   "text": "zzqqxxnomatch"
+  },
+  "name": "user-employee-nomatch-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "user-employee-nomatch-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 4
+  },
+  "name": "user-employee-nomatch-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "user-employee-nomatch-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle"
+  },
+  "name": "jobtitle-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Title",
+   "time": 30
+  },
+  "name": "jobtitle-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Job Title\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Job Title\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "jobtitle-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Job Title\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Job Title\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "jobtitle-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobtitle-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "jobtitle-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobtitle-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle"
+  },
+  "name": "jobtitle-101chars-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Title",
+   "time": 30
+  },
+  "name": "jobtitle-101chars-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Job Title\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Job Title\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "jobtitle-101chars-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobtitle-101chars-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "jobtitle-101chars-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobtitle-101chars-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle"
+  },
+  "name": "jobtitle-desc-401chars-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Title",
+   "time": 30
+  },
+  "name": "jobtitle-desc-401chars-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Job Description\\\\*?$\")) textarea",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Job Description\\\\*?$\")) textarea",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "jobtitle-desc-401chars-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobtitle-desc-401chars-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "jobtitle-desc-401chars-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobtitle-desc-401chars-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle"
+  },
+  "name": "jobtitle-note-401chars-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Title",
+   "time": 30
+  },
+  "name": "jobtitle-note-401chars-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Note\\\\*?$\")) textarea",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Note\\\\*?$\")) textarea",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "jobtitle-note-401chars-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobtitle-note-401chars-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "jobtitle-note-401chars-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobtitle-note-401chars-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle"
+  },
+  "name": "jobtitle-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Title",
+   "time": 30
+  },
+  "name": "jobtitle-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Job Title\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Job Title\\\\*?$\")) input",
+   "text": "Account Assistant"
+  },
+  "name": "jobtitle-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobtitle-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "jobtitle-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobtitle-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/payGrade"
+  },
+  "name": "paygrade-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Pay Grade",
+   "time": 30
+  },
+  "name": "paygrade-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "paygrade-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "paygrade-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "paygrade-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "paygrade-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "paygrade-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/payGrade"
+  },
+  "name": "paygrade-over-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Pay Grade",
+   "time": 30
+  },
+  "name": "paygrade-over-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "paygrade-over-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "paygrade-over-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "paygrade-over-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "paygrade-over-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/payGrade"
+  },
+  "name": "paygrade-at-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Pay Grade",
+   "time": 30
+  },
+  "name": "paygrade-at-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "paygrade-at-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "paygrade-at-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "paygrade-at-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "paygrade-at-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEmploymentStatus"
+  },
+  "name": "empstatus-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Employment Status",
+   "time": 30
+  },
+  "name": "empstatus-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "empstatus-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "empstatus-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "empstatus-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "empstatus-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "empstatus-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEmploymentStatus"
+  },
+  "name": "empstatus-over-50-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Employment Status",
+   "time": 30
+  },
+  "name": "empstatus-over-50-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "empstatus-over-50-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "empstatus-over-50-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "empstatus-over-50-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "empstatus-over-50-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEmploymentStatus"
+  },
+  "name": "empstatus-at-50-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Employment Status",
+   "time": 30
+  },
+  "name": "empstatus-at-50-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "empstatus-at-50-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "empstatus-at-50-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "empstatus-at-50-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "empstatus-at-50-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEmploymentStatus"
+  },
+  "name": "empstatus-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Employment Status",
+   "time": 30
+  },
+  "name": "empstatus-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "Freelance"
+  },
+  "name": "empstatus-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "empstatus-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "empstatus-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "empstatus-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobCategory"
+  },
+  "name": "jobcategory-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Category",
+   "time": 30
+  },
+  "name": "jobcategory-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "jobcategory-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "jobcategory-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobcategory-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "jobcategory-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobcategory-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobCategory"
+  },
+  "name": "jobcategory-over-50-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Category",
+   "time": 30
+  },
+  "name": "jobcategory-over-50-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "jobcategory-over-50-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobcategory-over-50-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "jobcategory-over-50-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobcategory-over-50-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobCategory"
+  },
+  "name": "jobcategory-at-50-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Category",
+   "time": 30
+  },
+  "name": "jobcategory-at-50-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "jobcategory-at-50-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobcategory-at-50-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "jobcategory-at-50-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobcategory-at-50-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobCategory"
+  },
+  "name": "jobcategory-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Job Category",
+   "time": 30
+  },
+  "name": "jobcategory-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "Craft Workers"
+  },
+  "name": "jobcategory-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "jobcategory-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "jobcategory-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "jobcategory-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveWorkShifts"
+  },
+  "name": "workshift-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Work Shift",
+   "time": 30
+  },
+  "name": "workshift-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "workshift-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "workshift-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "workshift-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "workshift-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "workshift-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveWorkShifts"
+  },
+  "name": "workshift-over-50-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Work Shift",
+   "time": 30
+  },
+  "name": "workshift-over-50-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "workshift-over-50-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "workshift-over-50-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "workshift-over-50-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "workshift-over-50-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveWorkShifts"
+  },
+  "name": "workshift-at-50-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Work Shift",
+   "time": 30
+  },
+  "name": "workshift-at-50-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "workshift-at-50-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "workshift-at-50-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "workshift-at-50-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "workshift-at-50-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveWorkShifts"
+  },
+  "name": "workshift-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Work Shift",
+   "time": 30
+  },
+  "name": "workshift-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Shift Name\\\\*?$\")) input",
+   "text": "General"
+  },
+  "name": "workshift-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "workshift-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "workshift-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "workshift-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills"
+  },
+  "name": "skill-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Skill",
+   "time": 30
+  },
+  "name": "skill-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "skill-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "skill-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "skill-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "skill-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "skill-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills"
+  },
+  "name": "skill-over-120-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Skill",
+   "time": 30
+  },
+  "name": "skill-over-120-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "skill-over-120-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "skill-over-120-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "skill-over-120-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "skill-over-120-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills"
+  },
+  "name": "skill-at-120-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Skill",
+   "time": 30
+  },
+  "name": "skill-at-120-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "skill-at-120-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "skill-at-120-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "skill-at-120-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "skill-at-120-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills"
+  },
+  "name": "skill-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Skill",
+   "time": 30
+  },
+  "name": "skill-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "Content Creation"
+  },
+  "name": "skill-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "skill-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "skill-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "skill-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEducation"
+  },
+  "name": "education-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Education",
+   "time": 30
+  },
+  "name": "education-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "education-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "education-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "education-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "education-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "education-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEducation"
+  },
+  "name": "education-over-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Education",
+   "time": 30
+  },
+  "name": "education-over-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "education-over-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "education-over-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "education-over-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "education-over-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEducation"
+  },
+  "name": "education-at-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Education",
+   "time": 30
+  },
+  "name": "education-at-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "education-at-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "education-at-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "education-at-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "education-at-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEducation"
+  },
+  "name": "education-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Education",
+   "time": 30
+  },
+  "name": "education-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Level\\\\*?$\")) input",
+   "text": "Bachelor's Degree"
+  },
+  "name": "education-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "education-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "education-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "education-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLicenses"
+  },
+  "name": "license-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add License",
+   "time": 30
+  },
+  "name": "license-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "license-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "license-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "license-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "license-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "license-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLicenses"
+  },
+  "name": "license-over-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add License",
+   "time": 30
+  },
+  "name": "license-over-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "license-over-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "license-over-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "license-over-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "license-over-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLicenses"
+  },
+  "name": "license-at-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add License",
+   "time": 30
+  },
+  "name": "license-at-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "license-at-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "license-at-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "license-at-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "license-at-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLanguages"
+  },
+  "name": "language-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Language",
+   "time": 30
+  },
+  "name": "language-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "language-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "language-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "language-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "language-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "language-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLanguages"
+  },
+  "name": "language-over-120-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Language",
+   "time": 30
+  },
+  "name": "language-over-120-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "language-over-120-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "language-over-120-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "language-over-120-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "language-over-120-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLanguages"
+  },
+  "name": "language-at-120-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Language",
+   "time": 30
+  },
+  "name": "language-at-120-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "language-at-120-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "language-at-120-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "language-at-120-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "language-at-120-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLanguages"
+  },
+  "name": "language-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Language",
+   "time": 30
+  },
+  "name": "language-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "Arabic"
+  },
+  "name": "language-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "language-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "language-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "language-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveMemberships"
+  },
+  "name": "membership-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Membership",
+   "time": 30
+  },
+  "name": "membership-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "membership-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "membership-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "membership-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "membership-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "membership-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveMemberships"
+  },
+  "name": "membership-over-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Membership",
+   "time": 30
+  },
+  "name": "membership-over-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "membership-over-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "membership-over-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "membership-over-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "membership-over-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveMemberships"
+  },
+  "name": "membership-at-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Membership",
+   "time": 30
+  },
+  "name": "membership-at-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "membership-at-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "membership-at-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "membership-at-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "membership-at-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveMemberships"
+  },
+  "name": "membership-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Membership",
+   "time": 30
+  },
+  "name": "membership-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "ACCA"
+  },
+  "name": "membership-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "membership-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "membership-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "membership-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveNationality"
+  },
+  "name": "nationality-required-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Nationality",
+   "time": 30
+  },
+  "name": "nationality-required-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "x"
+  },
+  "name": "nationality-required-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": ""
+  },
+  "name": "nationality-required-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "nationality-required-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "nationality-required-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "nationality-required-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveNationality"
+  },
+  "name": "nationality-over-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Nationality",
+   "time": 30
+  },
+  "name": "nationality-over-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "nationality-over-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "nationality-over-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "nationality-over-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "nationality-over-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveNationality"
+  },
+  "name": "nationality-at-100-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Nationality",
+   "time": 30
+  },
+  "name": "nationality-at-100-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "nationality-at-100-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "nationality-at-100-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "nationality-at-100-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "nationality-at-100-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveNationality"
+  },
+  "name": "nationality-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Nationality",
+   "time": 30
+  },
+  "name": "nationality-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "Afghan"
+  },
+  "name": "nationality-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "nationality-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "nationality-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "nationality-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveWorkShifts"
+  },
+  "name": "workshift-end-before-start-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Work Shift",
+   "time": 30
+  },
+  "name": "workshift-end-before-start-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^From\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^From\\\\*?$\")) input",
+   "text": "05:00 PM"
+  },
+  "name": "workshift-end-before-start-type"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^To\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^To\\\\*?$\")) input",
+   "text": "09:00 AM"
+  },
+  "name": "workshift-end-before-start-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "workshift-end-before-start-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "workshift-end-before-start-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "workshift-end-before-start-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLocation"
+  },
+  "name": "location-name-101-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Location",
+   "time": 30
+  },
+  "name": "location-name-101-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "location-name-101-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "location-name-101-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "location-name-101-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "location-name-101-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLocation"
+  },
+  "name": "location-zip-31-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Location",
+   "time": 30
+  },
+  "name": "location-zip-31-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Zip/Postal Code\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Zip/Postal Code\\\\*?$\")) input",
+   "text": "1111111111111111111111111111111"
+  },
+  "name": "location-zip-31-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "location-zip-31-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "location-zip-31-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "location-zip-31-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLocation"
+  },
+  "name": "location-phone-letters-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Location",
+   "time": 30
+  },
+  "name": "location-phone-letters-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Phone\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Phone\\\\*?$\")) input",
+   "text": "abc-phone"
+  },
+  "name": "location-phone-letters-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "location-phone-letters-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "location-phone-letters-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "location-phone-letters-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveLocation"
+  },
+  "name": "location-name-existing-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Location",
+   "time": 30
+  },
+  "name": "location-name-existing-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Name\\\\*?$\")) input",
+   "text": "Canadian Regional HQ"
+  },
+  "name": "location-name-existing-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "location-name-existing-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 3
+  },
+  "name": "location-name-existing-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "location-name-existing-form"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills"
+  },
+  "name": "skill-desc-401-navigate"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Add Skill",
+   "time": 30
+  },
+  "name": "skill-desc-401-wait"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": ".oxd-input-group:has(label:text-matches(\"^Description\\\\*?$\")) textarea",
+   "target": ".oxd-input-group:has(label:text-matches(\"^Description\\\\*?$\")) textarea",
+   "text": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+  },
+  "name": "skill-desc-401-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "skill-desc-401-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "skill-desc-401-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "skill-desc-401-form"
+ }
+]

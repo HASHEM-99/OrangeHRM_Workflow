@@ -1,0 +1,184 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewEducation
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f20e3]:
+  - generic:
+    - complementary [ref=f20e4]:
+      - navigation "Sidepanel" [ref=f20e5]:
+        - generic [ref=f20e6]:
+          - link [ref=f20e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f20e9]
+          - text: 
+        - generic [ref=f20e10]:
+          - generic [ref=f20e11]:
+            - generic [ref=f20e12]:
+              - textbox "Search" [ref=f20e15]
+              - button "" [ref=f20e16] [cursor=pointer]
+            - separator [ref=f20e18]
+          - list [ref=f20e19]:
+            - listitem [ref=f20e20]:
+              - link "Admin" [ref=f20e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f20e25]:
+              - link "PIM" [ref=f20e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f20e41]:
+              - link "Leave" [ref=f20e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f20e46]:
+              - link "Time" [ref=f20e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f20e54]:
+              - link "Recruitment" [ref=f20e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f20e62]:
+              - link "My Info" [ref=f20e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f20e70]:
+              - link "Performance" [ref=f20e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f20e80]:
+              - link "Dashboard" [ref=f20e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f20e85]:
+              - link "Directory" [ref=f20e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f20e90]:
+              - link "Maintenance" [ref=f20e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f20e96]:
+              - link "Claim" [ref=f20e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f20e105]:
+              - link "Buzz" [ref=f20e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f20e110]:
+      - generic [ref=f20e111]:
+        - generic [ref=f20e112]:
+          - text: 
+          - generic [ref=f20e113]:
+            - heading "Admin" [level=6] [ref=f20e114]
+            - heading "/ Qualifications" [level=6] [ref=f20e115]
+        - link [ref=f20e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f20e118] [cursor=pointer]
+        - list [ref=f20e124]:
+          - listitem [ref=f20e125]:
+            - generic [ref=f20e126] [cursor=pointer]:
+              - img "profile picture" [ref=f20e127]
+              - paragraph [ref=f20e128]: Zoë<b>x</b> Don
+              - generic [ref=f20e129]: 
+      - navigation "Topbar Menu" [ref=f20e131]:
+        - list [ref=f20e132]:
+          - listitem [ref=f20e133] [cursor=pointer]:
+            - generic [ref=f20e134]:
+              - text: User Management
+              - generic [ref=f20e135]: 
+          - listitem [ref=f20e136] [cursor=pointer]:
+            - generic [ref=f20e137]:
+              - text: Job
+              - generic [ref=f20e138]: 
+          - listitem [ref=f20e139] [cursor=pointer]:
+            - generic [ref=f20e140]:
+              - text: Organization
+              - generic [ref=f20e141]: 
+          - listitem [ref=f20e142] [cursor=pointer]:
+            - generic [ref=f20e143]:
+              - text: Qualifications
+              - generic [ref=f20e144]: 
+          - listitem [ref=f20e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f20e146]:
+              - /url: "#"
+          - listitem [ref=f20e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f20e148]:
+              - /url: "#"
+          - listitem [ref=f20e149] [cursor=pointer]:
+            - generic [ref=f20e150]:
+              - text: Configuration
+              - generic [ref=f20e151]: 
+          - button "" [ref=f20e153] [cursor=pointer]
+  - generic [ref=f20e155]:
+    - generic [ref=f20e158]:
+      - generic [ref=f20e159]:
+        - heading "Education" [level=6] [ref=f20e160]
+        - button " Add" [ref=f20e162] [cursor=pointer]:
+          - generic [ref=f20e163]: 
+          - text: Add
+      - generic [ref=f20e164]:
+        - separator [ref=f20e165]
+        - generic [ref=f20e166]: (5) Records Found
+      - table [ref=f20e169]:
+        - rowgroup [ref=f20e170]:
+          - row [ref=f20e171]:
+            - columnheader "" [ref=f20e172]:
+              - generic [ref=f20e174] [cursor=pointer]:
+                - checkbox "" [ref=f20e175]
+                - generic [ref=f20e176]: 
+            - columnheader "Level" [ref=f20e178]
+            - columnheader "Actions" [ref=f20e179]
+        - rowgroup [ref=f20e180]:
+          - row [ref=f20e182]:
+            - cell "" [ref=f20e183]:
+              - generic [ref=f20e186] [cursor=pointer]:
+                - checkbox "" [ref=f20e187]
+                - generic [ref=f20e188]: 
+            - cell "Bachelor's Degree" [ref=f20e190]
+            - cell [ref=f20e192]:
+              - generic [ref=f20e193]:
+                - button "" [ref=f20e194] [cursor=pointer]
+                - button "" [ref=f20e196] [cursor=pointer]
+          - row [ref=f20e199]:
+            - cell "" [ref=f20e200]:
+              - generic [ref=f20e203] [cursor=pointer]:
+                - checkbox "" [ref=f20e204]
+                - generic [ref=f20e205]: 
+            - cell "College Undergraduate" [ref=f20e207]
+            - cell [ref=f20e209]:
+              - generic [ref=f20e210]:
+                - button "" [ref=f20e211] [cursor=pointer]
+                - button "" [ref=f20e213] [cursor=pointer]
+          - row [ref=f20e216]:
+            - cell "" [ref=f20e217]:
+              - generic [ref=f20e220] [cursor=pointer]:
+                - checkbox "" [ref=f20e221]
+                - generic [ref=f20e222]: 
+            - cell "Education swarmm4" [ref=f20e224]
+            - cell [ref=f20e226]:
+              - generic [ref=f20e227]:
+                - button "" [ref=f20e228] [cursor=pointer]
+                - button "" [ref=f20e230] [cursor=pointer]
+          - row [ref=f20e233]:
+            - cell "" [ref=f20e234]:
+              - generic [ref=f20e237] [cursor=pointer]:
+                - checkbox "" [ref=f20e238]
+                - generic [ref=f20e239]: 
+            - cell "High School Diploma" [ref=f20e241]
+            - cell [ref=f20e243]:
+              - generic [ref=f20e244]:
+                - button "" [ref=f20e245] [cursor=pointer]
+                - button "" [ref=f20e247] [cursor=pointer]
+          - row [ref=f20e250]:
+            - cell "" [ref=f20e251]:
+              - generic [ref=f20e254] [cursor=pointer]:
+                - checkbox "" [ref=f20e255]
+                - generic [ref=f20e256]: 
+            - cell "Master's Degree" [ref=f20e258]
+            - cell [ref=f20e260]:
+              - generic [ref=f20e261]:
+                - button "" [ref=f20e262] [cursor=pointer]
+                - button "" [ref=f20e264] [cursor=pointer]
+    - generic [ref=f20e267]:
+      - paragraph [ref=f20e268]: OrangeHRM OS 5.9
+      - paragraph [ref=f20e269]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f20e270] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

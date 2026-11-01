@@ -1,0 +1,30 @@
+{
+ "runId": "20261101T091932Z",
+ "recordedAt": "2026-11-01T09:19:32.583Z",
+ "terminal": "JetBrains-JediTerm",
+ "ideLocks": [
+  {
+   "ideName": "IntelliJ IDEA",
+   "pid": 20468,
+   "running": true,
+   "workspaceFolders": [
+    "/mnt/c/Hashem/1- Software Testing/Orange_HRM"
+   ]
+  },
+  {
+   "ideName": "Visual Studio Code",
+   "pid": 1564,
+   "running": true,
+   "workspaceFolders": [
+    "c:\\Hashem\\1- Software Testing\\Orange_HRM"
+   ]
+  }
+ ],
+ "intellijTerminal": true,
+ "intellijConnected": true,
+ "node": "v26.4.0",
+ "playwrightTest": "1.64.1",
+ "chromium": "156.0.8078.4 (revision 1248)",
+ "baseUrl": "https://opensource-demo.orangehrmlive.com",
+ "executedInIntelliJ": true
+}

@@ -1,0 +1,14 @@
+
+Running 9 tests using 1 worker
+
+  ok 1 [setup] › tests\setup\auth.setup.ts:8:6 › authenticate as Admin (5.1s)
+  ok 2 [data-setup] › tests\setup\data.setup.ts:8:6 › pre-run sweep and run prefix (4.3s)
+  ok 3 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:39:5 › TC-ADM-012 Admin creates an ESS user for our own employee (9.3s)
+  ok 4 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:62:5 › TC-AUTH-004 Disabled user cannot log in, and can again after being re-enabled (20.0s)
+  ok 5 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:87:5 › TC-ADM-030 ESS user has no Admin entry in the side panel (11.2s)
+  ok 6 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:96:5 › TC-ADM-031 ESS user is denied Admin pages opened by URL (8.1s)
+  ok 7 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:112:5 › TC-ADM-025 Admin deletes our ESS user (13.0s)
+  ok 8 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:132:5 › TC-ADM-148 Deleting our employee in PIM removes their system user from Admin (14.8s)
+  ok 9 [data-teardown] › tests\setup\data.teardown.ts:8:9 › cleanup by id and final sweep (4.0s)
+
+  9 passed (1.7m)

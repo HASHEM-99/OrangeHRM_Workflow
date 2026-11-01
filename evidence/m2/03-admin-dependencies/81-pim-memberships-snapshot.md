@@ -1,0 +1,188 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewMemberships/empNumber/7
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f7e3]:
+  - generic:
+    - complementary [ref=f7e4]:
+      - navigation "Sidepanel" [ref=f7e5]:
+        - generic [ref=f7e6]:
+          - link [ref=f7e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f7e9]
+          - text: 
+        - generic [ref=f7e10]:
+          - generic [ref=f7e11]:
+            - generic [ref=f7e12]:
+              - textbox "Search" [ref=f7e15]
+              - button "" [ref=f7e16] [cursor=pointer]
+            - separator [ref=f7e18]
+          - list [ref=f7e19]:
+            - listitem [ref=f7e20]:
+              - link "Admin" [ref=f7e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f7e25]:
+              - link "PIM" [ref=f7e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f7e41]:
+              - link "Leave" [ref=f7e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f7e46]:
+              - link "Time" [ref=f7e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f7e54]:
+              - link "Recruitment" [ref=f7e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f7e62]:
+              - link "My Info" [ref=f7e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f7e70]:
+              - link "Performance" [ref=f7e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f7e80]:
+              - link "Dashboard" [ref=f7e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f7e85]:
+              - link "Directory" [ref=f7e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f7e90]:
+              - link "Maintenance" [ref=f7e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f7e96]:
+              - link "Claim" [ref=f7e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f7e105]:
+              - link "Buzz" [ref=f7e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f7e110]:
+      - generic [ref=f7e111]:
+        - generic [ref=f7e112]:
+          - text: 
+          - heading "PIM" [level=6] [ref=f7e114]
+        - link [ref=f7e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f7e117] [cursor=pointer]
+        - list [ref=f7e123]:
+          - listitem [ref=f7e124]:
+            - generic [ref=f7e125] [cursor=pointer]:
+              - img "profile picture" [ref=f7e126]
+              - paragraph [ref=f7e127]: Zoë<b>x</b> Don
+              - generic [ref=f7e128]: 
+      - navigation "Topbar Menu" [ref=f7e130]:
+        - list [ref=f7e131]:
+          - button "" [ref=f7e133] [cursor=pointer]
+  - generic [ref=f7e135]:
+    - generic [ref=f7e139]:
+      - generic [ref=f7e140]:
+        - generic [ref=f7e141]:
+          - heading "Zoë<b>x</b> Don" [level=6] [ref=f7e143]
+          - img "profile picture" [ref=f7e146] [cursor=pointer]
+        - tablist [ref=f7e147]:
+          - tab [ref=f7e148]:
+            - link "Personal Details" [ref=f7e149] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewPersonalDetails/empNumber/7
+          - tab [ref=f7e150]:
+            - link "Contact Details" [ref=f7e151] [cursor=pointer]:
+              - /url: /web/index.php/pim/contactDetails/empNumber/7
+          - tab [ref=f7e152]:
+            - link "Emergency Contacts" [ref=f7e153] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewEmergencyContacts/empNumber/7
+          - tab [ref=f7e154]:
+            - link "Dependents" [ref=f7e155] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewDependents/empNumber/7
+          - tab [ref=f7e156]:
+            - link "Immigration" [ref=f7e157] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewImmigration/empNumber/7
+          - tab [ref=f7e158]:
+            - link "Job" [ref=f7e159] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewJobDetails/empNumber/7
+          - tab [ref=f7e160]:
+            - link "Salary" [ref=f7e161] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewSalaryList/empNumber/7
+          - tab [ref=f7e162]:
+            - link "Report-to" [ref=f7e163] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewReportToDetails/empNumber/7
+          - tab [ref=f7e164]:
+            - link "Qualifications" [ref=f7e165] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewQualifications/empNumber/7
+          - tab [ref=f7e166]:
+            - link "Memberships" [ref=f7e167] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewMemberships/empNumber/7
+      - generic [ref=f7e168]:
+        - generic [ref=f7e170]:
+          - heading "Assigned Memberships" [level=6] [ref=f7e171]
+          - button " Add" [ref=f7e172] [cursor=pointer]:
+            - generic [ref=f7e173]: 
+            - text: Add
+        - generic [ref=f7e174]:
+          - separator [ref=f7e175]
+          - generic [ref=f7e176]: No Records Found
+        - table [ref=f7e179]:
+          - rowgroup [ref=f7e180]:
+            - row [ref=f7e181]:
+              - columnheader "" [ref=f7e182]:
+                - generic [ref=f7e184] [cursor=pointer]:
+                  - checkbox "" [ref=f7e185]
+                  - generic [ref=f7e186]: 
+              - columnheader "Membership" [ref=f7e188]
+              - columnheader "Subscription Paid By" [ref=f7e189]
+              - columnheader "Subscription Amount" [ref=f7e190]
+              - columnheader "Currency" [ref=f7e191]
+              - columnheader "Subscription Commence Date" [ref=f7e192]
+              - columnheader "Subscription Renewal Date" [ref=f7e193]
+              - columnheader "Actions" [ref=f7e194]
+          - rowgroup
+        - generic [ref=f7e196]:
+          - separator [ref=f7e197]
+          - generic [ref=f7e199]:
+            - heading "Attachments" [level=6] [ref=f7e200]
+            - button " Add" [ref=f7e201] [cursor=pointer]:
+              - generic [ref=f7e202]: 
+              - text: Add
+          - generic [ref=f7e203]:
+            - separator [ref=f7e204]
+            - generic [ref=f7e205]: (1) Record Found
+          - table [ref=f7e208]:
+            - rowgroup [ref=f7e209]:
+              - row [ref=f7e210]:
+                - columnheader "" [ref=f7e211]:
+                  - generic [ref=f7e213] [cursor=pointer]:
+                    - checkbox "" [ref=f7e214]
+                    - generic [ref=f7e215]: 
+                - columnheader "File Name" [ref=f7e217]
+                - columnheader "Description" [ref=f7e218]
+                - columnheader "Size" [ref=f7e219]
+                - columnheader "Type" [ref=f7e220]
+                - columnheader "Date Added" [ref=f7e221]
+                - columnheader "Added By" [ref=f7e222]
+                - columnheader "Actions" [ref=f7e223]
+            - rowgroup [ref=f7e224]:
+              - row [ref=f7e226]:
+                - cell "" [ref=f7e227]:
+                  - generic [ref=f7e230] [cursor=pointer]:
+                    - checkbox "" [ref=f7e231]
+                    - generic [ref=f7e232]: 
+                - cell "abc.txt" [ref=f7e234]
+                - cell "its membership" [ref=f7e236]
+                - cell "9.00 B" [ref=f7e238]
+                - cell "text/plain" [ref=f7e240]
+                - cell "2023-17-07" [ref=f7e242]
+                - cell "Admin" [ref=f7e244]
+                - cell [ref=f7e246]:
+                  - generic [ref=f7e247]:
+                    - button "" [ref=f7e248] [cursor=pointer]
+                    - button "" [ref=f7e250] [cursor=pointer]
+                    - button "" [ref=f7e252] [cursor=pointer]
+    - generic [ref=f7e254]:
+      - paragraph [ref=f7e255]: OrangeHRM OS 5.9
+      - paragraph [ref=f7e256]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f7e257] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

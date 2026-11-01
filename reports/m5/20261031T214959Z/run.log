@@ -1,0 +1,53 @@
+
+Running 2 tests using 1 worker
+
+  ok 1 [setup] › tests\setup\auth.setup.ts:8:6 › authenticate as Admin (39.4s)
+  x  2 [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page (20.4s)
+
+
+  1) [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page 
+
+    TimeoutError: page.waitForResponse: Timeout 20000ms exceeded while waiting for event "response"
+
+       at pages\SystemUsersPage.ts:17
+
+      15 |   /** Opens the page and returns the list response the page itself loaded. */
+      16 |   async goto(): Promise<any> {
+    > 17 |     const resp = this.page.waitForResponse(isUserList);
+         |                            ^
+      18 |     await this.page.goto(`${APP}/admin/viewSystemUsers`);
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:17:28)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\navigation.spec.ts:17:15
+
+    Error: page.goto: Test ended.
+    Call log:
+      - navigating to "https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers", waiting until "load"
+
+
+       at pages\SystemUsersPage.ts:18
+
+      16 |   async goto(): Promise<any> {
+      17 |     const resp = this.page.waitForResponse(isUserList);
+    > 18 |     await this.page.goto(`${APP}/admin/viewSystemUsers`);
+         |                     ^
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+      21 |     await expect(recordLabel(this.page).first()).toBeVisible();
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:18:21)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\navigation.spec.ts:17:15
+
+    Error Context: test-results\20261031T214959Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T214959Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T214959Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page 
+  1 passed (1.0m)

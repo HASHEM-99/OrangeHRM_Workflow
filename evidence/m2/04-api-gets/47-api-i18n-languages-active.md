@@ -1,0 +1,10 @@
+# browser_evaluate
+
+args: {"function":"async () => { const r = await fetch('/web/index.php/api/v2/admin/i18n/languages?activeOnly=true', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/i18n/languages?activeOnly=true', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"}
+
+### Result
+"{\"request\":\"GET /api/v2/admin/i18n/languages?activeOnly=true\",\"status\":200,\"body\":\"{\\\"data\\\":[{\\\"id\\\":1,\\\"name\\\":\\\"Chinese (Simplified, China) - \\\\u4e2d\\\\u6587\\\\uff08\\\\u7b80\\\\u4f53\\\\uff0c\\\\u4e2d\\\\u56fd\\\\uff09\\\",\\\"code\\\":\\\"zh_Hans_CN\\\"},{\\\"id\\\":2,\\\"name\\\":\\\"Chinese (Traditional, Taiwan) - \\\\u4e2d\\\\u6587\\\\uff08\\\\u7e41\\\\u9ad4\\\\uff0c\\\\u53f0\\\\u7063\\\\uff09\\\",\\\"code\\\":\\\"zh_Hant_TW\\\"},{\\\"id\\\":3,\\\"name\\\":\\\"Dutch - Nederlands\\\",\\\"code\\\":\\\"nl\\\"},{\\\"id\\\":4,\\\"name\\\":\\\"English (United States)\\\",\\\"code\\\":\\\"en_US\\\"},{\\\"id\\\":5,\\\"name\\\":\\\"French - Fran\\\\u00e7ais\\\",\\\"code\\\":\\\"fr\\\"},{\\\"id\\\":6,\\\"name\\\":\\\"German - Deutsch\\\",\\\"code\\\":\\\"de\\\"},{\\\"id\\\":8,\\\"name\\\":\\\"Spanish (Costa Rica) - Espa\\\\u00f1ol (Costa Rica)\\\",\\\"code\\\":\\\"es_CR\\\"},{\\\"id\\\":7,\\\"name\\\":\\\"Spanish - Espa\\\\u00f1ol\\\",\\\"code\\\":\\\"es\\\"},{\\\"id\\\":464,\\\"name\\\":\\\"Tamil (India) - \\\\u0ba4\\\\u0bae\\\\u0bbf\\\\u0bb4\\\\u0bcd (\\\\u0b87\\\\u0ba8\\\\u0bcd\\\\u0ba4\\\\u0bbf\\\\u0baf\\\\u0bbe)\\\",\\\"code\\\":\\\"ta_IN\\\"}],\\\"meta\\\":{\\\"total\\\":9},\\\"rels\\\":[]}\"}"
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r = await fetch(\'/web/index.php/api/v2/admin/i18n/languages?activeOnly=true\', { method: \'GET\', headers: { Accept: \'application/json\' } }); const t = await r.text(); return JSON.stringify({ request: \'GET /api/v2/admin/i18n/languages?activeOnly=true\', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + \'...[truncated]\' : t }); }');
+```

@@ -1,0 +1,184 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewSalaryList/empNumber/116
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f3e3]:
+  - generic:
+    - complementary [ref=f3e4]:
+      - navigation "Sidepanel" [ref=f3e5]:
+        - generic [ref=f3e6]:
+          - link [ref=f3e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f3e9]
+          - text: 
+        - generic [ref=f3e10]:
+          - generic [ref=f3e11]:
+            - generic [ref=f3e12]:
+              - textbox "Search" [ref=f3e15]
+              - button "" [ref=f3e16] [cursor=pointer]
+            - separator [ref=f3e18]
+          - list [ref=f3e19]:
+            - listitem [ref=f3e20]:
+              - link "Admin" [ref=f3e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f3e25]:
+              - link "PIM" [ref=f3e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f3e41]:
+              - link "Leave" [ref=f3e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f3e46]:
+              - link "Time" [ref=f3e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f3e54]:
+              - link "Recruitment" [ref=f3e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f3e62]:
+              - link "My Info" [ref=f3e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f3e70]:
+              - link "Performance" [ref=f3e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f3e80]:
+              - link "Dashboard" [ref=f3e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f3e85]:
+              - link "Directory" [ref=f3e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f3e90]:
+              - link "Maintenance" [ref=f3e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f3e96]:
+              - link "Claim" [ref=f3e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f3e105]:
+              - link "Buzz" [ref=f3e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f3e110]:
+      - generic [ref=f3e111]:
+        - generic [ref=f3e112]:
+          - text: 
+          - heading "PIM" [level=6] [ref=f3e114]
+        - link [ref=f3e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f3e117] [cursor=pointer]
+        - list [ref=f3e123]:
+          - listitem [ref=f3e124]:
+            - generic [ref=f3e125] [cursor=pointer]:
+              - img "profile picture" [ref=f3e126]
+              - paragraph [ref=f3e127]: John Doe
+              - generic [ref=f3e128]: 
+      - navigation "Topbar Menu" [ref=f3e130]:
+        - list [ref=f3e131]:
+          - listitem [ref=f3e132] [cursor=pointer]:
+            - generic [ref=f3e133]:
+              - text: Configuration
+              - generic [ref=f3e134]: 
+          - listitem [ref=f3e135] [cursor=pointer]:
+            - link "Employee List" [ref=f3e136]:
+              - /url: "#"
+          - listitem [ref=f3e137] [cursor=pointer]:
+            - link "Add Employee" [ref=f3e138]:
+              - /url: "#"
+          - listitem [ref=f3e139] [cursor=pointer]:
+            - link "Reports" [ref=f3e140]:
+              - /url: "#"
+          - button "" [ref=f3e142] [cursor=pointer]
+  - generic [ref=f3e144]:
+    - generic [ref=f3e148]:
+      - generic [ref=f3e149]:
+        - generic [ref=f3e150]:
+          - heading "Amelia Brown" [level=6] [ref=f3e152]
+          - img "profile picture" [ref=f3e155] [cursor=pointer]
+        - tablist [ref=f3e156]:
+          - tab [ref=f3e157]:
+            - link "Personal Details" [ref=f3e158] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewPersonalDetails/empNumber/116
+          - tab [ref=f3e159]:
+            - link "Contact Details" [ref=f3e160] [cursor=pointer]:
+              - /url: /web/index.php/pim/contactDetails/empNumber/116
+          - tab [ref=f3e161]:
+            - link "Emergency Contacts" [ref=f3e162] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewEmergencyContacts/empNumber/116
+          - tab [ref=f3e163]:
+            - link "Dependents" [ref=f3e164] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewDependents/empNumber/116
+          - tab [ref=f3e165]:
+            - link "Immigration" [ref=f3e166] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewImmigration/empNumber/116
+          - tab [ref=f3e167]:
+            - link "Job" [ref=f3e168] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewJobDetails/empNumber/116
+          - tab [ref=f3e169]:
+            - link "Salary" [ref=f3e170] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewSalaryList/empNumber/116
+          - tab [ref=f3e171]:
+            - link "Report-to" [ref=f3e172] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewReportToDetails/empNumber/116
+          - tab [ref=f3e173]:
+            - link "Qualifications" [ref=f3e174] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewQualifications/empNumber/116
+          - tab [ref=f3e175]:
+            - link "Memberships" [ref=f3e176] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewMemberships/empNumber/116
+      - generic [ref=f3e177]:
+        - generic [ref=f3e179]:
+          - heading "Assigned Salary Components" [level=6] [ref=f3e180]
+          - button " Add" [ref=f3e181] [cursor=pointer]:
+            - generic [ref=f3e182]: 
+            - text: Add
+        - generic [ref=f3e183]:
+          - separator [ref=f3e184]
+          - generic [ref=f3e185]: No Records Found
+        - table [ref=f3e188]:
+          - rowgroup [ref=f3e189]:
+            - row [ref=f3e190]:
+              - columnheader "" [ref=f3e191]:
+                - generic [ref=f3e193] [cursor=pointer]:
+                  - checkbox "" [ref=f3e194]
+                  - generic [ref=f3e195]: 
+              - columnheader "Salary Component" [ref=f3e197]
+              - columnheader "Amount" [ref=f3e198]
+              - columnheader "Currency" [ref=f3e199]
+              - columnheader "Pay Frequency" [ref=f3e200]
+              - columnheader "Direct Deposit Amount" [ref=f3e201]
+              - columnheader "Actions" [ref=f3e202]
+          - rowgroup
+        - generic [ref=f3e204]:
+          - separator [ref=f3e205]
+          - generic [ref=f3e207]:
+            - heading "Attachments" [level=6] [ref=f3e208]
+            - button " Add" [ref=f3e209] [cursor=pointer]:
+              - generic [ref=f3e210]: 
+              - text: Add
+          - generic [ref=f3e211]:
+            - separator [ref=f3e212]
+            - generic [ref=f3e213]: No Records Found
+          - table [ref=f3e216]:
+            - rowgroup [ref=f3e217]:
+              - row [ref=f3e218]:
+                - columnheader "" [ref=f3e219]:
+                  - generic [ref=f3e221] [cursor=pointer]:
+                    - checkbox "" [ref=f3e222]
+                    - generic [ref=f3e223]: 
+                - columnheader "File Name" [ref=f3e225]
+                - columnheader "Description" [ref=f3e226]
+                - columnheader "Size" [ref=f3e227]
+                - columnheader "Type" [ref=f3e228]
+                - columnheader "Date Added" [ref=f3e229]
+                - columnheader "Added By" [ref=f3e230]
+                - columnheader "Actions" [ref=f3e231]
+            - rowgroup
+    - generic [ref=f3e232]:
+      - paragraph [ref=f3e233]: OrangeHRM OS 5.9
+      - paragraph [ref=f3e234]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f3e235] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

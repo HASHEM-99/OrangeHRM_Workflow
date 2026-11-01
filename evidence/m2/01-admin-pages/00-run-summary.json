@@ -1,0 +1,1787 @@
+{
+  "plan": "scripts/plans/m2-01-admin-pages.json",
+  "outDir": "evidence/m2/01-admin-pages",
+  "startedAt": "2026-10-29T12:29:30.592Z",
+  "durationMs": 1427624,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": true,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_resize",
+      "name": "resize",
+      "error": false,
+      "file": "08-resize.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_navigate",
+      "name": "users-navigate",
+      "error": false,
+      "file": "09-users-navigate.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_wait_for",
+      "name": "users-wait",
+      "error": false,
+      "file": "10-users-wait.md"
+    },
+    {
+      "step": 11,
+      "tool": "browser_wait_for",
+      "name": "users-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 12,
+      "tool": "browser_snapshot",
+      "name": "users-snapshot",
+      "error": false,
+      "file": "12-users-snapshot.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_take_screenshot",
+      "name": "users-screenshot",
+      "error": false,
+      "file": "13-users-screenshot.md"
+    },
+    {
+      "step": 14,
+      "tool": "browser_network_requests",
+      "name": "users-network",
+      "error": false,
+      "file": "14-users-network.md"
+    },
+    {
+      "step": 15,
+      "tool": "browser_network_request",
+      "name": "users-body-admin_users",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 16,
+      "tool": "browser_navigate",
+      "name": "user-add-navigate",
+      "error": false,
+      "file": "16-user-add-navigate.md"
+    },
+    {
+      "step": 17,
+      "tool": "browser_wait_for",
+      "name": "user-add-wait",
+      "error": false,
+      "file": "17-user-add-wait.md"
+    },
+    {
+      "step": 18,
+      "tool": "browser_wait_for",
+      "name": "user-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 19,
+      "tool": "browser_snapshot",
+      "name": "user-add-snapshot",
+      "error": false,
+      "file": "19-user-add-snapshot.md"
+    },
+    {
+      "step": 20,
+      "tool": "browser_take_screenshot",
+      "name": "user-add-screenshot",
+      "error": false,
+      "file": "20-user-add-screenshot.md"
+    },
+    {
+      "step": 21,
+      "tool": "browser_network_requests",
+      "name": "user-add-network",
+      "error": false,
+      "file": "21-user-add-network.md"
+    },
+    {
+      "step": 22,
+      "tool": "browser_navigate",
+      "name": "job-titles-navigate",
+      "error": false,
+      "file": "22-job-titles-navigate.md"
+    },
+    {
+      "step": 23,
+      "tool": "browser_wait_for",
+      "name": "job-titles-wait",
+      "error": false,
+      "file": "23-job-titles-wait.md"
+    },
+    {
+      "step": 24,
+      "tool": "browser_wait_for",
+      "name": "job-titles-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 25,
+      "tool": "browser_snapshot",
+      "name": "job-titles-snapshot",
+      "error": false,
+      "file": "25-job-titles-snapshot.md"
+    },
+    {
+      "step": 26,
+      "tool": "browser_take_screenshot",
+      "name": "job-titles-screenshot",
+      "error": false,
+      "file": "26-job-titles-screenshot.md"
+    },
+    {
+      "step": 27,
+      "tool": "browser_network_requests",
+      "name": "job-titles-network",
+      "error": false,
+      "file": "27-job-titles-network.md"
+    },
+    {
+      "step": 28,
+      "tool": "browser_network_request",
+      "name": "job-titles-body-admin_job_titles",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 29,
+      "tool": "browser_navigate",
+      "name": "job-title-add-navigate",
+      "error": false,
+      "file": "29-job-title-add-navigate.md"
+    },
+    {
+      "step": 30,
+      "tool": "browser_wait_for",
+      "name": "job-title-add-wait",
+      "error": false,
+      "file": "30-job-title-add-wait.md"
+    },
+    {
+      "step": 31,
+      "tool": "browser_wait_for",
+      "name": "job-title-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 32,
+      "tool": "browser_snapshot",
+      "name": "job-title-add-snapshot",
+      "error": false,
+      "file": "32-job-title-add-snapshot.md"
+    },
+    {
+      "step": 33,
+      "tool": "browser_take_screenshot",
+      "name": "job-title-add-screenshot",
+      "error": false,
+      "file": "33-job-title-add-screenshot.md"
+    },
+    {
+      "step": 34,
+      "tool": "browser_network_requests",
+      "name": "job-title-add-network",
+      "error": false,
+      "file": "34-job-title-add-network.md"
+    },
+    {
+      "step": 35,
+      "tool": "browser_navigate",
+      "name": "pay-grades-navigate",
+      "error": false,
+      "file": "35-pay-grades-navigate.md"
+    },
+    {
+      "step": 36,
+      "tool": "browser_wait_for",
+      "name": "pay-grades-wait",
+      "error": false,
+      "file": "36-pay-grades-wait.md"
+    },
+    {
+      "step": 37,
+      "tool": "browser_wait_for",
+      "name": "pay-grades-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 38,
+      "tool": "browser_snapshot",
+      "name": "pay-grades-snapshot",
+      "error": false,
+      "file": "38-pay-grades-snapshot.md"
+    },
+    {
+      "step": 39,
+      "tool": "browser_take_screenshot",
+      "name": "pay-grades-screenshot",
+      "error": false,
+      "file": "39-pay-grades-screenshot.md"
+    },
+    {
+      "step": 40,
+      "tool": "browser_network_requests",
+      "name": "pay-grades-network",
+      "error": false,
+      "file": "40-pay-grades-network.md"
+    },
+    {
+      "step": 41,
+      "tool": "browser_network_request",
+      "name": "pay-grades-body-admin_pay_grades",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 42,
+      "tool": "browser_navigate",
+      "name": "pay-grade-add-navigate",
+      "error": false,
+      "file": "42-pay-grade-add-navigate.md"
+    },
+    {
+      "step": 43,
+      "tool": "browser_wait_for",
+      "name": "pay-grade-add-wait",
+      "error": false,
+      "file": "43-pay-grade-add-wait.md"
+    },
+    {
+      "step": 44,
+      "tool": "browser_wait_for",
+      "name": "pay-grade-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 45,
+      "tool": "browser_snapshot",
+      "name": "pay-grade-add-snapshot",
+      "error": false,
+      "file": "45-pay-grade-add-snapshot.md"
+    },
+    {
+      "step": 46,
+      "tool": "browser_take_screenshot",
+      "name": "pay-grade-add-screenshot",
+      "error": false,
+      "file": "46-pay-grade-add-screenshot.md"
+    },
+    {
+      "step": 47,
+      "tool": "browser_network_requests",
+      "name": "pay-grade-add-network",
+      "error": false,
+      "file": "47-pay-grade-add-network.md"
+    },
+    {
+      "step": 48,
+      "tool": "browser_navigate",
+      "name": "employment-status-navigate",
+      "error": false,
+      "file": "48-employment-status-navigate.md"
+    },
+    {
+      "step": 49,
+      "tool": "browser_wait_for",
+      "name": "employment-status-wait",
+      "error": false,
+      "file": "49-employment-status-wait.md"
+    },
+    {
+      "step": 50,
+      "tool": "browser_wait_for",
+      "name": "employment-status-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 51,
+      "tool": "browser_snapshot",
+      "name": "employment-status-snapshot",
+      "error": false,
+      "file": "51-employment-status-snapshot.md"
+    },
+    {
+      "step": 52,
+      "tool": "browser_take_screenshot",
+      "name": "employment-status-screenshot",
+      "error": false,
+      "file": "52-employment-status-screenshot.md"
+    },
+    {
+      "step": 53,
+      "tool": "browser_network_requests",
+      "name": "employment-status-network",
+      "error": false,
+      "file": "53-employment-status-network.md"
+    },
+    {
+      "step": 54,
+      "tool": "browser_network_request",
+      "name": "employment-status-body-admin_employment_statuses",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 55,
+      "tool": "browser_navigate",
+      "name": "employment-status-add-navigate",
+      "error": false,
+      "file": "55-employment-status-add-navigate.md"
+    },
+    {
+      "step": 56,
+      "tool": "browser_wait_for",
+      "name": "employment-status-add-wait",
+      "error": false,
+      "file": "56-employment-status-add-wait.md"
+    },
+    {
+      "step": 57,
+      "tool": "browser_wait_for",
+      "name": "employment-status-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 58,
+      "tool": "browser_snapshot",
+      "name": "employment-status-add-snapshot",
+      "error": false,
+      "file": "58-employment-status-add-snapshot.md"
+    },
+    {
+      "step": 59,
+      "tool": "browser_take_screenshot",
+      "name": "employment-status-add-screenshot",
+      "error": false,
+      "file": "59-employment-status-add-screenshot.md"
+    },
+    {
+      "step": 60,
+      "tool": "browser_network_requests",
+      "name": "employment-status-add-network",
+      "error": false,
+      "file": "60-employment-status-add-network.md"
+    },
+    {
+      "step": 61,
+      "tool": "browser_navigate",
+      "name": "job-categories-navigate",
+      "error": false,
+      "file": "61-job-categories-navigate.md"
+    },
+    {
+      "step": 62,
+      "tool": "browser_wait_for",
+      "name": "job-categories-wait",
+      "error": false,
+      "file": "62-job-categories-wait.md"
+    },
+    {
+      "step": 63,
+      "tool": "browser_wait_for",
+      "name": "job-categories-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 64,
+      "tool": "browser_snapshot",
+      "name": "job-categories-snapshot",
+      "error": false,
+      "file": "64-job-categories-snapshot.md"
+    },
+    {
+      "step": 65,
+      "tool": "browser_take_screenshot",
+      "name": "job-categories-screenshot",
+      "error": false,
+      "file": "65-job-categories-screenshot.md"
+    },
+    {
+      "step": 66,
+      "tool": "browser_network_requests",
+      "name": "job-categories-network",
+      "error": false,
+      "file": "66-job-categories-network.md"
+    },
+    {
+      "step": 67,
+      "tool": "browser_network_request",
+      "name": "job-categories-body-admin_job_categories",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 68,
+      "tool": "browser_navigate",
+      "name": "job-category-add-navigate",
+      "error": false,
+      "file": "68-job-category-add-navigate.md"
+    },
+    {
+      "step": 69,
+      "tool": "browser_wait_for",
+      "name": "job-category-add-wait",
+      "error": false,
+      "file": "69-job-category-add-wait.md"
+    },
+    {
+      "step": 70,
+      "tool": "browser_wait_for",
+      "name": "job-category-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 71,
+      "tool": "browser_snapshot",
+      "name": "job-category-add-snapshot",
+      "error": false,
+      "file": "71-job-category-add-snapshot.md"
+    },
+    {
+      "step": 72,
+      "tool": "browser_take_screenshot",
+      "name": "job-category-add-screenshot",
+      "error": false,
+      "file": "72-job-category-add-screenshot.md"
+    },
+    {
+      "step": 73,
+      "tool": "browser_network_requests",
+      "name": "job-category-add-network",
+      "error": false,
+      "file": "73-job-category-add-network.md"
+    },
+    {
+      "step": 74,
+      "tool": "browser_navigate",
+      "name": "work-shifts-navigate",
+      "error": false,
+      "file": "74-work-shifts-navigate.md"
+    },
+    {
+      "step": 75,
+      "tool": "browser_wait_for",
+      "name": "work-shifts-wait",
+      "error": false,
+      "file": "75-work-shifts-wait.md"
+    },
+    {
+      "step": 76,
+      "tool": "browser_wait_for",
+      "name": "work-shifts-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 77,
+      "tool": "browser_snapshot",
+      "name": "work-shifts-snapshot",
+      "error": false,
+      "file": "77-work-shifts-snapshot.md"
+    },
+    {
+      "step": 78,
+      "tool": "browser_take_screenshot",
+      "name": "work-shifts-screenshot",
+      "error": false,
+      "file": "78-work-shifts-screenshot.md"
+    },
+    {
+      "step": 79,
+      "tool": "browser_network_requests",
+      "name": "work-shifts-network",
+      "error": false,
+      "file": "79-work-shifts-network.md"
+    },
+    {
+      "step": 80,
+      "tool": "browser_network_request",
+      "name": "work-shifts-body-admin_work_shifts",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 81,
+      "tool": "browser_navigate",
+      "name": "work-shift-add-navigate",
+      "error": false,
+      "file": "81-work-shift-add-navigate.md"
+    },
+    {
+      "step": 82,
+      "tool": "browser_wait_for",
+      "name": "work-shift-add-wait",
+      "error": false,
+      "file": "82-work-shift-add-wait.md"
+    },
+    {
+      "step": 83,
+      "tool": "browser_wait_for",
+      "name": "work-shift-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 84,
+      "tool": "browser_snapshot",
+      "name": "work-shift-add-snapshot",
+      "error": false,
+      "file": "84-work-shift-add-snapshot.md"
+    },
+    {
+      "step": 85,
+      "tool": "browser_take_screenshot",
+      "name": "work-shift-add-screenshot",
+      "error": false,
+      "file": "85-work-shift-add-screenshot.md"
+    },
+    {
+      "step": 86,
+      "tool": "browser_network_requests",
+      "name": "work-shift-add-network",
+      "error": false,
+      "file": "86-work-shift-add-network.md"
+    },
+    {
+      "step": 87,
+      "tool": "browser_navigate",
+      "name": "org-general-navigate",
+      "error": false,
+      "file": "87-org-general-navigate.md"
+    },
+    {
+      "step": 88,
+      "tool": "browser_wait_for",
+      "name": "org-general-wait",
+      "error": false,
+      "file": "88-org-general-wait.md"
+    },
+    {
+      "step": 89,
+      "tool": "browser_wait_for",
+      "name": "org-general-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 90,
+      "tool": "browser_snapshot",
+      "name": "org-general-snapshot",
+      "error": false,
+      "file": "90-org-general-snapshot.md"
+    },
+    {
+      "step": 91,
+      "tool": "browser_take_screenshot",
+      "name": "org-general-screenshot",
+      "error": false,
+      "file": "91-org-general-screenshot.md"
+    },
+    {
+      "step": 92,
+      "tool": "browser_network_requests",
+      "name": "org-general-network",
+      "error": false,
+      "file": "92-org-general-network.md"
+    },
+    {
+      "step": 93,
+      "tool": "browser_network_request",
+      "name": "org-general-body-admin_organization",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 94,
+      "tool": "browser_navigate",
+      "name": "locations-navigate",
+      "error": false,
+      "file": "94-locations-navigate.md"
+    },
+    {
+      "step": 95,
+      "tool": "browser_wait_for",
+      "name": "locations-wait",
+      "error": false,
+      "file": "95-locations-wait.md"
+    },
+    {
+      "step": 96,
+      "tool": "browser_wait_for",
+      "name": "locations-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 97,
+      "tool": "browser_snapshot",
+      "name": "locations-snapshot",
+      "error": false,
+      "file": "97-locations-snapshot.md"
+    },
+    {
+      "step": 98,
+      "tool": "browser_take_screenshot",
+      "name": "locations-screenshot",
+      "error": false,
+      "file": "98-locations-screenshot.md"
+    },
+    {
+      "step": 99,
+      "tool": "browser_network_requests",
+      "name": "locations-network",
+      "error": false,
+      "file": "99-locations-network.md"
+    },
+    {
+      "step": 100,
+      "tool": "browser_network_request",
+      "name": "locations-body-admin_locations",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 101,
+      "tool": "browser_navigate",
+      "name": "location-add-navigate",
+      "error": false,
+      "file": "101-location-add-navigate.md"
+    },
+    {
+      "step": 102,
+      "tool": "browser_wait_for",
+      "name": "location-add-wait",
+      "error": false,
+      "file": "102-location-add-wait.md"
+    },
+    {
+      "step": 103,
+      "tool": "browser_wait_for",
+      "name": "location-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 104,
+      "tool": "browser_snapshot",
+      "name": "location-add-snapshot",
+      "error": false,
+      "file": "104-location-add-snapshot.md"
+    },
+    {
+      "step": 105,
+      "tool": "browser_take_screenshot",
+      "name": "location-add-screenshot",
+      "error": false,
+      "file": "105-location-add-screenshot.md"
+    },
+    {
+      "step": 106,
+      "tool": "browser_network_requests",
+      "name": "location-add-network",
+      "error": false,
+      "file": "106-location-add-network.md"
+    },
+    {
+      "step": 107,
+      "tool": "browser_navigate",
+      "name": "structure-navigate",
+      "error": false,
+      "file": "107-structure-navigate.md"
+    },
+    {
+      "step": 108,
+      "tool": "browser_wait_for",
+      "name": "structure-wait",
+      "error": false,
+      "file": "108-structure-wait.md"
+    },
+    {
+      "step": 109,
+      "tool": "browser_wait_for",
+      "name": "structure-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 110,
+      "tool": "browser_snapshot",
+      "name": "structure-snapshot",
+      "error": false,
+      "file": "110-structure-snapshot.md"
+    },
+    {
+      "step": 111,
+      "tool": "browser_take_screenshot",
+      "name": "structure-screenshot",
+      "error": false,
+      "file": "111-structure-screenshot.md"
+    },
+    {
+      "step": 112,
+      "tool": "browser_network_requests",
+      "name": "structure-network",
+      "error": false,
+      "file": "112-structure-network.md"
+    },
+    {
+      "step": 113,
+      "tool": "browser_network_request",
+      "name": "structure-body-admin_subunits",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 114,
+      "tool": "browser_navigate",
+      "name": "skills-navigate",
+      "error": false,
+      "file": "114-skills-navigate.md"
+    },
+    {
+      "step": 115,
+      "tool": "browser_wait_for",
+      "name": "skills-wait",
+      "error": false,
+      "file": "115-skills-wait.md"
+    },
+    {
+      "step": 116,
+      "tool": "browser_wait_for",
+      "name": "skills-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 117,
+      "tool": "browser_snapshot",
+      "name": "skills-snapshot",
+      "error": false,
+      "file": "117-skills-snapshot.md"
+    },
+    {
+      "step": 118,
+      "tool": "browser_take_screenshot",
+      "name": "skills-screenshot",
+      "error": false,
+      "file": "118-skills-screenshot.md"
+    },
+    {
+      "step": 119,
+      "tool": "browser_network_requests",
+      "name": "skills-network",
+      "error": false,
+      "file": "119-skills-network.md"
+    },
+    {
+      "step": 120,
+      "tool": "browser_network_request",
+      "name": "skills-body-admin_skills",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 121,
+      "tool": "browser_navigate",
+      "name": "skill-add-navigate",
+      "error": false,
+      "file": "121-skill-add-navigate.md"
+    },
+    {
+      "step": 122,
+      "tool": "browser_wait_for",
+      "name": "skill-add-wait",
+      "error": false,
+      "file": "122-skill-add-wait.md"
+    },
+    {
+      "step": 123,
+      "tool": "browser_wait_for",
+      "name": "skill-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 124,
+      "tool": "browser_snapshot",
+      "name": "skill-add-snapshot",
+      "error": false,
+      "file": "124-skill-add-snapshot.md"
+    },
+    {
+      "step": 125,
+      "tool": "browser_take_screenshot",
+      "name": "skill-add-screenshot",
+      "error": false,
+      "file": "125-skill-add-screenshot.md"
+    },
+    {
+      "step": 126,
+      "tool": "browser_network_requests",
+      "name": "skill-add-network",
+      "error": false,
+      "file": "126-skill-add-network.md"
+    },
+    {
+      "step": 127,
+      "tool": "browser_navigate",
+      "name": "education-navigate",
+      "error": false,
+      "file": "127-education-navigate.md"
+    },
+    {
+      "step": 128,
+      "tool": "browser_wait_for",
+      "name": "education-wait",
+      "error": false,
+      "file": "128-education-wait.md"
+    },
+    {
+      "step": 129,
+      "tool": "browser_wait_for",
+      "name": "education-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 130,
+      "tool": "browser_snapshot",
+      "name": "education-snapshot",
+      "error": false,
+      "file": "130-education-snapshot.md"
+    },
+    {
+      "step": 131,
+      "tool": "browser_take_screenshot",
+      "name": "education-screenshot",
+      "error": false,
+      "file": "131-education-screenshot.md"
+    },
+    {
+      "step": 132,
+      "tool": "browser_network_requests",
+      "name": "education-network",
+      "error": false,
+      "file": "132-education-network.md"
+    },
+    {
+      "step": 133,
+      "tool": "browser_network_request",
+      "name": "education-body-admin_educations",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 134,
+      "tool": "browser_navigate",
+      "name": "education-add-navigate",
+      "error": false,
+      "file": "134-education-add-navigate.md"
+    },
+    {
+      "step": 135,
+      "tool": "browser_wait_for",
+      "name": "education-add-wait",
+      "error": false,
+      "file": "135-education-add-wait.md"
+    },
+    {
+      "step": 136,
+      "tool": "browser_wait_for",
+      "name": "education-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 137,
+      "tool": "browser_snapshot",
+      "name": "education-add-snapshot",
+      "error": false,
+      "file": "137-education-add-snapshot.md"
+    },
+    {
+      "step": 138,
+      "tool": "browser_take_screenshot",
+      "name": "education-add-screenshot",
+      "error": false,
+      "file": "138-education-add-screenshot.md"
+    },
+    {
+      "step": 139,
+      "tool": "browser_network_requests",
+      "name": "education-add-network",
+      "error": false,
+      "file": "139-education-add-network.md"
+    },
+    {
+      "step": 140,
+      "tool": "browser_navigate",
+      "name": "licenses-navigate",
+      "error": false,
+      "file": "140-licenses-navigate.md"
+    },
+    {
+      "step": 141,
+      "tool": "browser_wait_for",
+      "name": "licenses-wait",
+      "error": false,
+      "file": "141-licenses-wait.md"
+    },
+    {
+      "step": 142,
+      "tool": "browser_wait_for",
+      "name": "licenses-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 143,
+      "tool": "browser_snapshot",
+      "name": "licenses-snapshot",
+      "error": false,
+      "file": "143-licenses-snapshot.md"
+    },
+    {
+      "step": 144,
+      "tool": "browser_take_screenshot",
+      "name": "licenses-screenshot",
+      "error": false,
+      "file": "144-licenses-screenshot.md"
+    },
+    {
+      "step": 145,
+      "tool": "browser_network_requests",
+      "name": "licenses-network",
+      "error": false,
+      "file": "145-licenses-network.md"
+    },
+    {
+      "step": 146,
+      "tool": "browser_network_request",
+      "name": "licenses-body-admin_licenses",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 147,
+      "tool": "browser_navigate",
+      "name": "license-add-navigate",
+      "error": false,
+      "file": "147-license-add-navigate.md"
+    },
+    {
+      "step": 148,
+      "tool": "browser_wait_for",
+      "name": "license-add-wait",
+      "error": false,
+      "file": "148-license-add-wait.md"
+    },
+    {
+      "step": 149,
+      "tool": "browser_wait_for",
+      "name": "license-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 150,
+      "tool": "browser_snapshot",
+      "name": "license-add-snapshot",
+      "error": false,
+      "file": "150-license-add-snapshot.md"
+    },
+    {
+      "step": 151,
+      "tool": "browser_take_screenshot",
+      "name": "license-add-screenshot",
+      "error": false,
+      "file": "151-license-add-screenshot.md"
+    },
+    {
+      "step": 152,
+      "tool": "browser_network_requests",
+      "name": "license-add-network",
+      "error": false,
+      "file": "152-license-add-network.md"
+    },
+    {
+      "step": 153,
+      "tool": "browser_navigate",
+      "name": "languages-navigate",
+      "error": false,
+      "file": "153-languages-navigate.md"
+    },
+    {
+      "step": 154,
+      "tool": "browser_wait_for",
+      "name": "languages-wait",
+      "error": false,
+      "file": "154-languages-wait.md"
+    },
+    {
+      "step": 155,
+      "tool": "browser_wait_for",
+      "name": "languages-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 156,
+      "tool": "browser_snapshot",
+      "name": "languages-snapshot",
+      "error": false,
+      "file": "156-languages-snapshot.md"
+    },
+    {
+      "step": 157,
+      "tool": "browser_take_screenshot",
+      "name": "languages-screenshot",
+      "error": false,
+      "file": "157-languages-screenshot.md"
+    },
+    {
+      "step": 158,
+      "tool": "browser_network_requests",
+      "name": "languages-network",
+      "error": false,
+      "file": "158-languages-network.md"
+    },
+    {
+      "step": 159,
+      "tool": "browser_network_request",
+      "name": "languages-body-admin_languages",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 160,
+      "tool": "browser_navigate",
+      "name": "language-add-navigate",
+      "error": false,
+      "file": "160-language-add-navigate.md"
+    },
+    {
+      "step": 161,
+      "tool": "browser_wait_for",
+      "name": "language-add-wait",
+      "error": false,
+      "file": "161-language-add-wait.md"
+    },
+    {
+      "step": 162,
+      "tool": "browser_wait_for",
+      "name": "language-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 163,
+      "tool": "browser_snapshot",
+      "name": "language-add-snapshot",
+      "error": false,
+      "file": "163-language-add-snapshot.md"
+    },
+    {
+      "step": 164,
+      "tool": "browser_take_screenshot",
+      "name": "language-add-screenshot",
+      "error": false,
+      "file": "164-language-add-screenshot.md"
+    },
+    {
+      "step": 165,
+      "tool": "browser_network_requests",
+      "name": "language-add-network",
+      "error": false,
+      "file": "165-language-add-network.md"
+    },
+    {
+      "step": 166,
+      "tool": "browser_navigate",
+      "name": "memberships-navigate",
+      "error": false,
+      "file": "166-memberships-navigate.md"
+    },
+    {
+      "step": 167,
+      "tool": "browser_wait_for",
+      "name": "memberships-wait",
+      "error": false,
+      "file": "167-memberships-wait.md"
+    },
+    {
+      "step": 168,
+      "tool": "browser_wait_for",
+      "name": "memberships-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 169,
+      "tool": "browser_snapshot",
+      "name": "memberships-snapshot",
+      "error": false,
+      "file": "169-memberships-snapshot.md"
+    },
+    {
+      "step": 170,
+      "tool": "browser_take_screenshot",
+      "name": "memberships-screenshot",
+      "error": false,
+      "file": "170-memberships-screenshot.md"
+    },
+    {
+      "step": 171,
+      "tool": "browser_network_requests",
+      "name": "memberships-network",
+      "error": false,
+      "file": "171-memberships-network.md"
+    },
+    {
+      "step": 172,
+      "tool": "browser_network_request",
+      "name": "memberships-body-admin_memberships",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 173,
+      "tool": "browser_navigate",
+      "name": "membership-add-navigate",
+      "error": false,
+      "file": "173-membership-add-navigate.md"
+    },
+    {
+      "step": 174,
+      "tool": "browser_wait_for",
+      "name": "membership-add-wait",
+      "error": false,
+      "file": "174-membership-add-wait.md"
+    },
+    {
+      "step": 175,
+      "tool": "browser_wait_for",
+      "name": "membership-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 176,
+      "tool": "browser_snapshot",
+      "name": "membership-add-snapshot",
+      "error": false,
+      "file": "176-membership-add-snapshot.md"
+    },
+    {
+      "step": 177,
+      "tool": "browser_take_screenshot",
+      "name": "membership-add-screenshot",
+      "error": false,
+      "file": "177-membership-add-screenshot.md"
+    },
+    {
+      "step": 178,
+      "tool": "browser_network_requests",
+      "name": "membership-add-network",
+      "error": false,
+      "file": "178-membership-add-network.md"
+    },
+    {
+      "step": 179,
+      "tool": "browser_navigate",
+      "name": "nationalities-navigate",
+      "error": false,
+      "file": "179-nationalities-navigate.md"
+    },
+    {
+      "step": 180,
+      "tool": "browser_wait_for",
+      "name": "nationalities-wait",
+      "error": false,
+      "file": "180-nationalities-wait.md"
+    },
+    {
+      "step": 181,
+      "tool": "browser_wait_for",
+      "name": "nationalities-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 182,
+      "tool": "browser_snapshot",
+      "name": "nationalities-snapshot",
+      "error": false,
+      "file": "182-nationalities-snapshot.md"
+    },
+    {
+      "step": 183,
+      "tool": "browser_take_screenshot",
+      "name": "nationalities-screenshot",
+      "error": false,
+      "file": "183-nationalities-screenshot.md"
+    },
+    {
+      "step": 184,
+      "tool": "browser_network_requests",
+      "name": "nationalities-network",
+      "error": false,
+      "file": "184-nationalities-network.md"
+    },
+    {
+      "step": 185,
+      "tool": "browser_network_request",
+      "name": "nationalities-body-admin_nationalities",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 186,
+      "tool": "browser_navigate",
+      "name": "nationality-add-navigate",
+      "error": false,
+      "file": "186-nationality-add-navigate.md"
+    },
+    {
+      "step": 187,
+      "tool": "browser_wait_for",
+      "name": "nationality-add-wait",
+      "error": false,
+      "file": "187-nationality-add-wait.md"
+    },
+    {
+      "step": 188,
+      "tool": "browser_wait_for",
+      "name": "nationality-add-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 189,
+      "tool": "browser_snapshot",
+      "name": "nationality-add-snapshot",
+      "error": false,
+      "file": "189-nationality-add-snapshot.md"
+    },
+    {
+      "step": 190,
+      "tool": "browser_take_screenshot",
+      "name": "nationality-add-screenshot",
+      "error": false,
+      "file": "190-nationality-add-screenshot.md"
+    },
+    {
+      "step": 191,
+      "tool": "browser_network_requests",
+      "name": "nationality-add-network",
+      "error": false,
+      "file": "191-nationality-add-network.md"
+    },
+    {
+      "step": 192,
+      "tool": "browser_navigate",
+      "name": "corporate-branding-navigate",
+      "error": false,
+      "file": "192-corporate-branding-navigate.md"
+    },
+    {
+      "step": 193,
+      "tool": "browser_wait_for",
+      "name": "corporate-branding-wait",
+      "error": false,
+      "file": "193-corporate-branding-wait.md"
+    },
+    {
+      "step": 194,
+      "tool": "browser_wait_for",
+      "name": "corporate-branding-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 195,
+      "tool": "browser_snapshot",
+      "name": "corporate-branding-snapshot",
+      "error": false,
+      "file": "195-corporate-branding-snapshot.md"
+    },
+    {
+      "step": 196,
+      "tool": "browser_take_screenshot",
+      "name": "corporate-branding-screenshot",
+      "error": false,
+      "file": "196-corporate-branding-screenshot.md"
+    },
+    {
+      "step": 197,
+      "tool": "browser_network_requests",
+      "name": "corporate-branding-network",
+      "error": false,
+      "file": "197-corporate-branding-network.md"
+    },
+    {
+      "step": 198,
+      "tool": "browser_network_request",
+      "name": "corporate-branding-body-admin_theme",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 199,
+      "tool": "browser_navigate",
+      "name": "email-config-navigate",
+      "error": false,
+      "file": "199-email-config-navigate.md"
+    },
+    {
+      "step": 200,
+      "tool": "browser_wait_for",
+      "name": "email-config-wait",
+      "error": false,
+      "file": "200-email-config-wait.md"
+    },
+    {
+      "step": 201,
+      "tool": "browser_wait_for",
+      "name": "email-config-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 202,
+      "tool": "browser_snapshot",
+      "name": "email-config-snapshot",
+      "error": false,
+      "file": "202-email-config-snapshot.md"
+    },
+    {
+      "step": 203,
+      "tool": "browser_take_screenshot",
+      "name": "email-config-screenshot",
+      "error": false,
+      "file": "203-email-config-screenshot.md"
+    },
+    {
+      "step": 204,
+      "tool": "browser_network_requests",
+      "name": "email-config-network",
+      "error": false,
+      "file": "204-email-config-network.md"
+    },
+    {
+      "step": 205,
+      "tool": "browser_network_request",
+      "name": "email-config-body-admin_email_configuration",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 206,
+      "tool": "browser_navigate",
+      "name": "email-subscriptions-navigate",
+      "error": false,
+      "file": "206-email-subscriptions-navigate.md"
+    },
+    {
+      "step": 207,
+      "tool": "browser_wait_for",
+      "name": "email-subscriptions-wait",
+      "error": false,
+      "file": "207-email-subscriptions-wait.md"
+    },
+    {
+      "step": 208,
+      "tool": "browser_wait_for",
+      "name": "email-subscriptions-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 209,
+      "tool": "browser_snapshot",
+      "name": "email-subscriptions-snapshot",
+      "error": false,
+      "file": "209-email-subscriptions-snapshot.md"
+    },
+    {
+      "step": 210,
+      "tool": "browser_take_screenshot",
+      "name": "email-subscriptions-screenshot",
+      "error": false,
+      "file": "210-email-subscriptions-screenshot.md"
+    },
+    {
+      "step": 211,
+      "tool": "browser_network_requests",
+      "name": "email-subscriptions-network",
+      "error": false,
+      "file": "211-email-subscriptions-network.md"
+    },
+    {
+      "step": 212,
+      "tool": "browser_network_request",
+      "name": "email-subscriptions-body-admin_email_subscriptions",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 213,
+      "tool": "browser_navigate",
+      "name": "localization-navigate",
+      "error": false,
+      "file": "213-localization-navigate.md"
+    },
+    {
+      "step": 214,
+      "tool": "browser_wait_for",
+      "name": "localization-wait",
+      "error": false,
+      "file": "214-localization-wait.md"
+    },
+    {
+      "step": 215,
+      "tool": "browser_wait_for",
+      "name": "localization-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 216,
+      "tool": "browser_snapshot",
+      "name": "localization-snapshot",
+      "error": false,
+      "file": "216-localization-snapshot.md"
+    },
+    {
+      "step": 217,
+      "tool": "browser_take_screenshot",
+      "name": "localization-screenshot",
+      "error": false,
+      "file": "217-localization-screenshot.md"
+    },
+    {
+      "step": 218,
+      "tool": "browser_network_requests",
+      "name": "localization-network",
+      "error": false,
+      "file": "218-localization-network.md"
+    },
+    {
+      "step": 219,
+      "tool": "browser_network_request",
+      "name": "localization-body-admin_localization",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 220,
+      "tool": "browser_navigate",
+      "name": "language-packages-navigate",
+      "error": false,
+      "file": "220-language-packages-navigate.md"
+    },
+    {
+      "step": 221,
+      "tool": "browser_wait_for",
+      "name": "language-packages-wait",
+      "error": false,
+      "file": "221-language-packages-wait.md"
+    },
+    {
+      "step": 222,
+      "tool": "browser_wait_for",
+      "name": "language-packages-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 223,
+      "tool": "browser_snapshot",
+      "name": "language-packages-snapshot",
+      "error": false,
+      "file": "223-language-packages-snapshot.md"
+    },
+    {
+      "step": 224,
+      "tool": "browser_take_screenshot",
+      "name": "language-packages-screenshot",
+      "error": false,
+      "file": "224-language-packages-screenshot.md"
+    },
+    {
+      "step": 225,
+      "tool": "browser_network_requests",
+      "name": "language-packages-network",
+      "error": false,
+      "file": "225-language-packages-network.md"
+    },
+    {
+      "step": 226,
+      "tool": "browser_network_request",
+      "name": "language-packages-body-admin_i18n_languages",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 227,
+      "tool": "browser_navigate",
+      "name": "modules-navigate",
+      "error": false,
+      "file": "227-modules-navigate.md"
+    },
+    {
+      "step": 228,
+      "tool": "browser_wait_for",
+      "name": "modules-wait",
+      "error": false,
+      "file": "228-modules-wait.md"
+    },
+    {
+      "step": 229,
+      "tool": "browser_wait_for",
+      "name": "modules-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 230,
+      "tool": "browser_snapshot",
+      "name": "modules-snapshot",
+      "error": false,
+      "file": "230-modules-snapshot.md"
+    },
+    {
+      "step": 231,
+      "tool": "browser_take_screenshot",
+      "name": "modules-screenshot",
+      "error": false,
+      "file": "231-modules-screenshot.md"
+    },
+    {
+      "step": 232,
+      "tool": "browser_network_requests",
+      "name": "modules-network",
+      "error": false,
+      "file": "232-modules-network.md"
+    },
+    {
+      "step": 233,
+      "tool": "browser_network_request",
+      "name": "modules-body-admin_modules",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 234,
+      "tool": "browser_navigate",
+      "name": "social-auth-navigate",
+      "error": false,
+      "file": "234-social-auth-navigate.md"
+    },
+    {
+      "step": 235,
+      "tool": "browser_wait_for",
+      "name": "social-auth-wait",
+      "error": true,
+      "file": "235-social-auth-wait.md"
+    },
+    {
+      "step": 236,
+      "tool": "browser_wait_for",
+      "name": "social-auth-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 237,
+      "tool": "browser_snapshot",
+      "name": "social-auth-snapshot",
+      "error": false,
+      "file": "237-social-auth-snapshot.md"
+    },
+    {
+      "step": 238,
+      "tool": "browser_take_screenshot",
+      "name": "social-auth-screenshot",
+      "error": false,
+      "file": "238-social-auth-screenshot.md"
+    },
+    {
+      "step": 239,
+      "tool": "browser_network_requests",
+      "name": "social-auth-network",
+      "error": false,
+      "file": "239-social-auth-network.md"
+    },
+    {
+      "step": 240,
+      "tool": "browser_network_request",
+      "name": "social-auth-body-auth_openid_providers",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 241,
+      "tool": "browser_navigate",
+      "name": "oauth-clients-navigate",
+      "error": false,
+      "file": "241-oauth-clients-navigate.md"
+    },
+    {
+      "step": 242,
+      "tool": "browser_wait_for",
+      "name": "oauth-clients-wait",
+      "error": false,
+      "file": "242-oauth-clients-wait.md"
+    },
+    {
+      "step": 243,
+      "tool": "browser_wait_for",
+      "name": "oauth-clients-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 244,
+      "tool": "browser_snapshot",
+      "name": "oauth-clients-snapshot",
+      "error": false,
+      "file": "244-oauth-clients-snapshot.md"
+    },
+    {
+      "step": 245,
+      "tool": "browser_take_screenshot",
+      "name": "oauth-clients-screenshot",
+      "error": false,
+      "file": "245-oauth-clients-screenshot.md"
+    },
+    {
+      "step": 246,
+      "tool": "browser_network_requests",
+      "name": "oauth-clients-network",
+      "error": false,
+      "file": "246-oauth-clients-network.md"
+    },
+    {
+      "step": 247,
+      "tool": "browser_network_request",
+      "name": "oauth-clients-body-admin_oauth_clients",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 248,
+      "tool": "browser_navigate",
+      "name": "ldap-navigate",
+      "error": false,
+      "file": "248-ldap-navigate.md"
+    },
+    {
+      "step": 249,
+      "tool": "browser_wait_for",
+      "name": "ldap-wait",
+      "error": false,
+      "file": "249-ldap-wait.md"
+    },
+    {
+      "step": 250,
+      "tool": "browser_wait_for",
+      "name": "ldap-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 251,
+      "tool": "browser_snapshot",
+      "name": "ldap-snapshot",
+      "error": false,
+      "file": "251-ldap-snapshot.md"
+    },
+    {
+      "step": 252,
+      "tool": "browser_take_screenshot",
+      "name": "ldap-screenshot",
+      "error": false,
+      "file": "252-ldap-screenshot.md"
+    },
+    {
+      "step": 253,
+      "tool": "browser_network_requests",
+      "name": "ldap-network",
+      "error": false,
+      "file": "253-ldap-network.md"
+    },
+    {
+      "step": 254,
+      "tool": "browser_network_request",
+      "name": "ldap-body-admin_ldap_config",
+      "error": false,
+      "file": null
+    }
+  ]
+}

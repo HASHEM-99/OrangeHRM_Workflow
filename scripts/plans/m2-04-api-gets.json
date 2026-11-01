@@ -1,0 +1,341 @@
+[
+ {
+  "macro": "login"
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-default",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-limit2",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?limit=2&offset=0', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?limit=2&offset=0', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-limit2-offset2",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?limit=2&offset=2', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?limit=2&offset=2', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-sort-desc",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?limit=5&sortField=u.userName&sortOrder=DESC', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?limit=5&sortField=u.userName&sortOrder=DESC', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-filter-username",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?username=Admin', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?username=Admin', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-filter-role-admin",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?userRoleId=1', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?userRoleId=1', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-filter-role-ess",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?userRoleId=2', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?userRoleId=2', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-filter-status-false",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?status=false', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?status=false', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-unknown-param",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?foo=bar', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?foo=bar', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-bad-sortfield",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?sortField=password', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?sortField=password', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-bad-sortorder",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?sortOrder=UP', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?sortOrder=UP', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-negative-limit",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users?limit=-1', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users?limit=-1', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-one-missing",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users/999999', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users/999999', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-users-one-nonnumeric",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/users/abc', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/users/abc', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-username-check-existing",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/validation/user-name?userName=Admin', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/validation/user-name?userName=Admin', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-username-check-new",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/validation/user-name?userName=qa_ai_m2_probe_1029', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/validation/user-name?userName=qa_ai_m2_probe_1029', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-username-check-case",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/validation/user-name?userName=admin', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/validation/user-name?userName=admin', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-job-titles-default",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/job-titles', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/job-titles', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-job-titles-sort-desc",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/job-titles?limit=3&sortField=jt.jobTitleName&sortOrder=DESC', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/job-titles?limit=3&sortField=jt.jobTitleName&sortOrder=DESC', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-job-titles-one-missing",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/job-titles/999999', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/job-titles/999999', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-job-categories-badsort",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/job-categories?sortField=x.name', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/job-categories?sortField=x.name', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-employment-statuses",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/employment-statuses', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/employment-statuses', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-pay-grades",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/pay-grades', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/pay-grades', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-work-shifts",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/work-shifts', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/work-shifts', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-work-shift-employees",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/work-shifts/employees?limit=5', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/work-shifts/employees?limit=5', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-locations",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/locations', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/locations', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-subunits",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/subunits', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/subunits', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-subunits-one-root",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/subunits/1', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/subunits/1', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-organization",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/organization', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/organization', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-skills",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/skills?limit=3', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/skills?limit=3', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-educations",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/educations', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/educations', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-licenses",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/licenses', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/licenses', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-languages",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/languages', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/languages', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-memberships",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/memberships', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/memberships', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-nationalities",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/nationalities?limit=3', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/nationalities?limit=3', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-nationalities-total",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/nationalities?limit=1', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/nationalities?limit=1', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-email-configuration",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/email-configuration', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/email-configuration', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-email-subscriptions",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/email-subscriptions', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/email-subscriptions', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-localization",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/localization', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/localization', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-i18n-languages-active",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/i18n/languages?activeOnly=true', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/i18n/languages?activeOnly=true', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-modules",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/modules', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/modules', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-theme",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/theme', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/theme', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-oauth-clients",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/oauth-clients', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/oauth-clients', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-openid-providers",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/auth/openid-providers', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/auth/openid-providers', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-ldap-config",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/admin/ldap-config', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/admin/ldap-config', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-unique-jobtitle",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/core/validation/unique?entityName=JobTitle&attributeName=jobTitleName&value=Account%20Assistant', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/core/validation/unique?entityName=JobTitle&attributeName=jobTitleName&value=Account%20Assistant', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-core-about",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/core/about', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/core/about', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ },
+ {
+  "tool": "browser_evaluate",
+  "name": "api-data-groups",
+  "args": {
+   "function": "async () => { const r = await fetch('/web/index.php/api/v2/core/data-groups', { method: 'GET', headers: { Accept: 'application/json' } }); const t = await r.text(); return JSON.stringify({ request: 'GET /api/v2/core/data-groups', status: r.status, body: t.length > 6000 ? t.slice(0, 6000) + '...[truncated]' : t }); }"
+  }
+ }
+]

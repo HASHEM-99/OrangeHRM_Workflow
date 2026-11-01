@@ -1,0 +1,28 @@
+EXP-028 evidence: TC-NAV-002 reruns after EXP-025 (H2), 2026-10-31. Read-only; no cookies, headers or credentials.
+Source: Playwright traces test-results/<run>/output/specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly/trace.zip (network entries only).
+
+## run 20261031T214603Z (time UTC, status, duration, path; status -1 = no response before the test ended)
+21:46:33.785 200 864ms /web/index.php/admin/viewSystemUsers
+21:46:34.852 200 2135ms /web/dist/css/app.css?v=1783336755185
+21:46:34.852 200 3426ms /web/dist/css/chunk-vendors.css?v=1783336755185
+21:46:34.852 -1 -1ms /web/dist/js/chunk-vendors.js?v=1783336755185
+21:46:34.852 -1 -1ms /web/dist/js/app.js?v=1783336755185
+
+## run 20261031T214713Z (time UTC, status, duration, path; status -1 = no response before the test ended)
+21:47:24.913 200 740ms /web/index.php/admin/viewSystemUsers
+21:47:25.497 200 1642ms /web/dist/css/chunk-vendors.css?v=1783336755185
+21:47:25.497 200 1712ms /web/dist/css/app.css?v=1783336755185
+21:47:25.498 -1 -1ms /web/dist/js/chunk-vendors.js?v=1783336755185
+21:47:25.498 -1 -1ms /web/dist/js/app.js?v=1783336755185
+
+## run 20261031T214959Z (time UTC, status, duration, path; status -1 = no response before the test ended)
+21:50:43.607 200 466ms /web/index.php/admin/viewSystemUsers
+21:50:44.019 200 1211ms /web/dist/css/chunk-vendors.css?v=1783336755185
+21:50:44.020 200 2201ms /web/dist/css/app.css?v=1783336755185
+21:50:44.020 -1 -1ms /web/dist/js/chunk-vendors.js?v=1783336755185
+21:50:44.020 -1 -1ms /web/dist/js/app.js?v=1783336755185
+
+## direct downloads with curl (UTC, file, HTTP, seconds); the test's waitForResponse limit is actionTimeout 20 s
+21:49:06 chunk-vendors.js 200 20.99 s (1,710,509 B); app.js 200 24.04 s (1,543,787 B)
+21:49:16 chunk-vendors.js 200 16.68 s; 21:49:33 app.js 200 8.50 s; 21:49:42 chunk-vendors.js 200 4.45 s; 21:49:46 app.js 200 7.81 s
+Login page (auth/login) at 21:07, 21:12, 21:47: HTTP 200 in 0.36-1.09 s.

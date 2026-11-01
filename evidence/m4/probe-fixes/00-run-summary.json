@@ -1,0 +1,198 @@
+{
+  "plan": "C:/Users/<user>/AppData/Local/Temp/claude/c--Hashem-1--Software-Testing-Orange-HRM/1bd554af-7b33-4110-91a2-f4e354176f51/scratchpad/probe-fix.json",
+  "outDir": "evidence/m4/probe-fixes",
+  "startedAt": "2026-10-30T12:59:00.619Z",
+  "durationMs": 133660,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_navigate",
+      "name": "users-navigate",
+      "error": false,
+      "file": "08-users-navigate.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_wait_for",
+      "name": "users-wait",
+      "error": false,
+      "file": "09-users-wait.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_wait_for",
+      "name": "users-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 11,
+      "tool": "browser_snapshot",
+      "name": "users-snapshot",
+      "error": false,
+      "file": "11-users-snapshot.md"
+    },
+    {
+      "step": 12,
+      "tool": "browser_click",
+      "name": "edit-user",
+      "error": false,
+      "file": "12-edit-user.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_wait_for",
+      "name": "wait-edit",
+      "error": false,
+      "file": "13-wait-edit.md"
+    },
+    {
+      "step": 14,
+      "tool": "browser_wait_for",
+      "name": "settle",
+      "error": false,
+      "file": "14-settle.md"
+    },
+    {
+      "step": 15,
+      "tool": "browser_click",
+      "name": "tick-change-password",
+      "error": false,
+      "file": "15-tick-change-password.md"
+    },
+    {
+      "step": 16,
+      "tool": "browser_wait_for",
+      "name": "settle2",
+      "error": false,
+      "file": "16-settle2.md"
+    },
+    {
+      "step": 17,
+      "tool": "browser_evaluate",
+      "name": "password-fields",
+      "error": false,
+      "file": "17-password-fields.md"
+    },
+    {
+      "step": 18,
+      "tool": "browser_navigate",
+      "name": "leave-without-saving",
+      "error": false,
+      "file": "18-leave-without-saving.md"
+    },
+    {
+      "step": 19,
+      "tool": "browser_wait_for",
+      "name": "wait-structure",
+      "error": false,
+      "file": "19-wait-structure.md"
+    },
+    {
+      "step": 20,
+      "tool": "browser_wait_for",
+      "name": "settle3",
+      "error": false,
+      "file": "20-settle3.md"
+    },
+    {
+      "step": 21,
+      "tool": "browser_evaluate",
+      "name": "spinners-page",
+      "error": false,
+      "file": "21-spinners-page.md"
+    },
+    {
+      "step": 22,
+      "tool": "browser_click",
+      "name": "edit-on",
+      "error": false,
+      "file": "22-edit-on.md"
+    },
+    {
+      "step": 23,
+      "tool": "browser_click",
+      "name": "add-dialog",
+      "error": false,
+      "file": "23-add-dialog.md"
+    },
+    {
+      "step": 24,
+      "tool": "browser_wait_for",
+      "name": "settle4",
+      "error": false,
+      "file": "24-settle4.md"
+    },
+    {
+      "step": 25,
+      "tool": "browser_evaluate",
+      "name": "spinners-dialog",
+      "error": false,
+      "file": "25-spinners-dialog.md"
+    },
+    {
+      "step": 26,
+      "tool": "browser_click",
+      "name": "cancel",
+      "error": false,
+      "file": "26-cancel.md"
+    },
+    {
+      "step": 27,
+      "tool": "browser_click",
+      "name": "edit-off",
+      "error": false,
+      "file": "27-edit-off.md"
+    }
+  ]
+}

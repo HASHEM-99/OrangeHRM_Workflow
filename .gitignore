@@ -6,6 +6,8 @@
 *.key
 **/auth-state*.json
 **/storageState*.json
+# saved login sessions of the M5 suite, whatever the file name (R5.26)
+tests/.auth/
 .claude/settings.local.json
 
 # Node / Playwright
@@ -21,7 +23,19 @@ evidence/playwright-mcp/
 # OS / IDE
 .DS_Store
 Thumbs.db
-.idea/workspace.xml
-.idea/shelf/
+# IntelliJ: only the shared project files are versioned (R5.27); workspace.xml, shelf/ and anything else stay local
+.idea/*
+!.idea/.gitignore
+!.idea/*.iml
+!.idea/misc.xml
+!.idea/modules.xml
+!.idea/vcs.xml
 .vscode/*
 !.vscode/extensions.json
+
+# M4 screenshot showing the demo credentials: kept unchanged as the original; the reports use the
+# .redacted.png copy (R5.1, scripts/m4/redact-screenshot.mjs)
+evidence/m4/shots/TC-AUTH-002_admin-logs-out_PASS.png
+
+# M3 screenshot showing the demo credentials: kept unchanged as the original; use the .redacted.png copy (R5.2)
+evidence/m3/01-needs-review-exploration/nosession-users.png

@@ -1,0 +1,107 @@
+{
+  "plan": "C:/Users/<user>/AppData/Local/Temp/probe-country.json",
+  "outDir": "evidence/m4/probe-country",
+  "startedAt": "2026-10-29T23:03:41.897Z",
+  "durationMs": 129263,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_navigate",
+      "name": "add-location-navigate",
+      "error": false,
+      "file": "08-add-location-navigate.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_wait_for",
+      "name": "add-location-wait",
+      "error": false,
+      "file": "09-add-location-wait.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_wait_for",
+      "name": "add-location-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 11,
+      "tool": "browser_snapshot",
+      "name": "add-location-snapshot",
+      "error": false,
+      "file": "11-add-location-snapshot.md"
+    },
+    {
+      "step": 12,
+      "tool": "browser_click",
+      "name": "country-open",
+      "error": false,
+      "file": "12-country-open.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_snapshot",
+      "name": "country-options",
+      "error": false,
+      "file": "13-country-options.md"
+    },
+    {
+      "step": 14,
+      "tool": "browser_press_key",
+      "name": "close",
+      "error": false,
+      "file": "14-close.md"
+    }
+  ]
+}

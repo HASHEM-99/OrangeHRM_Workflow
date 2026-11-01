@@ -1,0 +1,511 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/nationality
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f139e179]:
+  - row [ref=f139e181]:
+    - cell "" [ref=f139e182]:
+      - generic [ref=f139e185] [cursor=pointer]:
+        - checkbox "" [ref=f139e186]
+        - generic [ref=f139e187]: 
+    - cell "Afghan" [ref=f139e189]
+    - cell [ref=f139e191]:
+      - generic [ref=f139e192]:
+        - button "" [ref=f139e193] [cursor=pointer]
+        - button "" [ref=f139e195] [cursor=pointer]
+  - row [ref=f139e198]:
+    - cell "" [ref=f139e199]:
+      - generic [ref=f139e202] [cursor=pointer]:
+        - checkbox "" [ref=f139e203]
+        - generic [ref=f139e204]: 
+    - cell "Albanian" [ref=f139e206]
+    - cell [ref=f139e208]:
+      - generic [ref=f139e209]:
+        - button "" [ref=f139e210] [cursor=pointer]
+        - button "" [ref=f139e212] [cursor=pointer]
+  - row [ref=f139e215]:
+    - cell "" [ref=f139e216]:
+      - generic [ref=f139e219] [cursor=pointer]:
+        - checkbox "" [ref=f139e220]
+        - generic [ref=f139e221]: 
+    - cell "Algerian" [ref=f139e223]
+    - cell [ref=f139e225]:
+      - generic [ref=f139e226]:
+        - button "" [ref=f139e227] [cursor=pointer]
+        - button "" [ref=f139e229] [cursor=pointer]
+  - row [ref=f139e232]:
+    - cell "" [ref=f139e233]:
+      - generic [ref=f139e236] [cursor=pointer]:
+        - checkbox "" [ref=f139e237]
+        - generic [ref=f139e238]: 
+    - cell "American" [ref=f139e240]
+    - cell [ref=f139e242]:
+      - generic [ref=f139e243]:
+        - button "" [ref=f139e244] [cursor=pointer]
+        - button "" [ref=f139e246] [cursor=pointer]
+  - row [ref=f139e249]:
+    - cell "" [ref=f139e250]:
+      - generic [ref=f139e253] [cursor=pointer]:
+        - checkbox "" [ref=f139e254]
+        - generic [ref=f139e255]: 
+    - cell "Andorran" [ref=f139e257]
+    - cell [ref=f139e259]:
+      - generic [ref=f139e260]:
+        - button "" [ref=f139e261] [cursor=pointer]
+        - button "" [ref=f139e263] [cursor=pointer]
+  - row [ref=f139e266]:
+    - cell "" [ref=f139e267]:
+      - generic [ref=f139e270] [cursor=pointer]:
+        - checkbox "" [ref=f139e271]
+        - generic [ref=f139e272]: 
+    - cell "Angolan" [ref=f139e274]
+    - cell [ref=f139e276]:
+      - generic [ref=f139e277]:
+        - button "" [ref=f139e278] [cursor=pointer]
+        - button "" [ref=f139e280] [cursor=pointer]
+  - row [ref=f139e283]:
+    - cell "" [ref=f139e284]:
+      - generic [ref=f139e287] [cursor=pointer]:
+        - checkbox "" [ref=f139e288]
+        - generic [ref=f139e289]: 
+    - cell "Antiguans" [ref=f139e291]
+    - cell [ref=f139e293]:
+      - generic [ref=f139e294]:
+        - button "" [ref=f139e295] [cursor=pointer]
+        - button "" [ref=f139e297] [cursor=pointer]
+  - row [ref=f139e300]:
+    - cell "" [ref=f139e301]:
+      - generic [ref=f139e304] [cursor=pointer]:
+        - checkbox "" [ref=f139e305]
+        - generic [ref=f139e306]: 
+    - cell "Argentinean" [ref=f139e308]
+    - cell [ref=f139e310]:
+      - generic [ref=f139e311]:
+        - button "" [ref=f139e312] [cursor=pointer]
+        - button "" [ref=f139e314] [cursor=pointer]
+  - row [ref=f139e317]:
+    - cell "" [ref=f139e318]:
+      - generic [ref=f139e321] [cursor=pointer]:
+        - checkbox "" [ref=f139e322]
+        - generic [ref=f139e323]: 
+    - cell "Armenian" [ref=f139e325]
+    - cell [ref=f139e327]:
+      - generic [ref=f139e328]:
+        - button "" [ref=f139e329] [cursor=pointer]
+        - button "" [ref=f139e331] [cursor=pointer]
+  - row [ref=f139e334]:
+    - cell "" [ref=f139e335]:
+      - generic [ref=f139e338] [cursor=pointer]:
+        - checkbox "" [ref=f139e339]
+        - generic [ref=f139e340]: 
+    - cell "Australian" [ref=f139e342]
+    - cell [ref=f139e344]:
+      - generic [ref=f139e345]:
+        - button "" [ref=f139e346] [cursor=pointer]
+        - button "" [ref=f139e348] [cursor=pointer]
+  - row [ref=f139e351]:
+    - cell "" [ref=f139e352]:
+      - generic [ref=f139e355] [cursor=pointer]:
+        - checkbox "" [ref=f139e356]
+        - generic [ref=f139e357]: 
+    - cell "Austrian" [ref=f139e359]
+    - cell [ref=f139e361]:
+      - generic [ref=f139e362]:
+        - button "" [ref=f139e363] [cursor=pointer]
+        - button "" [ref=f139e365] [cursor=pointer]
+  - row [ref=f139e368]:
+    - cell "" [ref=f139e369]:
+      - generic [ref=f139e372] [cursor=pointer]:
+        - checkbox "" [ref=f139e373]
+        - generic [ref=f139e374]: 
+    - cell "Azerbaijani" [ref=f139e376]
+    - cell [ref=f139e378]:
+      - generic [ref=f139e379]:
+        - button "" [ref=f139e380] [cursor=pointer]
+        - button "" [ref=f139e382] [cursor=pointer]
+  - row [ref=f139e385]:
+    - cell "" [ref=f139e386]:
+      - generic [ref=f139e389] [cursor=pointer]:
+        - checkbox "" [ref=f139e390]
+        - generic [ref=f139e391]: 
+    - cell "Bahamian" [ref=f139e393]
+    - cell [ref=f139e395]:
+      - generic [ref=f139e396]:
+        - button "" [ref=f139e397] [cursor=pointer]
+        - button "" [ref=f139e399] [cursor=pointer]
+  - row [ref=f139e402]:
+    - cell "" [ref=f139e403]:
+      - generic [ref=f139e406] [cursor=pointer]:
+        - checkbox "" [ref=f139e407]
+        - generic [ref=f139e408]: 
+    - cell "Bahraini" [ref=f139e410]
+    - cell [ref=f139e412]:
+      - generic [ref=f139e413]:
+        - button "" [ref=f139e414] [cursor=pointer]
+        - button "" [ref=f139e416] [cursor=pointer]
+  - row [ref=f139e419]:
+    - cell "" [ref=f139e420]:
+      - generic [ref=f139e423] [cursor=pointer]:
+        - checkbox "" [ref=f139e424]
+        - generic [ref=f139e425]: 
+    - cell "Bangladeshi" [ref=f139e427]
+    - cell [ref=f139e429]:
+      - generic [ref=f139e430]:
+        - button "" [ref=f139e431] [cursor=pointer]
+        - button "" [ref=f139e433] [cursor=pointer]
+  - row [ref=f139e436]:
+    - cell "" [ref=f139e437]:
+      - generic [ref=f139e440] [cursor=pointer]:
+        - checkbox "" [ref=f139e441]
+        - generic [ref=f139e442]: 
+    - cell "Barbadian" [ref=f139e444]
+    - cell [ref=f139e446]:
+      - generic [ref=f139e447]:
+        - button "" [ref=f139e448] [cursor=pointer]
+        - button "" [ref=f139e450] [cursor=pointer]
+  - row [ref=f139e453]:
+    - cell "" [ref=f139e454]:
+      - generic [ref=f139e457] [cursor=pointer]:
+        - checkbox "" [ref=f139e458]
+        - generic [ref=f139e459]: 
+    - cell "Barbudans" [ref=f139e461]
+    - cell [ref=f139e463]:
+      - generic [ref=f139e464]:
+        - button "" [ref=f139e465] [cursor=pointer]
+        - button "" [ref=f139e467] [cursor=pointer]
+  - row [ref=f139e470]:
+    - cell "" [ref=f139e471]:
+      - generic [ref=f139e474] [cursor=pointer]:
+        - checkbox "" [ref=f139e475]
+        - generic [ref=f139e476]: 
+    - cell "Batswana" [ref=f139e478]
+    - cell [ref=f139e480]:
+      - generic [ref=f139e481]:
+        - button "" [ref=f139e482] [cursor=pointer]
+        - button "" [ref=f139e484] [cursor=pointer]
+  - row [ref=f139e487]:
+    - cell "" [ref=f139e488]:
+      - generic [ref=f139e491] [cursor=pointer]:
+        - checkbox "" [ref=f139e492]
+        - generic [ref=f139e493]: 
+    - cell "Belarusian" [ref=f139e495]
+    - cell [ref=f139e497]:
+      - generic [ref=f139e498]:
+        - button "" [ref=f139e499] [cursor=pointer]
+        - button "" [ref=f139e501] [cursor=pointer]
+  - row [ref=f139e504]:
+    - cell "" [ref=f139e505]:
+      - generic [ref=f139e508] [cursor=pointer]:
+        - checkbox "" [ref=f139e509]
+        - generic [ref=f139e510]: 
+    - cell "Belgian" [ref=f139e512]
+    - cell [ref=f139e514]:
+      - generic [ref=f139e515]:
+        - button "" [ref=f139e516] [cursor=pointer]
+        - button "" [ref=f139e518] [cursor=pointer]
+  - row [ref=f139e521]:
+    - cell "" [ref=f139e522]:
+      - generic [ref=f139e525] [cursor=pointer]:
+        - checkbox "" [ref=f139e526]
+        - generic [ref=f139e527]: 
+    - cell "Belizean" [ref=f139e529]
+    - cell [ref=f139e531]:
+      - generic [ref=f139e532]:
+        - button "" [ref=f139e533] [cursor=pointer]
+        - button "" [ref=f139e535] [cursor=pointer]
+  - row [ref=f139e538]:
+    - cell "" [ref=f139e539]:
+      - generic [ref=f139e542] [cursor=pointer]:
+        - checkbox "" [ref=f139e543]
+        - generic [ref=f139e544]: 
+    - cell "Beninese" [ref=f139e546]
+    - cell [ref=f139e548]:
+      - generic [ref=f139e549]:
+        - button "" [ref=f139e550] [cursor=pointer]
+        - button "" [ref=f139e552] [cursor=pointer]
+  - row [ref=f139e555]:
+    - cell "" [ref=f139e556]:
+      - generic [ref=f139e559] [cursor=pointer]:
+        - checkbox "" [ref=f139e560]
+        - generic [ref=f139e561]: 
+    - cell "Bhutanese" [ref=f139e563]
+    - cell [ref=f139e565]:
+      - generic [ref=f139e566]:
+        - button "" [ref=f139e567] [cursor=pointer]
+        - button "" [ref=f139e569] [cursor=pointer]
+  - row [ref=f139e572]:
+    - cell "" [ref=f139e573]:
+      - generic [ref=f139e576] [cursor=pointer]:
+        - checkbox "" [ref=f139e577]
+        - generic [ref=f139e578]: 
+    - cell "Bolivian" [ref=f139e580]
+    - cell [ref=f139e582]:
+      - generic [ref=f139e583]:
+        - button "" [ref=f139e584] [cursor=pointer]
+        - button "" [ref=f139e586] [cursor=pointer]
+  - row [ref=f139e589]:
+    - cell "" [ref=f139e590]:
+      - generic [ref=f139e593] [cursor=pointer]:
+        - checkbox "" [ref=f139e594]
+        - generic [ref=f139e595]: 
+    - cell "Bosnian" [ref=f139e597]
+    - cell [ref=f139e599]:
+      - generic [ref=f139e600]:
+        - button "" [ref=f139e601] [cursor=pointer]
+        - button "" [ref=f139e603] [cursor=pointer]
+  - row [ref=f139e606]:
+    - cell "" [ref=f139e607]:
+      - generic [ref=f139e610] [cursor=pointer]:
+        - checkbox "" [ref=f139e611]
+        - generic [ref=f139e612]: 
+    - cell "Brazilian" [ref=f139e614]
+    - cell [ref=f139e616]:
+      - generic [ref=f139e617]:
+        - button "" [ref=f139e618] [cursor=pointer]
+        - button "" [ref=f139e620] [cursor=pointer]
+  - row [ref=f139e623]:
+    - cell "" [ref=f139e624]:
+      - generic [ref=f139e627] [cursor=pointer]:
+        - checkbox "" [ref=f139e628]
+        - generic [ref=f139e629]: 
+    - cell "British" [ref=f139e631]
+    - cell [ref=f139e633]:
+      - generic [ref=f139e634]:
+        - button "" [ref=f139e635] [cursor=pointer]
+        - button "" [ref=f139e637] [cursor=pointer]
+  - row [ref=f139e640]:
+    - cell "" [ref=f139e641]:
+      - generic [ref=f139e644] [cursor=pointer]:
+        - checkbox "" [ref=f139e645]
+        - generic [ref=f139e646]: 
+    - cell "Bruneian" [ref=f139e648]
+    - cell [ref=f139e650]:
+      - generic [ref=f139e651]:
+        - button "" [ref=f139e652] [cursor=pointer]
+        - button "" [ref=f139e654] [cursor=pointer]
+  - row [ref=f139e657]:
+    - cell "" [ref=f139e658]:
+      - generic [ref=f139e661] [cursor=pointer]:
+        - checkbox "" [ref=f139e662]
+        - generic [ref=f139e663]: 
+    - cell "Bulgarian" [ref=f139e665]
+    - cell [ref=f139e667]:
+      - generic [ref=f139e668]:
+        - button "" [ref=f139e669] [cursor=pointer]
+        - button "" [ref=f139e671] [cursor=pointer]
+  - row [ref=f139e674]:
+    - cell "" [ref=f139e675]:
+      - generic [ref=f139e678] [cursor=pointer]:
+        - checkbox "" [ref=f139e679]
+        - generic [ref=f139e680]: 
+    - cell "Burkinabe" [ref=f139e682]
+    - cell [ref=f139e684]:
+      - generic [ref=f139e685]:
+        - button "" [ref=f139e686] [cursor=pointer]
+        - button "" [ref=f139e688] [cursor=pointer]
+  - row [ref=f139e691]:
+    - cell "" [ref=f139e692]:
+      - generic [ref=f139e695] [cursor=pointer]:
+        - checkbox "" [ref=f139e696]
+        - generic [ref=f139e697]: 
+    - cell "Burmese" [ref=f139e699]
+    - cell [ref=f139e701]:
+      - generic [ref=f139e702]:
+        - button "" [ref=f139e703] [cursor=pointer]
+        - button "" [ref=f139e705] [cursor=pointer]
+  - row [ref=f139e708]:
+    - cell "" [ref=f139e709]:
+      - generic [ref=f139e712] [cursor=pointer]:
+        - checkbox "" [ref=f139e713]
+        - generic [ref=f139e714]: 
+    - cell "Burundian" [ref=f139e716]
+    - cell [ref=f139e718]:
+      - generic [ref=f139e719]:
+        - button "" [ref=f139e720] [cursor=pointer]
+        - button "" [ref=f139e722] [cursor=pointer]
+  - row [ref=f139e725]:
+    - cell "" [ref=f139e726]:
+      - generic [ref=f139e729] [cursor=pointer]:
+        - checkbox "" [ref=f139e730]
+        - generic [ref=f139e731]: 
+    - cell "Cambodian" [ref=f139e733]
+    - cell [ref=f139e735]:
+      - generic [ref=f139e736]:
+        - button "" [ref=f139e737] [cursor=pointer]
+        - button "" [ref=f139e739] [cursor=pointer]
+  - row [ref=f139e742]:
+    - cell "" [ref=f139e743]:
+      - generic [ref=f139e746] [cursor=pointer]:
+        - checkbox "" [ref=f139e747]
+        - generic [ref=f139e748]: 
+    - cell "Cameroonian" [ref=f139e750]
+    - cell [ref=f139e752]:
+      - generic [ref=f139e753]:
+        - button "" [ref=f139e754] [cursor=pointer]
+        - button "" [ref=f139e756] [cursor=pointer]
+  - row [ref=f139e759]:
+    - cell "" [ref=f139e760]:
+      - generic [ref=f139e763] [cursor=pointer]:
+        - checkbox "" [ref=f139e764]
+        - generic [ref=f139e765]: 
+    - cell "Canadian" [ref=f139e767]
+    - cell [ref=f139e769]:
+      - generic [ref=f139e770]:
+        - button "" [ref=f139e771] [cursor=pointer]
+        - button "" [ref=f139e773] [cursor=pointer]
+  - row [ref=f139e776]:
+    - cell "" [ref=f139e777]:
+      - generic [ref=f139e780] [cursor=pointer]:
+        - checkbox "" [ref=f139e781]
+        - generic [ref=f139e782]: 
+    - cell "Cape Verdean" [ref=f139e784]
+    - cell [ref=f139e786]:
+      - generic [ref=f139e787]:
+        - button "" [ref=f139e788] [cursor=pointer]
+        - button "" [ref=f139e790] [cursor=pointer]
+  - row [ref=f139e793]:
+    - cell "" [ref=f139e794]:
+      - generic [ref=f139e797] [cursor=pointer]:
+        - checkbox "" [ref=f139e798]
+        - generic [ref=f139e799]: 
+    - cell "Central African" [ref=f139e801]
+    - cell [ref=f139e803]:
+      - generic [ref=f139e804]:
+        - button "" [ref=f139e805] [cursor=pointer]
+        - button "" [ref=f139e807] [cursor=pointer]
+  - row [ref=f139e810]:
+    - cell "" [ref=f139e811]:
+      - generic [ref=f139e814] [cursor=pointer]:
+        - checkbox "" [ref=f139e815]
+        - generic [ref=f139e816]: 
+    - cell "Chadian" [ref=f139e818]
+    - cell [ref=f139e820]:
+      - generic [ref=f139e821]:
+        - button "" [ref=f139e822] [cursor=pointer]
+        - button "" [ref=f139e824] [cursor=pointer]
+  - row [ref=f139e827]:
+    - cell "" [ref=f139e828]:
+      - generic [ref=f139e831] [cursor=pointer]:
+        - checkbox "" [ref=f139e832]
+        - generic [ref=f139e833]: 
+    - cell "Chilean" [ref=f139e835]
+    - cell [ref=f139e837]:
+      - generic [ref=f139e838]:
+        - button "" [ref=f139e839] [cursor=pointer]
+        - button "" [ref=f139e841] [cursor=pointer]
+  - row [ref=f139e844]:
+    - cell "" [ref=f139e845]:
+      - generic [ref=f139e848] [cursor=pointer]:
+        - checkbox "" [ref=f139e849]
+        - generic [ref=f139e850]: 
+    - cell "Chinese" [ref=f139e852]
+    - cell [ref=f139e854]:
+      - generic [ref=f139e855]:
+        - button "" [ref=f139e856] [cursor=pointer]
+        - button "" [ref=f139e858] [cursor=pointer]
+  - row [ref=f139e861]:
+    - cell "" [ref=f139e862]:
+      - generic [ref=f139e865] [cursor=pointer]:
+        - checkbox "" [ref=f139e866]
+        - generic [ref=f139e867]: 
+    - cell "Colombian" [ref=f139e869]
+    - cell [ref=f139e871]:
+      - generic [ref=f139e872]:
+        - button "" [ref=f139e873] [cursor=pointer]
+        - button "" [ref=f139e875] [cursor=pointer]
+  - row [ref=f139e878]:
+    - cell "" [ref=f139e879]:
+      - generic [ref=f139e882] [cursor=pointer]:
+        - checkbox "" [ref=f139e883]
+        - generic [ref=f139e884]: 
+    - cell "Comoran" [ref=f139e886]
+    - cell [ref=f139e888]:
+      - generic [ref=f139e889]:
+        - button "" [ref=f139e890] [cursor=pointer]
+        - button "" [ref=f139e892] [cursor=pointer]
+  - row [ref=f139e895]:
+    - cell "" [ref=f139e896]:
+      - generic [ref=f139e899] [cursor=pointer]:
+        - checkbox "" [ref=f139e900]
+        - generic [ref=f139e901]: 
+    - cell "Congolese" [ref=f139e903]
+    - cell [ref=f139e905]:
+      - generic [ref=f139e906]:
+        - button "" [ref=f139e907] [cursor=pointer]
+        - button "" [ref=f139e909] [cursor=pointer]
+  - row [ref=f139e912]:
+    - cell "" [ref=f139e913]:
+      - generic [ref=f139e916] [cursor=pointer]:
+        - checkbox "" [ref=f139e917]
+        - generic [ref=f139e918]: 
+    - cell "Costa Rican" [ref=f139e920]
+    - cell [ref=f139e922]:
+      - generic [ref=f139e923]:
+        - button "" [ref=f139e924] [cursor=pointer]
+        - button "" [ref=f139e926] [cursor=pointer]
+  - row [ref=f139e929]:
+    - cell "" [ref=f139e930]:
+      - generic [ref=f139e933] [cursor=pointer]:
+        - checkbox "" [ref=f139e934]
+        - generic [ref=f139e935]: 
+    - cell "Croatian" [ref=f139e937]
+    - cell [ref=f139e939]:
+      - generic [ref=f139e940]:
+        - button "" [ref=f139e941] [cursor=pointer]
+        - button "" [ref=f139e943] [cursor=pointer]
+  - row [ref=f139e946]:
+    - cell "" [ref=f139e947]:
+      - generic [ref=f139e950] [cursor=pointer]:
+        - checkbox "" [ref=f139e951]
+        - generic [ref=f139e952]: 
+    - cell "Cuban" [ref=f139e954]
+    - cell [ref=f139e956]:
+      - generic [ref=f139e957]:
+        - button "" [ref=f139e958] [cursor=pointer]
+        - button "" [ref=f139e960] [cursor=pointer]
+  - row [ref=f139e963]:
+    - cell "" [ref=f139e964]:
+      - generic [ref=f139e967] [cursor=pointer]:
+        - checkbox "" [ref=f139e968]
+        - generic [ref=f139e969]: 
+    - cell "Cypriot" [ref=f139e971]
+    - cell [ref=f139e973]:
+      - generic [ref=f139e974]:
+        - button "" [ref=f139e975] [cursor=pointer]
+        - button "" [ref=f139e977] [cursor=pointer]
+  - row [ref=f139e980]:
+    - cell "" [ref=f139e981]:
+      - generic [ref=f139e984] [cursor=pointer]:
+        - checkbox "" [ref=f139e985]
+        - generic [ref=f139e986]: 
+    - cell "Czech" [ref=f139e988]
+    - cell [ref=f139e990]:
+      - generic [ref=f139e991]:
+        - button "" [ref=f139e992] [cursor=pointer]
+        - button "" [ref=f139e994] [cursor=pointer]
+  - row [ref=f139e997]:
+    - cell "" [ref=f139e998]:
+      - generic [ref=f139e1001] [cursor=pointer]:
+        - checkbox "" [ref=f139e1002]
+        - generic [ref=f139e1003]: 
+    - cell "Danish" [ref=f139e1005]
+    - cell [ref=f139e1007]:
+      - generic [ref=f139e1008]:
+        - button "" [ref=f139e1009] [cursor=pointer]
+        - button "" [ref=f139e1011] [cursor=pointer]
+  - row [ref=f139e1014]:
+    - cell "" [ref=f139e1015]:
+      - generic [ref=f139e1018] [cursor=pointer]:
+        - checkbox "" [ref=f139e1019]
+        - generic [ref=f139e1020]: 
+    - cell "Djibouti" [ref=f139e1022]
+    - cell [ref=f139e1024]:
+      - generic [ref=f139e1025]:
+        - button "" [ref=f139e1026] [cursor=pointer]
+        - button "" [ref=f139e1028] [cursor=pointer]
+```

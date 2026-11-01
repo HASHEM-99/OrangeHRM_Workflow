@@ -1,65 +1,72 @@
-# Proposed Test Scope: UI and API (M1)
+# Proposed Test Scope: Admin Module (UI and API)
 
 | | |
 |---|---|
+| Version | **v0.2 (M2)**. Replaces v0.1 (M1), which proposed a multi-module scope. |
 | Status | **Proposal**, awaiting the reviewer's decision |
-| Date | 2026-10-24 |
-| Based on | `docs/PRD.md` v0.1, `docs/application-inventory.md` |
-| Per-requirement detail | `docs/requirements-traceability.md` (generated from `docs/rtm-scope.json`) |
+| Date | 2026-10-29 |
+| Based on | Reviewer instruction R1.2 (D-019 Admin only, D-020 no data changes, D-021 API, D-023 keep blocked requirements); `docs/PRD.md` v0.2; `docs/exploration-findings.md`; `docs/admin-dependency-map.md` |
+| Per-requirement detail | `docs/requirements-traceability.md` (generated from `docs/rtm-scope.json` v0.2) |
 
-The scope is shaped mostly by two facts about the environment. The demo only gives us an Admin login. And it's shared, so anything we create or change is visible to, and changeable by, strangers. Most of the valuable flows (adding users and employees, leave applications and approvals, password changes) are write operations. So the scope has two tiers: what we can test read-only today, and what becomes testable if you allow us to create and clean up our own data (Q-009).
+## 1. What is in scope
 
-## 1. Your decisions needed
+**The Admin module**:
+- every page under the Admin menu
+- its API endpoints
+- its validations and business rules
+- its proven dependencies with other modules
 
-| # | Decision | My recommendation |
+Other modules are only touched where they **consume or affect** Admin data, and only at the point of contact. For example, we check that the PIM Job tab lists Admin job titles, but we don't test the PIM Job tab itself.
+
+| Area | In scope | Not in scope |
 |---|---|---|
-| S-1 (Q-009) | May we create our own data on the demo (prefixed `QA_AI_`) and delete it afterwards? | **Yes, limited to:** one employee + one ESS user, one supervisor relationship between two of our own employees, one leave entitlement, and leave requests for those employees. No changes to configuration or other people's records. Without this, 16 UI requirements stay unexecutable. |
-| S-2 (Q-008) | API under test: the demo's `/web/index.php/api/v2` (session cookie) instead of `api.orangehrm.com` | **Yes.** `api.orangehrm.com` returns 421 and has no documented link to OS 5.9. |
-| S-3 | Depth for Time, Recruitment, Performance, Claim, Buzz | **Smoke only:** page loads, search filters, and the table renders. These have workflow state machines (C11) that need several roles and data to test properly. Better left for a later phase than tested shallowly as if covered. |
-| S-4 | Admin configuration areas (Job, Organization, Qualifications, etc.) | **Out** for now. They're reference-data maintenance, and changing them affects every visitor. Reading them is harmless, but there's no requirement for them in the PRD yet. |
-| S-5 | Browsers | **Chrome for manual execution (M4).** Chromium, Firefox, and WebKit in automation (M5), because the Playwright browsers are already installed. |
+| User Management | Search and filters (exact username, role, status, employee); list and counts; Add/Edit User validation (username 5–40 and unique, case-insensitive; password policy as configured on the demo; confirm password; employee selection); edit/delete rules (soft delete, no self-delete); role options | The default Admin account (never edited or deleted) |
+| Job | Job titles (incl. soft delete, spec file), pay grades + currencies (min < max), employment status, job categories, work shifts (end > start) | — |
+| Organization | Locations, Structure (tree, root protection, subtree delete), General Information (**view only**) | Saving General Information (global, D7) |
+| Qualifications, Nationalities | Skills, Education, Licenses, Languages, Memberships, Nationalities: list, validation, CRUD on our own data | — |
+| Configuration and branding | **View and read-only API checks only:** current state, field rules, no secrets returned | Changing Corporate Branding, Email, Subscriptions, Localization, Language packages, Modules, OAuth, Social auth, LDAP. They are global for every visitor. Their requirements stay documented as **Unverified** (D-023). |
+| Access control | Admin-only access to Admin screens and write APIs; non-Admin read access to a few Admin APIs | Needs an ESS login: **Blocked** until data group D3/D5 is approved |
+| Dependencies (other modules) | Admin values shown in PIM (list filters, Job, Salary, Qualifications, Memberships, Personal Details), Recruitment vacancy, Performance KPI, Directory, Leave List filter, Dashboard distribution widgets; PIM "Create Login Details" username uniqueness; date format everywhere | Testing those modules' own features |
+| Inbound effects | PIM employee delete removes users; termination blocks login; Report-to makes a Supervisor | Executing these needs our own employee (D3). Until then they're Blocked. |
+| API | `/web/index.php/api/v2/admin/*`, `/auth/openid-providers`, `/core/validation/*`, `/core/public/version`: auth, paging, sort, filters, 401/404/422 behaviour, settings responses, UI/API rule consistency | `api.orangehrm.com` (commercial API, excludes Open Source: §4); OAuth flows; write calls to global settings |
 
-## 2. UI scope
+## 2. Execution tiers
 
-| Area | In scope | Smoke / limited | Out | Test types |
-|---|---|---|---|---|
-| Authentication | Valid login; invalid credentials; empty-field validation; logout; session required (deep link without login); forgot-password page and its validation | Change password and policy checks: **only on our own user** (S-1) | Email delivery; changing the shared Admin's password | Positive, negative, validation, security-relevant (session) |
-| Navigation | Side menu contents and order; side-menu search; top menus and dropdowns; user dropdown; "More" at narrow width | — | — | Regression, UI |
-| Dashboard | Widgets present; Quick Launch targets | — | Widget data accuracy (other visitors change it constantly) | UI, integration (widget ↔ API) |
-| Admin: Users | Search and reset filters; list and count | Add, edit, delete, validation (username length and uniqueness, password policy): **our own users only** (S-1) | Deleting anyone else's user | Positive, negative, boundary (5/40 characters), validation, authorization (can't delete self) |
-| PIM | Employee search and filters (all seven); paging; sorting; record tabs (read) | Add employee with and without login; name and ID boundaries (30/10); photo type and size; termination: **own employee only** (S-1) | Data Import; Reports configuration; other people's records | Positive, negative, boundary, validation |
-| Leave | Leave list filters; required status filter; My Leave; Apply Leave with no balance; configuration pages (view only) | Entitlement → apply → approve, reject, or cancel; assign (including over-balance warning); overlap; weekend and holiday exclusion: **own employees only** (S-1) | Changing the leave period, work week, or holidays (affects everyone) | Positive, negative, workflow, integration, boundary |
-| My Info | Opens own record; tabs | Editing own details: no, because the shared Admin's own record belongs to everyone | — | UI |
-| Directory | Search filters; card display | — | — | Positive |
-| Maintenance | Access gate is shown; Cancel leaves it | — | Confirming access; purge; access records | Security-relevant |
-| Time, Recruitment, Performance, Claim, Buzz | — | Smoke (S-3) | Workflows; posting to Buzz | Smoke |
-| ESS and supervisor views | — | Only if S-1 is approved (we log in as our own ESS user and supervisor) | — | Authorization |
+| Tier | What | Needs | Requirements |
+|---|---|---|---|
+| **T0: read-only (ready now)** | List pages, filters, sorting, paging, form layout, client-side validation (typing only), role options, dependency dropdowns, API GETs and negative GETs, unauthenticated checks | Admin login only | 39 marked **Ready** in the RTM |
+| **T1: own data** | Create/edit/delete reference data; server-side validation; propagation of new/renamed/deleted records; user lifecycle; role gating; delete-in-use effects | Approval of data groups D1–D6 (`docs/test-data-proposal.md`) | 14 marked **Blocked (Dn)** |
+| **T2: global settings** | Branding, email, localization, modules, OAuth, social auth, LDAP, organization info | Not proposed on the shared demo. It would need a private OrangeHRM instance (e.g. the official Docker image). | 9 marked **Unverified** |
 
-## 3. API scope
+## 3. Browser and tooling strategy (D-022)
 
-Base URL `https://opensource-demo.orangehrmlive.com/web/index.php/api/v2`. Auth is the session cookie from a UI login (OAuth needs a registered client and browser consent, PRD §6).
+**Reviewer decision R2.2 (Q-017):** Chrome for manual testing and Chromium for the main automation suite are **approved**. The Firefox/WebKit smoke subset below was not part of the approval, so it is **not planned** unless the reviewer approves it separately.
 
-| Category | In scope | Notes |
+| Activity | Proposal | Why |
 |---|---|---|
-| Public | `GET /core/public/version` | No auth |
-| Auth negatives | Protected GETs without a cookie → 401 "Session expired"; with an invalid cookie | Read-only |
-| Read endpoints used by the in-scope UI | `admin/users`, `pim/employees` (with filter parameters), `pim/employees/{id}` and its tabs, `leave/leave-requests`, `leave/leave-types`, `leave/leave-periods`, `leave/workweek`, `leave/holidays`, `directory/employees`, `dashboard/*` | Schema, status codes, filters, and paging (`limit`/`offset`), and UI ↔ API consistency (e.g. the "Records Found" count vs `meta.total`). The parameter names and the meta structure are to be confirmed in M2. |
-| Write endpoints | Create, update, and delete for our own employee, user, entitlement, and leave request | **Only with S-1.** Every create has a matching delete in the same test. |
-| Out | `api.orangehrm.com`; OAuth flows; admin configuration writes; maintenance/purge endpoints | See PRD §8 |
+| M4 manual execution | **Chrome** (Playwright MCP, isolated profile, headed), 1920×1080 | Same setup as M1/M2 evidence. Wide enough to show all Admin top-menu items without "More". |
+| M5 automation | **Chromium as the primary project.** Firefox and WebKit run **only a small Admin smoke subset** (login → Admin menu → Users list → one add-form validation). | The Admin module has no browser-specific features. Cross-browser value is mainly rendering and menu behaviour. A full matrix on a shared, slow demo triples run time and flakiness for little extra coverage. |
+| Viewport | One narrower check (1366×768), where Admin menu items collapse into "More" (NFR-003) | The Admin top menu is the widest in the app (7 entries) |
+| API tests | Playwright `APIRequestContext` reusing the logged-in storage state (D-003, still provisional) | The same session-cookie auth the UI uses (D-021). One reporting stack. |
+| Postman | Optional for the reviewer. The Postman MCP still needs login (M-2), so it's not on the critical path. | — |
 
-**Tooling (D-003, provisional):** requests are organized in a Postman collection via the Postman MCP (after manual action M-2), and executed reproducibly with Playwright `APIRequestContext` (preferred, because it shares the login session and reporting with the UI tests) or Newman. To be confirmed at M2.
+## 4. API under test (D-021)
 
-## 4. Test data strategy
+**Verified in M2:** `https://opensource-demo.orangehrmlive.com/web/index.php/api/v2`, with the session cookie from a UI login. Evidence: 401 for 25 endpoints without a session; 200/404/422 with one; 37 Admin pages backed by it. See `docs/api-endpoint-inventory.md`.
 
-- **Read-only tests** use whatever the demo shows. Assertions are relational, not literal. For example, "every row matches the filter" instead of "there are 98 employees". Names and counts change while we watch (PRD §1).
-- **Created data** (only with S-1) uses a `QA_AI_<yyyymmddhhmm>_` prefix, so we can find and remove it. Each test creates what it needs and deletes it afterwards. Other people's records are never modified.
-- **Credentials:** the demo's own Admin login (as shown on its login page), and passwords for users we create. These are kept in `.env` and never in files or evidence.
+**`https://api.orangehrm.com` (from the brief): not suitable.** It returned 421 on 2026-10-24. On 2026-10-29 it serves the documentation of the **commercial** OrangeHRM API. It states: *"intended for OrangeHRM Professional and Enterprise versions. OrangeHRM Open Source will not be supported by these APIs."* Its endpoints return 404 on the demo. It's kept in the docs as a reference.
 
-## 5. Risks to the scope
+## 5. Test data
+
+No data has been created. The scenarios that need data, the minimal data set, the safety rules and the cleanup are in `docs/test-data-proposal.md`. **Reviewer approval is needed per data group.**
+
+## 6. Risks to the scope
 
 | Risk | Effect | Handling |
 |---|---|---|
-| The demo resets, or another visitor deletes or edits our data mid-test | False failures | Create data within the test. Classify such failures as environmental after checking. |
-| Demo configuration differs from the installer defaults (password policy, leave settings) | Wrong expected results | Read the configuration pages in M2 before writing expected values (Q-012, Q-013) |
-| Exact UI messages differ from the source strings | Assertion failures | Capture real texts in M2 |
-| No ESS login without S-1 | Authorization scope reduced to Admin | Stated explicitly in the RTM ("In (needs Q-009)") |
+| The shared data changes during runs (users 11 → 20, job titles 32 → 35 in about 35 minutes; F-03) | Count- and name-based assertions fail | Assert relationships, not literals (e.g. "the dropdown equals the API list fetched at the same moment"). Our own data is identified by its `QA_AI_` prefix. |
+| Visitors change global settings (branding already customised; F-02) | Visual or config-dependent checks fail | Read the current setting first, and assert against it |
+| The demo's configuration differs from the source defaults (password policy; F-01) | Wrong expected results | Expected results come from M2 observations, not source defaults |
+| Source vs UI differences (F-18, F-19) | Unclear expected result | Reviewer decisions Q-019, Q-020 before M3 test cases are finalised |
+| Data-loss behaviour on delete (RR-01/02) | Possibly by design | Reviewer decision Q-021 |
+| The demo is slow at times (5 s+ navigations) | Timeouts and false failures | Web-first waits; no fixed sleeps in automation; reruns are distinguished from failures |

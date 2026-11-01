@@ -1,0 +1,241 @@
+{
+ "runId": "20261031T190729Z",
+ "slug": "20261031T190729Z_Admin-M5-Automation",
+ "startedAt": "2026-10-31T19:07:48.720Z",
+ "environment": "OrangeHRM OS 5.9 public demo (shared; resets about 00:00 and 12:00 UTC); Playwright Test 1.64.1 + Chromium 156.0.8078.4 (revision 1248); executed by Claude Code in IntelliJ IDEA (connection recorded in environment.json)",
+ "counts": {
+  "Passed": 1,
+  "Failed": 1,
+  "Blocked": 8,
+  "Skipped": 0,
+  "Not Executed": 22
+ },
+ "cases": [
+  {
+   "id": "TC-AUTH-001",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-AUTH-002",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-AUTH-004",
+   "status": "Failed",
+   "classification": "**Test data or environment issue (tentative)** — given the error-context evidence is a false lead (see caveat above) and a clean reproduction of the login page succeeded quickly, the most likely explanation is a transient slow load in the new context that happened to exceed the 10s default timeout, consistent with the same demo-speed variability already evidenced in EXP-013–EXP-018 and EXP-023 (e.g. an 8-second JS bundle load seen earlier in this run). Not fully confirmed: a reproduction using the exact disabled-ESS-user credentials and timing of the real test was not attempted (would need creating and disabling another `QA_AI_` user, which goes beyond a read-only check).",
+   "defects": [],
+   "experiments": [
+    "EXP-024 (**Unresolved**)"
+   ]
+  },
+  {
+   "id": "TC-NAV-001",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-NAV-002",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-NAV-003",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-001",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-002",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-009",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-010",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-011",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-012",
+   "status": "Passed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-013",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-014",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-015",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-016",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-017",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-021",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-023",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-025",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-030",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-031",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-032",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-034",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-041",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-044",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-140",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-141",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-142",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-143",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-144",
+   "status": "Not Executed",
+   "classification": "",
+   "defects": [],
+   "experiments": []
+  },
+  {
+   "id": "TC-ADM-148",
+   "status": "Blocked",
+   "classification": "awaiting investigation",
+   "defects": [],
+   "experiments": []
+  }
+ ]
+}

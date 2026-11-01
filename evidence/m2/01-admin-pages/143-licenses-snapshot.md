@@ -1,0 +1,194 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLicenses
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f22e3]:
+  - generic:
+    - complementary [ref=f22e4]:
+      - navigation "Sidepanel" [ref=f22e5]:
+        - generic [ref=f22e6]:
+          - link [ref=f22e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f22e9]
+          - text: 
+        - generic [ref=f22e10]:
+          - generic [ref=f22e11]:
+            - generic [ref=f22e12]:
+              - textbox "Search" [ref=f22e15]
+              - button "" [ref=f22e16] [cursor=pointer]
+            - separator [ref=f22e18]
+          - list [ref=f22e19]:
+            - listitem [ref=f22e20]:
+              - link "Admin" [ref=f22e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f22e25]:
+              - link "PIM" [ref=f22e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f22e41]:
+              - link "Leave" [ref=f22e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f22e46]:
+              - link "Time" [ref=f22e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f22e54]:
+              - link "Recruitment" [ref=f22e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f22e62]:
+              - link "My Info" [ref=f22e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f22e70]:
+              - link "Performance" [ref=f22e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f22e80]:
+              - link "Dashboard" [ref=f22e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f22e85]:
+              - link "Directory" [ref=f22e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f22e90]:
+              - link "Maintenance" [ref=f22e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f22e96]:
+              - link "Claim" [ref=f22e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f22e105]:
+              - link "Buzz" [ref=f22e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f22e110]:
+      - generic [ref=f22e111]:
+        - generic [ref=f22e112]:
+          - text: 
+          - generic [ref=f22e113]:
+            - heading "Admin" [level=6] [ref=f22e114]
+            - heading "/ Qualifications" [level=6] [ref=f22e115]
+        - link [ref=f22e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f22e118] [cursor=pointer]
+        - list [ref=f22e124]:
+          - listitem [ref=f22e125]:
+            - generic [ref=f22e126] [cursor=pointer]:
+              - img "profile picture" [ref=f22e127]
+              - paragraph [ref=f22e128]: Zoë<b>x</b> Don
+              - generic [ref=f22e129]: 
+      - navigation "Topbar Menu" [ref=f22e131]:
+        - list [ref=f22e132]:
+          - listitem [ref=f22e133] [cursor=pointer]:
+            - generic [ref=f22e134]:
+              - text: User Management
+              - generic [ref=f22e135]: 
+          - listitem [ref=f22e136] [cursor=pointer]:
+            - generic [ref=f22e137]:
+              - text: Job
+              - generic [ref=f22e138]: 
+          - listitem [ref=f22e139] [cursor=pointer]:
+            - generic [ref=f22e140]:
+              - text: Organization
+              - generic [ref=f22e141]: 
+          - listitem [ref=f22e142] [cursor=pointer]:
+            - generic [ref=f22e143]:
+              - text: Qualifications
+              - generic [ref=f22e144]: 
+          - listitem [ref=f22e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f22e146]:
+              - /url: "#"
+          - listitem [ref=f22e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f22e148]:
+              - /url: "#"
+          - listitem [ref=f22e149] [cursor=pointer]:
+            - generic [ref=f22e150]:
+              - text: Configuration
+              - generic [ref=f22e151]: 
+          - button "" [ref=f22e153] [cursor=pointer]
+  - generic [ref=f22e155]:
+    - generic [ref=f22e158]:
+      - generic [ref=f22e159]:
+        - heading "Licenses" [level=6] [ref=f22e160]
+        - button " Add" [ref=f22e162] [cursor=pointer]:
+          - generic [ref=f22e163]: 
+          - text: Add
+      - generic [ref=f22e164]:
+        - separator [ref=f22e165]
+        - generic [ref=f22e166]: (6) Records Found
+      - table [ref=f22e169]:
+        - rowgroup [ref=f22e170]:
+          - row [ref=f22e171]:
+            - columnheader "" [ref=f22e172]:
+              - generic [ref=f22e174] [cursor=pointer]:
+                - checkbox "" [ref=f22e175]
+                - generic [ref=f22e176]: 
+            - columnheader "Name" [ref=f22e178]
+            - columnheader "Actions" [ref=f22e179]
+        - rowgroup [ref=f22e180]:
+          - row [ref=f22e182]:
+            - cell "" [ref=f22e183]:
+              - generic [ref=f22e186] [cursor=pointer]:
+                - checkbox "" [ref=f22e187]
+                - generic [ref=f22e188]: 
+            - cell "Certified Digital Marketing Professional (CDMP)" [ref=f22e190]
+            - cell [ref=f22e192]:
+              - generic [ref=f22e193]:
+                - button "" [ref=f22e194] [cursor=pointer]
+                - button "" [ref=f22e196] [cursor=pointer]
+          - row [ref=f22e199]:
+            - cell "" [ref=f22e200]:
+              - generic [ref=f22e203] [cursor=pointer]:
+                - checkbox "" [ref=f22e204]
+                - generic [ref=f22e205]: 
+            - cell "Certified Information Security Manager (CISM)" [ref=f22e207]
+            - cell [ref=f22e209]:
+              - generic [ref=f22e210]:
+                - button "" [ref=f22e211] [cursor=pointer]
+                - button "" [ref=f22e213] [cursor=pointer]
+          - row [ref=f22e216]:
+            - cell "" [ref=f22e217]:
+              - generic [ref=f22e220] [cursor=pointer]:
+                - checkbox "" [ref=f22e221]
+                - generic [ref=f22e222]: 
+            - cell "Cisco Certified Network Associate (CCNA)" [ref=f22e224]
+            - cell [ref=f22e226]:
+              - generic [ref=f22e227]:
+                - button "" [ref=f22e228] [cursor=pointer]
+                - button "" [ref=f22e230] [cursor=pointer]
+          - row [ref=f22e233]:
+            - cell "" [ref=f22e234]:
+              - generic [ref=f22e237] [cursor=pointer]:
+                - checkbox "" [ref=f22e238]
+                - generic [ref=f22e239]: 
+            - cell "Cisco Certified Network Professional (CCNP)" [ref=f22e241]
+            - cell [ref=f22e243]:
+              - generic [ref=f22e244]:
+                - button "" [ref=f22e245] [cursor=pointer]
+                - button "" [ref=f22e247] [cursor=pointer]
+          - row [ref=f22e250]:
+            - cell "" [ref=f22e251]:
+              - generic [ref=f22e254] [cursor=pointer]:
+                - checkbox "" [ref=f22e255]
+                - generic [ref=f22e256]: 
+            - cell "Microsoft Certified Systems Engineer (MCSE)" [ref=f22e258]
+            - cell [ref=f22e260]:
+              - generic [ref=f22e261]:
+                - button "" [ref=f22e262] [cursor=pointer]
+                - button "" [ref=f22e264] [cursor=pointer]
+          - row [ref=f22e267]:
+            - cell "" [ref=f22e268]:
+              - generic [ref=f22e271] [cursor=pointer]:
+                - checkbox "" [ref=f22e272]
+                - generic [ref=f22e273]: 
+            - cell "PMI Agile Certified Practitioner (PMI-ACP)" [ref=f22e275]
+            - cell [ref=f22e277]:
+              - generic [ref=f22e278]:
+                - button "" [ref=f22e279] [cursor=pointer]
+                - button "" [ref=f22e281] [cursor=pointer]
+    - generic [ref=f22e284]:
+      - paragraph [ref=f22e285]: OrangeHRM OS 5.9
+      - paragraph [ref=f22e286]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f22e287] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

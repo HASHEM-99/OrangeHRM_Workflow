@@ -1,0 +1,713 @@
+[
+ {
+  "macro": "login"
+ },
+ {
+  "tool": "browser_resize",
+  "args": {
+   "width": 1920,
+   "height": 1080
+  },
+  "name": "resize"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/viewEmployeeList",
+  "waitText": "Employee Information",
+  "settle": 3,
+  "name": "pim-list",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Employment Status dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Employment Status\")) .oxd-select-text"
+  },
+  "name": "pim-list-empstatus-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-list-empstatus-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-list-empstatus-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Job Title dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Job Title\")) .oxd-select-text"
+  },
+  "name": "pim-list-jobtitle-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-list-jobtitle-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-list-jobtitle-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Sub Unit dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Sub Unit\")) .oxd-select-text"
+  },
+  "name": "pim-list-subunit-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-list-subunit-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-list-subunit-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/viewJobDetails/empNumber/7",
+  "waitText": "Job Details",
+  "settle": 3,
+  "name": "pim-job",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Job Title dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Job Title\")) .oxd-select-text"
+  },
+  "name": "pim-job-jobtitle-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-job-jobtitle-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-job-jobtitle-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Employment Status dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Employment Status\")) .oxd-select-text"
+  },
+  "name": "pim-job-empstatus-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-job-empstatus-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-job-empstatus-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Job Category dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Job Category\")) .oxd-select-text"
+  },
+  "name": "pim-job-jobcategory-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-job-jobcategory-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-job-jobcategory-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Sub Unit dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Sub Unit\")) .oxd-select-text"
+  },
+  "name": "pim-job-subunit-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-job-subunit-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-job-subunit-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Location dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Location\")) .oxd-select-text"
+  },
+  "name": "pim-job-location-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-job-location-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-job-location-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/viewPersonalDetails/empNumber/7",
+  "waitText": "Personal Details",
+  "settle": 3,
+  "name": "pim-personal",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Nationality dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Nationality\")) .oxd-select-text"
+  },
+  "name": "pim-personal-nationality-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-personal-nationality-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-personal-nationality-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/viewSalaryList/empNumber/7",
+  "waitText": "Assigned Salary Components",
+  "settle": 3,
+  "name": "pim-salary",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Assigned Salary Components Add",
+   "target": ".orangehrm-action-header:has(h6:text-is(\"Assigned Salary Components\")) button"
+  },
+  "name": "pim-salary-add-open"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "pim-salary-add-settle"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Pay Grade dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Pay Grade\")) .oxd-select-text"
+  },
+  "name": "pim-salary-paygrade-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-salary-paygrade-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-salary-paygrade-close"
+ },
+ {
+  "tool": "browser_network_requests",
+  "args": {
+   "filter": "/api/v2/admin/"
+  },
+  "name": "pim-salary-add-network"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/viewQualifications/empNumber/7",
+  "waitText": "Qualifications",
+  "settle": 3,
+  "name": "pim-qualifications",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Skills Add",
+   "target": ".orangehrm-action-header:has(h6:text-is(\"Skills\")) button"
+  },
+  "name": "pim-qual-skill-add-open"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "pim-qual-skill-add-settle"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Skill dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Skill\")) .oxd-select-text"
+  },
+  "name": "pim-qual-skill-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-qual-skill-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-qual-skill-close"
+ },
+ {
+  "tool": "browser_network_requests",
+  "args": {
+   "filter": "/api/v2/admin/"
+  },
+  "name": "pim-qualifications-add-network"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/viewMemberships/empNumber/7",
+  "waitText": "Assigned Memberships",
+  "settle": 3,
+  "name": "pim-memberships",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Assigned Memberships Add",
+   "target": ".orangehrm-action-header:has(h6:text-is(\"Assigned Memberships\")) button"
+  },
+  "name": "pim-memb-add-open"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 2
+  },
+  "name": "pim-memb-add-settle"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Membership dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Membership\")) .oxd-select-text"
+  },
+  "name": "pim-memb-membership-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "pim-memb-membership-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "pim-memb-membership-close"
+ },
+ {
+  "tool": "browser_network_requests",
+  "args": {
+   "filter": "/api/v2/admin/"
+  },
+  "name": "pim-memberships-add-network"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/pim/addEmployee",
+  "waitText": "Add Employee",
+  "settle": 3,
+  "name": "pim-add-employee",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Create Login Details toggle",
+   "target": ".oxd-switch-input"
+  },
+  "name": "pim-add-login-toggle"
+ },
+ {
+  "tool": "browser_type",
+  "args": {
+   "element": "Username",
+   "target": ".oxd-input-group:has(label:text-is(\"Username\")) input",
+   "text": "Admin"
+  },
+  "name": "pim-add-username-type"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Tab"
+  },
+  "name": "pim-add-username-tab"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "time": 4
+  },
+  "name": "pim-add-username-settle"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": "form"
+  },
+  "name": "pim-add-username-form"
+ },
+ {
+  "tool": "browser_network_requests",
+  "args": {
+   "filter": "/api/v2/admin/"
+  },
+  "name": "pim-add-username-network"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/directory/viewDirectory",
+  "waitText": "Directory",
+  "settle": 3,
+  "name": "directory",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Job Title dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Job Title\")) .oxd-select-text"
+  },
+  "name": "directory-jobtitle-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "directory-jobtitle-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "directory-jobtitle-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Location dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Location\")) .oxd-select-text"
+  },
+  "name": "directory-location-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "directory-location-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "directory-location-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/recruitment/addJobVacancy",
+  "waitText": "Add Vacancy",
+  "settle": 3,
+  "name": "recruitment-add-vacancy",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Job Title dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Job Title\")) .oxd-select-text"
+  },
+  "name": "recruitment-vacancy-jobtitle-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "recruitment-vacancy-jobtitle-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "recruitment-vacancy-jobtitle-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/performance/saveKpi",
+  "waitText": "Add Key Performance Indicator",
+  "settle": 3,
+  "name": "performance-add-kpi",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Job Title dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Job Title\")) .oxd-select-text"
+  },
+  "name": "performance-kpi-jobtitle-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "performance-kpi-jobtitle-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "performance-kpi-jobtitle-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/leave/viewLeaveList",
+  "waitText": "Leave List",
+  "settle": 3,
+  "name": "leave-list",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Sub Unit dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Sub Unit\")) .oxd-select-text"
+  },
+  "name": "leave-list-subunit-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "leave-list-subunit-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "leave-list-subunit-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/dashboard/index",
+  "waitText": "Time at Work",
+  "settle": 3,
+  "name": "dashboard",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/viewSystemUsers",
+  "waitText": "System Users",
+  "settle": 3,
+  "name": "admin-users-roles",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "User Role dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"User Role\")) .oxd-select-text"
+  },
+  "name": "admin-users-role-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "admin-users-role-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "admin-users-role-close"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "Status dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"Status\")) .oxd-select-text"
+  },
+  "name": "admin-users-status-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "admin-users-status-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "admin-users-status-close"
+ },
+ {
+  "macro": "visit",
+  "url": "/web/index.php/admin/saveSystemUser",
+  "waitText": "Add User",
+  "settle": 3,
+  "name": "admin-adduser-roles",
+  "bodies": true,
+  "networkFilter": "/api/v2/admin/|/api/v2/pim/employees\\?|/api/v2/dashboard/"
+ },
+ {
+  "tool": "browser_click",
+  "args": {
+   "element": "User Role dropdown",
+   "target": ".oxd-input-group:has(label:text-is(\"User Role\")) .oxd-select-text"
+  },
+  "name": "admin-adduser-role-open"
+ },
+ {
+  "tool": "browser_snapshot",
+  "args": {
+   "target": ".oxd-select-dropdown"
+  },
+  "name": "admin-adduser-role-options"
+ },
+ {
+  "tool": "browser_press_key",
+  "args": {
+   "key": "Escape"
+  },
+  "name": "admin-adduser-role-close"
+ },
+ {
+  "tool": "browser_navigate",
+  "args": {
+   "url": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/logout"
+  },
+  "name": "logout"
+ },
+ {
+  "tool": "browser_wait_for",
+  "args": {
+   "text": "Login",
+   "time": 30
+  },
+  "name": "logout-wait"
+ },
+ {
+  "tool": "browser_network_requests",
+  "args": {
+   "static": true,
+   "filter": "theme|branding|image"
+  },
+  "name": "login-branding-requests"
+ }
+]
