@@ -1,0 +1,234 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/ldapConfiguration
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f38e3]:
+  - generic:
+    - complementary [ref=f38e4]:
+      - navigation "Sidepanel" [ref=f38e5]:
+        - generic [ref=f38e6]:
+          - link [ref=f38e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f38e9]
+          - text: 
+        - generic [ref=f38e10]:
+          - generic [ref=f38e11]:
+            - generic [ref=f38e12]:
+              - textbox "Search" [ref=f38e15]
+              - button "" [ref=f38e16] [cursor=pointer]
+            - separator [ref=f38e18]
+          - list [ref=f38e19]:
+            - listitem [ref=f38e20]:
+              - link "Admin" [ref=f38e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f38e25]:
+              - link "PIM" [ref=f38e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f38e41]:
+              - link "Leave" [ref=f38e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f38e46]:
+              - link "Time" [ref=f38e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f38e54]:
+              - link "Recruitment" [ref=f38e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f38e62]:
+              - link "My Info" [ref=f38e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f38e70]:
+              - link "Performance" [ref=f38e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f38e80]:
+              - link "Dashboard" [ref=f38e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f38e85]:
+              - link "Directory" [ref=f38e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f38e90]:
+              - link "Maintenance" [ref=f38e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f38e96]:
+              - link "Claim" [ref=f38e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f38e105]:
+              - link "Buzz" [ref=f38e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f38e110]:
+      - generic [ref=f38e111]:
+        - generic [ref=f38e112]:
+          - text: 
+          - generic [ref=f38e113]:
+            - heading "Admin" [level=6] [ref=f38e114]
+            - heading "/ Configuration" [level=6] [ref=f38e115]
+        - link [ref=f38e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f38e118] [cursor=pointer]
+        - list [ref=f38e124]:
+          - listitem [ref=f38e125]:
+            - generic [ref=f38e126] [cursor=pointer]:
+              - img "profile picture" [ref=f38e127]
+              - paragraph [ref=f38e128]: Muhammad Rehman
+              - generic [ref=f38e129]: 
+      - navigation "Topbar Menu" [ref=f38e131]:
+        - list [ref=f38e132]:
+          - listitem [ref=f38e133] [cursor=pointer]:
+            - generic [ref=f38e134]:
+              - text: User Management
+              - generic [ref=f38e135]: 
+          - listitem [ref=f38e136] [cursor=pointer]:
+            - generic [ref=f38e137]:
+              - text: Job
+              - generic [ref=f38e138]: 
+          - listitem [ref=f38e139] [cursor=pointer]:
+            - generic [ref=f38e140]:
+              - text: Organization
+              - generic [ref=f38e141]: 
+          - listitem [ref=f38e142] [cursor=pointer]:
+            - generic [ref=f38e143]:
+              - text: Qualifications
+              - generic [ref=f38e144]: 
+          - listitem [ref=f38e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f38e146]:
+              - /url: "#"
+          - listitem [ref=f38e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f38e148]:
+              - /url: "#"
+          - listitem [ref=f38e149] [cursor=pointer]:
+            - generic [ref=f38e150]:
+              - text: Configuration
+              - generic [ref=f38e151]: 
+          - button "" [ref=f38e153] [cursor=pointer]
+  - generic [ref=f38e155]:
+    - generic [ref=f38e158]:
+      - generic [ref=f38e159]:
+        - heading "LDAP Configuration" [level=6] [ref=f38e160]
+        - generic [ref=f38e162] [cursor=pointer]:
+          - text: Enable
+          - checkbox "Enable" [ref=f38e163]
+      - separator [ref=f38e165]
+      - generic [ref=f38e166]:
+        - paragraph [ref=f38e167]: Server Settings
+        - generic [ref=f38e169]:
+          - generic [ref=f38e170]:
+            - generic [ref=f38e171]:
+              - generic [ref=f38e172]: Host*
+              - textbox [ref=f38e175]: localhost
+            - paragraph [ref=f38e176]: LDAP Server IP or Hostname without the protocol (without ldap:// or ldaps://)
+          - generic [ref=f38e177]:
+            - generic [ref=f38e178]:
+              - generic [ref=f38e179]: Port*
+              - textbox [ref=f38e182]: "389"
+            - paragraph [ref=f38e183]: If SSL use port 636 by default
+          - generic [ref=f38e185]:
+            - generic [ref=f38e186]: Encryption
+            - generic [ref=f38e190] [cursor=pointer]:
+              - generic [ref=f38e191]: "-- Select --"
+              - generic [ref=f38e192]: 
+          - generic [ref=f38e195]:
+            - generic [ref=f38e196]: LDAP Implementation
+            - generic [ref=f38e200] [cursor=pointer]:
+              - generic [ref=f38e201]: Open LDAP v3
+              - generic [ref=f38e202]: 
+        - separator [ref=f38e204]
+        - paragraph [ref=f38e205]: Bind Settings
+        - generic [ref=f38e208]:
+          - paragraph [ref=f38e209]: Bind Anonymously
+          - checkbox [ref=f38e212]
+        - generic [ref=f38e215]:
+          - generic [ref=f38e217]:
+            - generic [ref=f38e218]: Distinguished Name*
+            - textbox [ref=f38e221]
+          - generic [ref=f38e223]:
+            - generic [ref=f38e224]: Password*
+            - textbox [ref=f38e227]
+        - separator [ref=f38e228]
+        - paragraph [ref=f38e229]: User Lookup Settings
+        - generic [ref=f38e231]:
+          - generic [ref=f38e233]:
+            - generic [ref=f38e234]: Base Distinguished Name*
+            - textbox [ref=f38e237]
+          - generic [ref=f38e238]:
+            - generic [ref=f38e239]:
+              - generic [ref=f38e240]: Search Scope
+              - generic [ref=f38e244] [cursor=pointer]:
+                - generic [ref=f38e245]: Subtree
+                - generic [ref=f38e246]: 
+            - paragraph [ref=f38e248]: Subtree option will allow searching base directory and sub directories. One level will only search within the base directory
+          - generic [ref=f38e249]:
+            - generic [ref=f38e250]:
+              - generic [ref=f38e251]: User Name Attribute*
+              - textbox [ref=f38e254]: cn
+            - paragraph [ref=f38e255]: "Attribute field to use when loading the username. Ex: cn, SMA account name"
+          - generic [ref=f38e256]:
+            - generic [ref=f38e257]:
+              - generic [ref=f38e258]: User Search Filter*
+              - textbox [ref=f38e261]: objectClass=person
+            - paragraph [ref=f38e262]: "Attribute field to use when searching user objects. Ex: objectClass=person"
+          - generic [ref=f38e263]:
+            - generic [ref=f38e264]:
+              - generic [ref=f38e265]: User Unique ID Attribute
+              - textbox [ref=f38e268]
+            - paragraph [ref=f38e269]: "Attribute field to use as a unique immutable identifier for user objects. This is used to track username changes. Ex: entryUUID, objectGUID"
+        - separator [ref=f38e270]
+        - paragraph [ref=f38e271]: Data Mapping
+        - generic [ref=f38e273]:
+          - paragraph [ref=f38e275]: Field in OrangeHRM
+          - paragraph [ref=f38e277]: Field in LDAP Directory
+          - paragraph [ref=f38e279]: Use this field as the employee / user mapping field
+          - generic [ref=f38e280]:
+            - paragraph [ref=f38e281]: First Name*
+            - generic [ref=f38e282]: 
+          - textbox [ref=f38e286]: givenName
+          - generic [ref=f38e288]:
+            - paragraph [ref=f38e289]: Middle Name
+            - generic [ref=f38e290]: 
+          - textbox [ref=f38e294]
+          - generic [ref=f38e296]:
+            - paragraph [ref=f38e297]: Last Name*
+            - generic [ref=f38e298]: 
+          - textbox [ref=f38e302]: sn
+          - generic [ref=f38e304]:
+            - paragraph [ref=f38e305]: User Status
+            - generic [ref=f38e306]: 
+          - textbox [ref=f38e310]
+          - generic [ref=f38e312]:
+            - paragraph [ref=f38e313]: Work Email
+            - generic [ref=f38e314]: 
+          - textbox [ref=f38e318]
+          - checkbox [ref=f38e322]
+          - generic [ref=f38e324]:
+            - paragraph [ref=f38e325]: Employee Id
+            - generic [ref=f38e326]: 
+          - textbox [ref=f38e330]
+          - checkbox [ref=f38e334]
+        - separator [ref=f38e336]
+        - paragraph [ref=f38e337]: Additional Settings
+        - generic [ref=f38e339]:
+          - generic [ref=f38e340]:
+            - paragraph [ref=f38e341]: Merge LDAP Users With Existing System Users
+            - checkbox [ref=f38e344]
+          - generic [ref=f38e347]:
+            - generic [ref=f38e348]: Sync Interval (in Hours)*
+            - textbox [ref=f38e351]: "1"
+        - alert [ref=f38e352]:
+          - generic [ref=f38e353]:
+            - generic [ref=f38e354]: 
+            - paragraph [ref=f38e355]: Before activating the LDAP service, make sure that all LDAP settings are functioning properly since incorrect configuration may result in corrupted data. As a precaution, we recommend you to create a backup of your database before continuing.
+        - separator [ref=f38e357]
+        - generic [ref=f38e358]:
+          - button "Test Connection" [ref=f38e359] [cursor=pointer]
+          - button "Save" [ref=f38e360] [cursor=pointer]
+    - generic [ref=f38e361]:
+      - paragraph [ref=f38e362]: OrangeHRM OS 5.9
+      - paragraph [ref=f38e363]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f38e364] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

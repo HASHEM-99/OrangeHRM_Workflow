@@ -1,0 +1,111 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f25e180]:
+  - row [ref=f25e182]:
+    - cell "" [ref=f25e183]:
+      - generic [ref=f25e186] [cursor=pointer]:
+        - checkbox "" [ref=f25e187]
+        - generic [ref=f25e188]: 
+    - cell "Craft Workers" [ref=f25e190]
+    - cell [ref=f25e192]:
+      - generic [ref=f25e193]:
+        - button "" [ref=f25e194] [cursor=pointer]
+        - button "" [ref=f25e196] [cursor=pointer]
+  - row [ref=f25e199]:
+    - cell "" [ref=f25e200]:
+      - generic [ref=f25e203] [cursor=pointer]:
+        - checkbox "" [ref=f25e204]
+        - generic [ref=f25e205]: 
+    - cell "Laborers and Helpers" [ref=f25e207]
+    - cell [ref=f25e209]:
+      - generic [ref=f25e210]:
+        - button "" [ref=f25e211] [cursor=pointer]
+        - button "" [ref=f25e213] [cursor=pointer]
+  - row [ref=f25e216]:
+    - cell "" [ref=f25e217]:
+      - generic [ref=f25e220] [cursor=pointer]:
+        - checkbox "" [ref=f25e221]
+        - generic [ref=f25e222]: 
+    - cell "Office and Clerical Workers" [ref=f25e224]
+    - cell [ref=f25e226]:
+      - generic [ref=f25e227]:
+        - button "" [ref=f25e228] [cursor=pointer]
+        - button "" [ref=f25e230] [cursor=pointer]
+  - row [ref=f25e233]:
+    - cell "" [ref=f25e234]:
+      - generic [ref=f25e237] [cursor=pointer]:
+        - checkbox "" [ref=f25e238]
+        - generic [ref=f25e239]: 
+    - cell "Officials and Managers" [ref=f25e241]
+    - cell [ref=f25e243]:
+      - generic [ref=f25e244]:
+        - button "" [ref=f25e245] [cursor=pointer]
+        - button "" [ref=f25e247] [cursor=pointer]
+  - row [ref=f25e250]:
+    - cell "" [ref=f25e251]:
+      - generic [ref=f25e254] [cursor=pointer]:
+        - checkbox "" [ref=f25e255]
+        - generic [ref=f25e256]: 
+    - cell "Operatives" [ref=f25e258]
+    - cell [ref=f25e260]:
+      - generic [ref=f25e261]:
+        - button "" [ref=f25e262] [cursor=pointer]
+        - button "" [ref=f25e264] [cursor=pointer]
+  - row [ref=f25e267]:
+    - cell "" [ref=f25e268]:
+      - generic [ref=f25e271] [cursor=pointer]:
+        - checkbox "" [ref=f25e272]
+        - generic [ref=f25e273]: 
+    - cell "Professionals" [ref=f25e275]
+    - cell [ref=f25e277]:
+      - generic [ref=f25e278]:
+        - button "" [ref=f25e279] [cursor=pointer]
+        - button "" [ref=f25e281] [cursor=pointer]
+  - row [ref=f25e284]:
+    - cell "" [ref=f25e285]:
+      - generic [ref=f25e288] [cursor=pointer]:
+        - checkbox "" [ref=f25e289]
+        - generic [ref=f25e290]: 
+    - cell "QA_AI_1030a_JobCat_Ed" [ref=f25e292]
+    - cell [ref=f25e294]:
+      - generic [ref=f25e295]:
+        - button "" [ref=f25e296] [cursor=pointer]
+        - button "" [ref=f25e298] [cursor=pointer]
+  - row [ref=f25e301]:
+    - cell "" [ref=f25e302]:
+      - generic [ref=f25e305] [cursor=pointer]:
+        - checkbox "" [ref=f25e306]
+        - generic [ref=f25e307]: 
+    - cell "Sales Workers" [ref=f25e309]
+    - cell [ref=f25e311]:
+      - generic [ref=f25e312]:
+        - button "" [ref=f25e313] [cursor=pointer]
+        - button "" [ref=f25e315] [cursor=pointer]
+  - row [ref=f25e318]:
+    - cell "" [ref=f25e319]:
+      - generic [ref=f25e322] [cursor=pointer]:
+        - checkbox "" [ref=f25e323]
+        - generic [ref=f25e324]: 
+    - cell "Service Workers" [ref=f25e326]
+    - cell [ref=f25e328]:
+      - generic [ref=f25e329]:
+        - button "" [ref=f25e330] [cursor=pointer]
+        - button "" [ref=f25e332] [cursor=pointer]
+  - row [ref=f25e335]:
+    - cell "" [ref=f25e336]:
+      - generic [ref=f25e339] [cursor=pointer]:
+        - checkbox "" [ref=f25e340]
+        - generic [ref=f25e341]: 
+    - cell "Technicians" [ref=f25e343]
+    - cell [ref=f25e345]:
+      - generic [ref=f25e346]:
+        - button "" [ref=f25e347] [cursor=pointer]
+        - button "" [ref=f25e349] [cursor=pointer]
+```

@@ -1,0 +1,282 @@
+{
+  "plan": "scripts/plans/m2-05-pim-job-salary-followup.json",
+  "outDir": "evidence/m2/05-pim-job-salary-followup",
+  "startedAt": "2026-10-29T12:56:56.818Z",
+  "durationMs": 132835,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_resize",
+      "name": "resize",
+      "error": false,
+      "file": "08-resize.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_navigate",
+      "name": "pim-job-116-navigate",
+      "error": false,
+      "file": "09-pim-job-116-navigate.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_wait_for",
+      "name": "pim-job-116-wait",
+      "error": false,
+      "file": "10-pim-job-116-wait.md"
+    },
+    {
+      "step": 11,
+      "tool": "browser_wait_for",
+      "name": "pim-job-116-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 12,
+      "tool": "browser_snapshot",
+      "name": "pim-job-116-snapshot",
+      "error": false,
+      "file": "12-pim-job-116-snapshot.md"
+    },
+    {
+      "step": 13,
+      "tool": "browser_network_requests",
+      "name": "pim-job-116-network",
+      "error": false,
+      "file": "13-pim-job-116-network.md"
+    },
+    {
+      "step": 14,
+      "tool": "browser_click",
+      "name": "pim-job-116-jobtitle-open",
+      "error": false,
+      "file": "14-pim-job-116-jobtitle-open.md"
+    },
+    {
+      "step": 15,
+      "tool": "browser_snapshot",
+      "name": "pim-job-116-jobtitle-options",
+      "error": false,
+      "file": "15-pim-job-116-jobtitle-options.md"
+    },
+    {
+      "step": 16,
+      "tool": "browser_press_key",
+      "name": "pim-job-116-jobtitle-close",
+      "error": false,
+      "file": "16-pim-job-116-jobtitle-close.md"
+    },
+    {
+      "step": 17,
+      "tool": "browser_click",
+      "name": "pim-job-116-empstatus-open",
+      "error": false,
+      "file": "17-pim-job-116-empstatus-open.md"
+    },
+    {
+      "step": 18,
+      "tool": "browser_snapshot",
+      "name": "pim-job-116-empstatus-options",
+      "error": false,
+      "file": "18-pim-job-116-empstatus-options.md"
+    },
+    {
+      "step": 19,
+      "tool": "browser_press_key",
+      "name": "pim-job-116-empstatus-close",
+      "error": false,
+      "file": "19-pim-job-116-empstatus-close.md"
+    },
+    {
+      "step": 20,
+      "tool": "browser_click",
+      "name": "pim-job-116-jobcategory-open",
+      "error": false,
+      "file": "20-pim-job-116-jobcategory-open.md"
+    },
+    {
+      "step": 21,
+      "tool": "browser_snapshot",
+      "name": "pim-job-116-jobcategory-options",
+      "error": false,
+      "file": "21-pim-job-116-jobcategory-options.md"
+    },
+    {
+      "step": 22,
+      "tool": "browser_press_key",
+      "name": "pim-job-116-jobcategory-close",
+      "error": false,
+      "file": "22-pim-job-116-jobcategory-close.md"
+    },
+    {
+      "step": 23,
+      "tool": "browser_click",
+      "name": "pim-job-116-subunit-open",
+      "error": false,
+      "file": "23-pim-job-116-subunit-open.md"
+    },
+    {
+      "step": 24,
+      "tool": "browser_snapshot",
+      "name": "pim-job-116-subunit-options",
+      "error": false,
+      "file": "24-pim-job-116-subunit-options.md"
+    },
+    {
+      "step": 25,
+      "tool": "browser_press_key",
+      "name": "pim-job-116-subunit-close",
+      "error": false,
+      "file": "25-pim-job-116-subunit-close.md"
+    },
+    {
+      "step": 26,
+      "tool": "browser_click",
+      "name": "pim-job-116-location-open",
+      "error": false,
+      "file": "26-pim-job-116-location-open.md"
+    },
+    {
+      "step": 27,
+      "tool": "browser_snapshot",
+      "name": "pim-job-116-location-options",
+      "error": false,
+      "file": "27-pim-job-116-location-options.md"
+    },
+    {
+      "step": 28,
+      "tool": "browser_press_key",
+      "name": "pim-job-116-location-close",
+      "error": false,
+      "file": "28-pim-job-116-location-close.md"
+    },
+    {
+      "step": 29,
+      "tool": "browser_navigate",
+      "name": "pim-salary-116-navigate",
+      "error": false,
+      "file": "29-pim-salary-116-navigate.md"
+    },
+    {
+      "step": 30,
+      "tool": "browser_wait_for",
+      "name": "pim-salary-116-wait",
+      "error": false,
+      "file": "30-pim-salary-116-wait.md"
+    },
+    {
+      "step": 31,
+      "tool": "browser_wait_for",
+      "name": "pim-salary-116-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 32,
+      "tool": "browser_snapshot",
+      "name": "pim-salary-116-snapshot",
+      "error": false,
+      "file": "32-pim-salary-116-snapshot.md"
+    },
+    {
+      "step": 33,
+      "tool": "browser_network_requests",
+      "name": "pim-salary-116-network",
+      "error": false,
+      "file": "33-pim-salary-116-network.md"
+    },
+    {
+      "step": 34,
+      "tool": "browser_click",
+      "name": "pim-salary-116-add-open",
+      "error": true,
+      "file": "34-pim-salary-116-add-open.md"
+    },
+    {
+      "step": 35,
+      "tool": "browser_wait_for",
+      "name": "pim-salary-116-settle",
+      "error": false,
+      "file": "35-pim-salary-116-settle.md"
+    },
+    {
+      "step": 36,
+      "tool": "browser_click",
+      "name": "pim-salary-116-paygrade-open",
+      "error": true,
+      "file": "36-pim-salary-116-paygrade-open.md"
+    },
+    {
+      "step": 37,
+      "tool": "browser_snapshot",
+      "name": "pim-salary-116-paygrade-options",
+      "error": true,
+      "file": "37-pim-salary-116-paygrade-options.md"
+    },
+    {
+      "step": 38,
+      "tool": "browser_press_key",
+      "name": "pim-salary-116-paygrade-close",
+      "error": false,
+      "file": "38-pim-salary-116-paygrade-close.md"
+    },
+    {
+      "step": 39,
+      "tool": "browser_snapshot",
+      "name": "pim-salary-116-form",
+      "error": true,
+      "file": "39-pim-salary-116-form.md"
+    }
+  ]
+}

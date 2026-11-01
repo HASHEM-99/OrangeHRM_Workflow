@@ -1,0 +1,81 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLanguages
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f84e180]:
+  - row [ref=f84e182]:
+    - cell "" [ref=f84e183]:
+      - generic [ref=f84e186] [cursor=pointer]:
+        - checkbox "" [ref=f84e187]
+        - generic [ref=f84e188]: 
+    - cell "Arabic" [ref=f84e190]
+    - cell [ref=f84e192]:
+      - generic [ref=f84e193]:
+        - button "" [ref=f84e194] [cursor=pointer]
+        - button "" [ref=f84e196] [cursor=pointer]
+  - row [ref=f84e199]:
+    - cell "" [ref=f84e200]:
+      - generic [ref=f84e203] [cursor=pointer]:
+        - checkbox "" [ref=f84e204]
+        - generic [ref=f84e205]: 
+    - cell "Chinese" [ref=f84e207]
+    - cell [ref=f84e209]:
+      - generic [ref=f84e210]:
+        - button "" [ref=f84e211] [cursor=pointer]
+        - button "" [ref=f84e213] [cursor=pointer]
+  - row [ref=f84e216]:
+    - cell "" [ref=f84e217]:
+      - generic [ref=f84e220] [cursor=pointer]:
+        - checkbox "" [ref=f84e221]
+        - generic [ref=f84e222]: 
+    - cell "English" [ref=f84e224]
+    - cell [ref=f84e226]:
+      - generic [ref=f84e227]:
+        - button "" [ref=f84e228] [cursor=pointer]
+        - button "" [ref=f84e230] [cursor=pointer]
+  - row [ref=f84e233]:
+    - cell "" [ref=f84e234]:
+      - generic [ref=f84e237] [cursor=pointer]:
+        - checkbox "" [ref=f84e238]
+        - generic [ref=f84e239]: 
+    - cell "French" [ref=f84e241]
+    - cell [ref=f84e243]:
+      - generic [ref=f84e244]:
+        - button "" [ref=f84e245] [cursor=pointer]
+        - button "" [ref=f84e247] [cursor=pointer]
+  - row [ref=f84e250]:
+    - cell "" [ref=f84e251]:
+      - generic [ref=f84e254] [cursor=pointer]:
+        - checkbox "" [ref=f84e255]
+        - generic [ref=f84e256]: 
+    - cell "QA_AI_1030a_Lang_Ed" [ref=f84e258]
+    - cell [ref=f84e260]:
+      - generic [ref=f84e261]:
+        - button "" [ref=f84e262] [cursor=pointer]
+        - button "" [ref=f84e264] [cursor=pointer]
+  - row [ref=f84e267]:
+    - cell "" [ref=f84e268]:
+      - generic [ref=f84e271] [cursor=pointer]:
+        - checkbox "" [ref=f84e272]
+        - generic [ref=f84e273]: 
+    - cell "Russian" [ref=f84e275]
+    - cell [ref=f84e277]:
+      - generic [ref=f84e278]:
+        - button "" [ref=f84e279] [cursor=pointer]
+        - button "" [ref=f84e281] [cursor=pointer]
+  - row [ref=f84e284]:
+    - cell "" [ref=f84e285]:
+      - generic [ref=f84e288] [cursor=pointer]:
+        - checkbox "" [ref=f84e289]
+        - generic [ref=f84e290]: 
+    - cell "Spanish" [ref=f84e292]
+    - cell [ref=f84e294]:
+      - generic [ref=f84e295]:
+        - button "" [ref=f84e296] [cursor=pointer]
+        - button "" [ref=f84e298] [cursor=pointer]
+```

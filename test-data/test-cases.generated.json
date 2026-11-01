@@ -1,0 +1,747 @@
+{
+ "TC-AUTH-001": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-AUTH-002": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-AUTH-003": {
+  "valid": "Needs Review",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-AUTH-004": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-AUTH-005": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-NAV-001": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-NAV-002": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-NAV-003": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-ADM-001": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-ADM-002": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-ADM-003": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-004": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-005": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-006": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-007": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-008": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-009": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-ADM-010": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-011": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-012": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-ADM-013": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-014": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-015": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-016": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-017": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-018": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-019": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-020": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-021": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-022": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-023": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-024": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-ADM-025": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-ADM-026": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-027": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-028": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-029": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-030": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-031": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-032": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-033": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-034": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-035": {
+  "valid": "Yes",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-040": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-041": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-ADM-042": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-043": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-044": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-045": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-046": {
+  "valid": "No",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-050": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-051": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-052": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-053": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-054": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-055": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-056": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-060": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-061": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-062": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-063": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-064": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-065": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-066": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-067": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-068": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-069": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-070": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Regression"
+ },
+ "TC-ADM-071": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-072": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-073": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-074": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-075": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-076": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-077": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-078": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-079": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-080": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-081": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-082": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-083": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-084": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-090": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-091": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-092": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-093": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-094": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-095": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-096": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-097": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-098": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-099": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-100": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-101": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-102": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-103": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-104": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-105": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-106": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-107": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-108": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-109": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-110": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-120": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Regression"
+ },
+ "TC-ADM-121": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-122": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Regression"
+ },
+ "TC-ADM-123": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-124": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Regression"
+ },
+ "TC-ADM-125": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-126": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-127": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Regression"
+ },
+ "TC-ADM-128": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-129": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Regression"
+ },
+ "TC-ADM-130": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-131": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-132": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Regression"
+ },
+ "TC-ADM-133": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-134": {
+  "valid": "Yes",
+  "auto": "No",
+  "phase": "Regression"
+ },
+ "TC-ADM-135": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-136": {
+  "valid": "Needs Review",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-140": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-141": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-142": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-143": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-144": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-145": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-ADM-146": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-147": {
+  "valid": "No",
+  "auto": "No",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-148": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-149": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-150": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-151": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-152": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-ADM-153": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-API-001": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-API-002": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Smoke"
+ },
+ "TC-API-003": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-API-004": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-API-005": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-API-006": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Regression"
+ },
+ "TC-API-007": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-API-008": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-API-009": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-API-010": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-API-011": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-API-012": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-API-013": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ },
+ "TC-API-014": {
+  "valid": "Yes",
+  "auto": "Yes",
+  "phase": "Edge Case"
+ },
+ "TC-API-015": {
+  "valid": "Needs Review",
+  "auto": "Needs Review",
+  "phase": "Edge Case"
+ }
+}

@@ -1,0 +1,154 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewSalaryList/empNumber/7
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f5e3]:
+  - generic:
+    - complementary [ref=f5e4]:
+      - navigation "Sidepanel" [ref=f5e5]:
+        - generic [ref=f5e6]:
+          - link [ref=f5e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f5e9]
+          - text: 
+        - generic [ref=f5e10]:
+          - generic [ref=f5e11]:
+            - generic [ref=f5e12]:
+              - textbox "Search" [ref=f5e15]
+              - button "" [ref=f5e16] [cursor=pointer]
+            - separator [ref=f5e18]
+          - list [ref=f5e19]:
+            - listitem [ref=f5e20]:
+              - link "Admin" [ref=f5e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f5e25]:
+              - link "PIM" [ref=f5e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f5e41]:
+              - link "Leave" [ref=f5e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f5e46]:
+              - link "Time" [ref=f5e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f5e54]:
+              - link "Recruitment" [ref=f5e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f5e62]:
+              - link "My Info" [ref=f5e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f5e70]:
+              - link "Performance" [ref=f5e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f5e80]:
+              - link "Dashboard" [ref=f5e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f5e85]:
+              - link "Directory" [ref=f5e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f5e90]:
+              - link "Maintenance" [ref=f5e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f5e96]:
+              - link "Claim" [ref=f5e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f5e105]:
+              - link "Buzz" [ref=f5e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f5e110]:
+      - generic [ref=f5e111]:
+        - generic [ref=f5e112]:
+          - text: 
+          - heading "PIM" [level=6] [ref=f5e114]
+        - link [ref=f5e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f5e117] [cursor=pointer]
+        - list [ref=f5e123]:
+          - listitem [ref=f5e124]:
+            - generic [ref=f5e125] [cursor=pointer]:
+              - img "profile picture" [ref=f5e126]
+              - paragraph [ref=f5e127]: Zoë<b>x</b> Don
+              - generic [ref=f5e128]: 
+      - navigation "Topbar Menu" [ref=f5e130]:
+        - list [ref=f5e131]:
+          - button "" [ref=f5e133] [cursor=pointer]
+  - generic [ref=f5e135]:
+    - generic [ref=f5e139]:
+      - generic [ref=f5e140]:
+        - generic [ref=f5e141]:
+          - heading "Zoë<b>x</b> Don" [level=6] [ref=f5e143]
+          - img "profile picture" [ref=f5e146] [cursor=pointer]
+        - tablist [ref=f5e147]:
+          - tab [ref=f5e148]:
+            - link "Personal Details" [ref=f5e149] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewPersonalDetails/empNumber/7
+          - tab [ref=f5e150]:
+            - link "Contact Details" [ref=f5e151] [cursor=pointer]:
+              - /url: /web/index.php/pim/contactDetails/empNumber/7
+          - tab [ref=f5e152]:
+            - link "Emergency Contacts" [ref=f5e153] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewEmergencyContacts/empNumber/7
+          - tab [ref=f5e154]:
+            - link "Dependents" [ref=f5e155] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewDependents/empNumber/7
+          - tab [ref=f5e156]:
+            - link "Immigration" [ref=f5e157] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewImmigration/empNumber/7
+          - tab [ref=f5e158]:
+            - link "Job" [ref=f5e159] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewJobDetails/empNumber/7
+          - tab [ref=f5e160]:
+            - link "Salary" [ref=f5e161] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewSalaryList/empNumber/7
+          - tab [ref=f5e162]:
+            - link "Report-to" [ref=f5e163] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewReportToDetails/empNumber/7
+          - tab [ref=f5e164]:
+            - link "Qualifications" [ref=f5e165] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewQualifications/empNumber/7
+          - tab [ref=f5e166]:
+            - link "Memberships" [ref=f5e167] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewMemberships/empNumber/7
+      - generic [ref=f5e168]:
+        - heading "Assigned Salary Components" [level=6] [ref=f5e171]
+        - generic [ref=f5e172]:
+          - separator [ref=f5e173]
+          - generic [ref=f5e174]: No Records Found
+        - table [ref=f5e177]:
+          - rowgroup [ref=f5e178]:
+            - row [ref=f5e179]:
+              - columnheader "Salary Component" [ref=f5e180]
+              - columnheader "Amount" [ref=f5e181]
+              - columnheader "Currency" [ref=f5e182]
+              - columnheader "Pay Frequency" [ref=f5e183]
+              - columnheader "Direct Deposit Amount" [ref=f5e184]
+          - rowgroup
+        - generic [ref=f5e186]:
+          - separator [ref=f5e187]
+          - heading "Attachments" [level=6] [ref=f5e190]
+          - generic [ref=f5e191]:
+            - separator [ref=f5e192]
+            - generic [ref=f5e193]: No Records Found
+          - table [ref=f5e196]:
+            - rowgroup [ref=f5e197]:
+              - row [ref=f5e198]:
+                - columnheader "File Name" [ref=f5e199]
+                - columnheader "Description" [ref=f5e200]
+                - columnheader "Size" [ref=f5e201]
+                - columnheader "Type" [ref=f5e202]
+                - columnheader "Date Added" [ref=f5e203]
+                - columnheader "Added By" [ref=f5e204]
+                - columnheader "Actions" [ref=f5e205]
+            - rowgroup
+    - generic [ref=f5e206]:
+      - paragraph [ref=f5e207]: OrangeHRM OS 5.9
+      - paragraph [ref=f5e208]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f5e209] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

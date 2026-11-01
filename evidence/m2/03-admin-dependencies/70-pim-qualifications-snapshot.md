@@ -1,0 +1,571 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewQualifications/empNumber/7
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f6e3]:
+  - generic:
+    - complementary [ref=f6e4]:
+      - navigation "Sidepanel" [ref=f6e5]:
+        - generic [ref=f6e6]:
+          - link [ref=f6e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f6e9]
+          - text: 
+        - generic [ref=f6e10]:
+          - generic [ref=f6e11]:
+            - generic [ref=f6e12]:
+              - textbox "Search" [ref=f6e15]
+              - button "" [ref=f6e16] [cursor=pointer]
+            - separator [ref=f6e18]
+          - list [ref=f6e19]:
+            - listitem [ref=f6e20]:
+              - link "Admin" [ref=f6e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f6e25]:
+              - link "PIM" [ref=f6e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f6e41]:
+              - link "Leave" [ref=f6e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f6e46]:
+              - link "Time" [ref=f6e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f6e54]:
+              - link "Recruitment" [ref=f6e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f6e62]:
+              - link "My Info" [ref=f6e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f6e70]:
+              - link "Performance" [ref=f6e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f6e80]:
+              - link "Dashboard" [ref=f6e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f6e85]:
+              - link "Directory" [ref=f6e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f6e90]:
+              - link "Maintenance" [ref=f6e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f6e96]:
+              - link "Claim" [ref=f6e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f6e105]:
+              - link "Buzz" [ref=f6e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f6e110]:
+      - generic [ref=f6e111]:
+        - generic [ref=f6e112]:
+          - text: 
+          - heading "PIM" [level=6] [ref=f6e114]
+        - link [ref=f6e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f6e117] [cursor=pointer]
+        - list [ref=f6e123]:
+          - listitem [ref=f6e124]:
+            - generic [ref=f6e125] [cursor=pointer]:
+              - img "profile picture" [ref=f6e126]
+              - paragraph [ref=f6e127]: Zoë<b>x</b> Don
+              - generic [ref=f6e128]: 
+      - navigation "Topbar Menu" [ref=f6e130]:
+        - list [ref=f6e131]:
+          - button "" [ref=f6e133] [cursor=pointer]
+  - generic [ref=f6e135]:
+    - generic [ref=f6e139]:
+      - generic [ref=f6e140]:
+        - generic [ref=f6e141]:
+          - heading "Zoë<b>x</b> Don" [level=6] [ref=f6e143]
+          - img "profile picture" [ref=f6e146] [cursor=pointer]
+        - tablist [ref=f6e147]:
+          - tab [ref=f6e148]:
+            - link "Personal Details" [ref=f6e149] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewPersonalDetails/empNumber/7
+          - tab [ref=f6e150]:
+            - link "Contact Details" [ref=f6e151] [cursor=pointer]:
+              - /url: /web/index.php/pim/contactDetails/empNumber/7
+          - tab [ref=f6e152]:
+            - link "Emergency Contacts" [ref=f6e153] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewEmergencyContacts/empNumber/7
+          - tab [ref=f6e154]:
+            - link "Dependents" [ref=f6e155] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewDependents/empNumber/7
+          - tab [ref=f6e156]:
+            - link "Immigration" [ref=f6e157] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewImmigration/empNumber/7
+          - tab [ref=f6e158]:
+            - link "Job" [ref=f6e159] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewJobDetails/empNumber/7
+          - tab [ref=f6e160]:
+            - link "Salary" [ref=f6e161] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewSalaryList/empNumber/7
+          - tab [ref=f6e162]:
+            - link "Report-to" [ref=f6e163] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewReportToDetails/empNumber/7
+          - tab [ref=f6e164]:
+            - link "Qualifications" [ref=f6e165] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewQualifications/empNumber/7
+          - tab [ref=f6e166]:
+            - link "Memberships" [ref=f6e167] [cursor=pointer]:
+              - /url: /web/index.php/pim/viewMemberships/empNumber/7
+      - generic [ref=f6e168]:
+        - generic [ref=f6e169]:
+          - heading "Qualifications" [level=6] [ref=f6e170]
+          - separator [ref=f6e171]
+        - generic [ref=f6e172]:
+          - generic [ref=f6e174]:
+            - heading "Work Experience" [level=6] [ref=f6e175]
+            - button " Add" [ref=f6e176] [cursor=pointer]:
+              - generic [ref=f6e177]: 
+              - text: Add
+          - generic [ref=f6e178]:
+            - separator [ref=f6e179]
+            - generic [ref=f6e180]: (12) Records Found
+          - table [ref=f6e183]:
+            - rowgroup [ref=f6e184]:
+              - row [ref=f6e185]:
+                - columnheader "" [ref=f6e186]:
+                  - generic [ref=f6e188] [cursor=pointer]:
+                    - checkbox "" [ref=f6e189]
+                    - generic [ref=f6e190]: 
+                - columnheader "Company" [ref=f6e192]
+                - columnheader "Job Title" [ref=f6e193]
+                - columnheader "From" [ref=f6e194]
+                - columnheader "To" [ref=f6e195]
+                - columnheader "Comment" [ref=f6e196]
+                - columnheader "Actions" [ref=f6e197]
+            - rowgroup [ref=f6e198]:
+              - row [ref=f6e200]:
+                - cell "" [ref=f6e201]:
+                  - generic [ref=f6e204] [cursor=pointer]:
+                    - checkbox "" [ref=f6e205]
+                    - generic [ref=f6e206]: 
+                - cell "Contoso QA" [ref=f6e208]
+                - cell "Automation Engineer" [ref=f6e210]
+                - cell "2018-01-01" [ref=f6e212]
+                - cell "2022-31-12" [ref=f6e214]
+                - cell "Automated test profile experience." [ref=f6e216]
+                - cell [ref=f6e218]:
+                  - generic [ref=f6e219]:
+                    - button "" [ref=f6e220] [cursor=pointer]
+                    - button "" [ref=f6e222] [cursor=pointer]
+              - row [ref=f6e225]:
+                - cell "" [ref=f6e226]:
+                  - generic [ref=f6e229] [cursor=pointer]:
+                    - checkbox "" [ref=f6e230]
+                    - generic [ref=f6e231]: 
+                - cell "Contoso QA" [ref=f6e233]
+                - cell "Automation Engineer" [ref=f6e235]
+                - cell "2018-01-01" [ref=f6e237]
+                - cell "2022-31-12" [ref=f6e239]
+                - cell "Automated test profile experience." [ref=f6e241]
+                - cell [ref=f6e243]:
+                  - generic [ref=f6e244]:
+                    - button "" [ref=f6e245] [cursor=pointer]
+                    - button "" [ref=f6e247] [cursor=pointer]
+              - row [ref=f6e250]:
+                - cell "" [ref=f6e251]:
+                  - generic [ref=f6e254] [cursor=pointer]:
+                    - checkbox "" [ref=f6e255]
+                    - generic [ref=f6e256]: 
+                - cell "Contoso QA" [ref=f6e258]
+                - cell "Automation Engineer" [ref=f6e260]
+                - cell "2018-01-01" [ref=f6e262]
+                - cell "2022-31-12" [ref=f6e264]
+                - cell "Automated test profile experience." [ref=f6e266]
+                - cell [ref=f6e268]:
+                  - generic [ref=f6e269]:
+                    - button "" [ref=f6e270] [cursor=pointer]
+                    - button "" [ref=f6e272] [cursor=pointer]
+              - row [ref=f6e275]:
+                - cell "" [ref=f6e276]:
+                  - generic [ref=f6e279] [cursor=pointer]:
+                    - checkbox "" [ref=f6e280]
+                    - generic [ref=f6e281]: 
+                - cell "Contoso QA" [ref=f6e283]
+                - cell "Automation Engineer" [ref=f6e285]
+                - cell "2018-01-01" [ref=f6e287]
+                - cell "2022-31-12" [ref=f6e289]
+                - cell "Automated test profile experience." [ref=f6e291]
+                - cell [ref=f6e293]:
+                  - generic [ref=f6e294]:
+                    - button "" [ref=f6e295] [cursor=pointer]
+                    - button "" [ref=f6e297] [cursor=pointer]
+              - row [ref=f6e300]:
+                - cell "" [ref=f6e301]:
+                  - generic [ref=f6e304] [cursor=pointer]:
+                    - checkbox "" [ref=f6e305]
+                    - generic [ref=f6e306]: 
+                - cell "Contoso QA" [ref=f6e308]
+                - cell "Automation Engineer" [ref=f6e310]
+                - cell "2018-01-01" [ref=f6e312]
+                - cell "2022-31-12" [ref=f6e314]
+                - cell "Automated test profile experience." [ref=f6e316]
+                - cell [ref=f6e318]:
+                  - generic [ref=f6e319]:
+                    - button "" [ref=f6e320] [cursor=pointer]
+                    - button "" [ref=f6e322] [cursor=pointer]
+              - row [ref=f6e325]:
+                - cell "" [ref=f6e326]:
+                  - generic [ref=f6e329] [cursor=pointer]:
+                    - checkbox "" [ref=f6e330]
+                    - generic [ref=f6e331]: 
+                - cell "Contoso QA" [ref=f6e333]
+                - cell "Automation Engineer" [ref=f6e335]
+                - cell "2018-01-01" [ref=f6e337]
+                - cell "2022-31-12" [ref=f6e339]
+                - cell "Automated test profile experience." [ref=f6e341]
+                - cell [ref=f6e343]:
+                  - generic [ref=f6e344]:
+                    - button "" [ref=f6e345] [cursor=pointer]
+                    - button "" [ref=f6e347] [cursor=pointer]
+              - row [ref=f6e350]:
+                - cell "" [ref=f6e351]:
+                  - generic [ref=f6e354] [cursor=pointer]:
+                    - checkbox "" [ref=f6e355]
+                    - generic [ref=f6e356]: 
+                - cell "Contoso QA" [ref=f6e358]
+                - cell "Automation Engineer" [ref=f6e360]
+                - cell "2018-01-01" [ref=f6e362]
+                - cell "2022-31-12" [ref=f6e364]
+                - cell "Automated test profile experience." [ref=f6e366]
+                - cell [ref=f6e368]:
+                  - generic [ref=f6e369]:
+                    - button "" [ref=f6e370] [cursor=pointer]
+                    - button "" [ref=f6e372] [cursor=pointer]
+              - row [ref=f6e375]:
+                - cell "" [ref=f6e376]:
+                  - generic [ref=f6e379] [cursor=pointer]:
+                    - checkbox "" [ref=f6e380]
+                    - generic [ref=f6e381]: 
+                - cell "Contoso QA" [ref=f6e383]
+                - cell "Automation Engineer" [ref=f6e385]
+                - cell "2018-01-01" [ref=f6e387]
+                - cell "2022-01-01" [ref=f6e389]
+                - cell "Automated test profile experience." [ref=f6e391]
+                - cell [ref=f6e393]:
+                  - generic [ref=f6e394]:
+                    - button "" [ref=f6e395] [cursor=pointer]
+                    - button "" [ref=f6e397] [cursor=pointer]
+              - row [ref=f6e400]:
+                - cell "" [ref=f6e401]:
+                  - generic [ref=f6e404] [cursor=pointer]:
+                    - checkbox "" [ref=f6e405]
+                    - generic [ref=f6e406]: 
+                - cell "Contoso QA" [ref=f6e408]
+                - cell "Automation Engineer" [ref=f6e410]
+                - cell "2018-01-01" [ref=f6e412]
+                - cell "2022-01-01" [ref=f6e414]
+                - cell "Automated test profile experience." [ref=f6e416]
+                - cell [ref=f6e418]:
+                  - generic [ref=f6e419]:
+                    - button "" [ref=f6e420] [cursor=pointer]
+                    - button "" [ref=f6e422] [cursor=pointer]
+              - row [ref=f6e425]:
+                - cell "" [ref=f6e426]:
+                  - generic [ref=f6e429] [cursor=pointer]:
+                    - checkbox "" [ref=f6e430]
+                    - generic [ref=f6e431]: 
+                - cell "Contoso QA" [ref=f6e433]
+                - cell "Automation Engineer" [ref=f6e435]
+                - cell "2018-01-01" [ref=f6e437]
+                - cell "2022-01-01" [ref=f6e439]
+                - cell "Automated test profile experience." [ref=f6e441]
+                - cell [ref=f6e443]:
+                  - generic [ref=f6e444]:
+                    - button "" [ref=f6e445] [cursor=pointer]
+                    - button "" [ref=f6e447] [cursor=pointer]
+              - row [ref=f6e450]:
+                - cell "" [ref=f6e451]:
+                  - generic [ref=f6e454] [cursor=pointer]:
+                    - checkbox "" [ref=f6e455]
+                    - generic [ref=f6e456]: 
+                - cell "Contoso QA" [ref=f6e458]
+                - cell "Automation Engineer" [ref=f6e460]
+                - cell "2018-01-01" [ref=f6e462]
+                - cell "2022-01-01" [ref=f6e464]
+                - cell "Automated test profile experience." [ref=f6e466]
+                - cell [ref=f6e468]:
+                  - generic [ref=f6e469]:
+                    - button "" [ref=f6e470] [cursor=pointer]
+                    - button "" [ref=f6e472] [cursor=pointer]
+              - row [ref=f6e475]:
+                - cell "" [ref=f6e476]:
+                  - generic [ref=f6e479] [cursor=pointer]:
+                    - checkbox "" [ref=f6e480]
+                    - generic [ref=f6e481]: 
+                - cell "TCS" [ref=f6e483]
+                - cell "TESTER" [ref=f6e485]
+                - cell "2020-02-09" [ref=f6e487]
+                - cell "2023-16-07" [ref=f6e489]
+                - cell "HII HELLO" [ref=f6e491]
+                - cell [ref=f6e493]:
+                  - generic [ref=f6e494]:
+                    - button "" [ref=f6e495] [cursor=pointer]
+                    - button "" [ref=f6e497] [cursor=pointer]
+        - generic [ref=f6e499]:
+          - generic [ref=f6e501]:
+            - heading "Education" [level=6] [ref=f6e502]
+            - button " Add" [ref=f6e503] [cursor=pointer]:
+              - generic [ref=f6e504]: 
+              - text: Add
+          - generic [ref=f6e505]:
+            - separator [ref=f6e506]
+            - generic [ref=f6e507]: (8) Records Found
+          - table [ref=f6e510]:
+            - rowgroup [ref=f6e511]:
+              - row [ref=f6e512]:
+                - columnheader "" [ref=f6e513]:
+                  - generic [ref=f6e515] [cursor=pointer]:
+                    - checkbox "" [ref=f6e516]
+                    - generic [ref=f6e517]: 
+                - columnheader "Level" [ref=f6e519]
+                - columnheader "Year" [ref=f6e520]
+                - columnheader "GPA/Score" [ref=f6e521]
+                - columnheader "Actions" [ref=f6e522]
+            - rowgroup [ref=f6e523]:
+              - row [ref=f6e525]:
+                - cell "" [ref=f6e526]:
+                  - generic [ref=f6e529] [cursor=pointer]:
+                    - checkbox "" [ref=f6e530]
+                    - generic [ref=f6e531]: 
+                - cell "Bachelor's Degree" [ref=f6e533]
+                - cell "2012" [ref=f6e535]
+                - cell "3.8" [ref=f6e537]
+                - cell [ref=f6e539]:
+                  - generic [ref=f6e540]:
+                    - button "" [ref=f6e541] [cursor=pointer]
+                    - button "" [ref=f6e543] [cursor=pointer]
+              - row [ref=f6e546]:
+                - cell "" [ref=f6e547]:
+                  - generic [ref=f6e550] [cursor=pointer]:
+                    - checkbox "" [ref=f6e551]
+                    - generic [ref=f6e552]: 
+                - cell "Bachelor's Degree" [ref=f6e554]
+                - cell "2012" [ref=f6e556]
+                - cell "3.8" [ref=f6e558]
+                - cell [ref=f6e560]:
+                  - generic [ref=f6e561]:
+                    - button "" [ref=f6e562] [cursor=pointer]
+                    - button "" [ref=f6e564] [cursor=pointer]
+              - row [ref=f6e567]:
+                - cell "" [ref=f6e568]:
+                  - generic [ref=f6e571] [cursor=pointer]:
+                    - checkbox "" [ref=f6e572]
+                    - generic [ref=f6e573]: 
+                - cell "Bachelor's Degree" [ref=f6e575]
+                - cell "2012" [ref=f6e577]
+                - cell "3.8" [ref=f6e579]
+                - cell [ref=f6e581]:
+                  - generic [ref=f6e582]:
+                    - button "" [ref=f6e583] [cursor=pointer]
+                    - button "" [ref=f6e585] [cursor=pointer]
+              - row [ref=f6e588]:
+                - cell "" [ref=f6e589]:
+                  - generic [ref=f6e592] [cursor=pointer]:
+                    - checkbox "" [ref=f6e593]
+                    - generic [ref=f6e594]: 
+                - cell "Bachelor's Degree" [ref=f6e596]
+                - cell "2012" [ref=f6e598]
+                - cell "3.8" [ref=f6e600]
+                - cell [ref=f6e602]:
+                  - generic [ref=f6e603]:
+                    - button "" [ref=f6e604] [cursor=pointer]
+                    - button "" [ref=f6e606] [cursor=pointer]
+              - row [ref=f6e609]:
+                - cell "" [ref=f6e610]:
+                  - generic [ref=f6e613] [cursor=pointer]:
+                    - checkbox "" [ref=f6e614]
+                    - generic [ref=f6e615]: 
+                - cell "Bachelor's Degree" [ref=f6e617]
+                - cell [ref=f6e619]
+                - cell [ref=f6e620]
+                - cell [ref=f6e621]:
+                  - generic [ref=f6e622]:
+                    - button "" [ref=f6e623] [cursor=pointer]
+                    - button "" [ref=f6e625] [cursor=pointer]
+              - row [ref=f6e628]:
+                - cell "" [ref=f6e629]:
+                  - generic [ref=f6e632] [cursor=pointer]:
+                    - checkbox "" [ref=f6e633]
+                    - generic [ref=f6e634]: 
+                - cell "Bachelor's Degree" [ref=f6e636]
+                - cell "2012" [ref=f6e638]
+                - cell "3.8" [ref=f6e640]
+                - cell [ref=f6e642]:
+                  - generic [ref=f6e643]:
+                    - button "" [ref=f6e644] [cursor=pointer]
+                    - button "" [ref=f6e646] [cursor=pointer]
+              - row [ref=f6e649]:
+                - cell "" [ref=f6e650]:
+                  - generic [ref=f6e653] [cursor=pointer]:
+                    - checkbox "" [ref=f6e654]
+                    - generic [ref=f6e655]: 
+                - cell "Bachelor's Degree" [ref=f6e657]
+                - cell "2012" [ref=f6e659]
+                - cell "3.8" [ref=f6e661]
+                - cell [ref=f6e663]:
+                  - generic [ref=f6e664]:
+                    - button "" [ref=f6e665] [cursor=pointer]
+                    - button "" [ref=f6e667] [cursor=pointer]
+              - row [ref=f6e670]:
+                - cell "" [ref=f6e671]:
+                  - generic [ref=f6e674] [cursor=pointer]:
+                    - checkbox "" [ref=f6e675]
+                    - generic [ref=f6e676]: 
+                - cell "Bachelor's Degree" [ref=f6e678]
+                - cell "2012" [ref=f6e680]
+                - cell "3.8" [ref=f6e682]
+                - cell [ref=f6e684]:
+                  - generic [ref=f6e685]:
+                    - button "" [ref=f6e686] [cursor=pointer]
+                    - button "" [ref=f6e688] [cursor=pointer]
+        - generic [ref=f6e690]:
+          - generic [ref=f6e692]:
+            - heading "Skills" [level=6] [ref=f6e693]
+            - button " Add" [ref=f6e694] [cursor=pointer]:
+              - generic [ref=f6e695]: 
+              - text: Add
+          - generic [ref=f6e696]:
+            - separator [ref=f6e697]
+            - generic [ref=f6e698]: (2) Records Found
+          - table [ref=f6e701]:
+            - rowgroup [ref=f6e702]:
+              - row [ref=f6e703]:
+                - columnheader "" [ref=f6e704]:
+                  - generic [ref=f6e706] [cursor=pointer]:
+                    - checkbox "" [ref=f6e707]
+                    - generic [ref=f6e708]: 
+                - columnheader "Skill" [ref=f6e710]
+                - columnheader "Years of Experience" [ref=f6e711]
+                - columnheader "Actions" [ref=f6e712]
+            - rowgroup [ref=f6e713]:
+              - row [ref=f6e715]:
+                - cell "" [ref=f6e716]:
+                  - generic [ref=f6e719] [cursor=pointer]:
+                    - checkbox "" [ref=f6e720]
+                    - generic [ref=f6e721]: 
+                - cell "Java" [ref=f6e723]
+                - cell "5" [ref=f6e725]
+                - cell [ref=f6e727]:
+                  - generic [ref=f6e728]:
+                    - button "" [ref=f6e729] [cursor=pointer]
+                    - button "" [ref=f6e731] [cursor=pointer]
+              - row [ref=f6e734]:
+                - cell "" [ref=f6e735]:
+                  - generic [ref=f6e738] [cursor=pointer]:
+                    - checkbox "" [ref=f6e739]
+                    - generic [ref=f6e740]: 
+                - cell "JavaScript" [ref=f6e742]
+                - cell "5" [ref=f6e744]
+                - cell [ref=f6e746]:
+                  - generic [ref=f6e747]:
+                    - button "" [ref=f6e748] [cursor=pointer]
+                    - button "" [ref=f6e750] [cursor=pointer]
+        - generic [ref=f6e752]:
+          - generic [ref=f6e754]:
+            - heading "Languages" [level=6] [ref=f6e755]
+            - button " Add" [ref=f6e756] [cursor=pointer]:
+              - generic [ref=f6e757]: 
+              - text: Add
+          - generic [ref=f6e758]:
+            - separator [ref=f6e759]
+            - generic [ref=f6e760]: (2) Records Found
+          - table [ref=f6e763]:
+            - rowgroup [ref=f6e764]:
+              - row [ref=f6e765]:
+                - columnheader "" [ref=f6e766]:
+                  - generic [ref=f6e768] [cursor=pointer]:
+                    - checkbox "" [ref=f6e769]
+                    - generic [ref=f6e770]: 
+                - columnheader "Language" [ref=f6e772]
+                - columnheader "Fluency" [ref=f6e773]
+                - columnheader "Competency" [ref=f6e774]
+                - columnheader "Comments" [ref=f6e775]
+                - columnheader "Actions" [ref=f6e776]
+            - rowgroup [ref=f6e777]:
+              - row [ref=f6e779]:
+                - cell "" [ref=f6e780]:
+                  - generic [ref=f6e783] [cursor=pointer]:
+                    - checkbox "" [ref=f6e784]
+                    - generic [ref=f6e785]: 
+                - cell "English" [ref=f6e787]
+                - cell "Reading" [ref=f6e789]
+                - cell "Good" [ref=f6e791]
+                - cell "Professional proficiency." [ref=f6e793]
+                - cell [ref=f6e795]:
+                  - generic [ref=f6e796]:
+                    - button "" [ref=f6e797] [cursor=pointer]
+                    - button "" [ref=f6e799] [cursor=pointer]
+              - row [ref=f6e802]:
+                - cell "" [ref=f6e803]:
+                  - generic [ref=f6e806] [cursor=pointer]:
+                    - checkbox "" [ref=f6e807]
+                    - generic [ref=f6e808]: 
+                - cell "English" [ref=f6e810]
+                - cell "Speaking" [ref=f6e812]
+                - cell "Mother Tongue" [ref=f6e814]
+                - cell [ref=f6e816]
+                - cell [ref=f6e817]:
+                  - generic [ref=f6e818]:
+                    - button "" [ref=f6e819] [cursor=pointer]
+                    - button "" [ref=f6e821] [cursor=pointer]
+        - generic [ref=f6e823]:
+          - generic [ref=f6e825]:
+            - heading "License" [level=6] [ref=f6e826]
+            - button " Add" [ref=f6e827] [cursor=pointer]:
+              - generic [ref=f6e828]: 
+              - text: Add
+          - generic [ref=f6e829]:
+            - separator [ref=f6e830]
+            - generic [ref=f6e831]: No Records Found
+          - table [ref=f6e834]:
+            - rowgroup [ref=f6e835]:
+              - row [ref=f6e836]:
+                - columnheader "" [ref=f6e837]:
+                  - generic [ref=f6e839] [cursor=pointer]:
+                    - checkbox "" [ref=f6e840]
+                    - generic [ref=f6e841]: 
+                - columnheader "License Type" [ref=f6e843]
+                - columnheader "Issued Date" [ref=f6e844]
+                - columnheader "Expiry Date" [ref=f6e845]
+                - columnheader "Actions" [ref=f6e846]
+            - rowgroup
+        - generic [ref=f6e847]:
+          - separator [ref=f6e848]
+          - generic [ref=f6e850]:
+            - heading "Attachments" [level=6] [ref=f6e851]
+            - button " Add" [ref=f6e852] [cursor=pointer]:
+              - generic [ref=f6e853]: 
+              - text: Add
+          - generic [ref=f6e854]:
+            - separator [ref=f6e855]
+            - generic [ref=f6e856]: No Records Found
+          - table [ref=f6e859]:
+            - rowgroup [ref=f6e860]:
+              - row [ref=f6e861]:
+                - columnheader "" [ref=f6e862]:
+                  - generic [ref=f6e864] [cursor=pointer]:
+                    - checkbox "" [ref=f6e865]
+                    - generic [ref=f6e866]: 
+                - columnheader "File Name" [ref=f6e868]
+                - columnheader "Description" [ref=f6e869]
+                - columnheader "Size" [ref=f6e870]
+                - columnheader "Type" [ref=f6e871]
+                - columnheader "Date Added" [ref=f6e872]
+                - columnheader "Added By" [ref=f6e873]
+                - columnheader "Actions" [ref=f6e874]
+            - rowgroup
+    - generic [ref=f6e875]:
+      - paragraph [ref=f6e876]: OrangeHRM OS 5.9
+      - paragraph [ref=f6e877]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f6e878] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

@@ -1,0 +1,163 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/workShift
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f12e3]:
+  - generic:
+    - complementary [ref=f12e4]:
+      - navigation "Sidepanel" [ref=f12e5]:
+        - generic [ref=f12e6]:
+          - link [ref=f12e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f12e9]
+          - text: 
+        - generic [ref=f12e10]:
+          - generic [ref=f12e11]:
+            - generic [ref=f12e12]:
+              - textbox "Search" [ref=f12e15]
+              - button "" [ref=f12e16] [cursor=pointer]
+            - separator [ref=f12e18]
+          - list [ref=f12e19]:
+            - listitem [ref=f12e20]:
+              - link "Admin" [ref=f12e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f12e25]:
+              - link "PIM" [ref=f12e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f12e41]:
+              - link "Leave" [ref=f12e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f12e46]:
+              - link "Time" [ref=f12e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f12e54]:
+              - link "Recruitment" [ref=f12e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f12e62]:
+              - link "My Info" [ref=f12e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f12e70]:
+              - link "Performance" [ref=f12e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f12e80]:
+              - link "Dashboard" [ref=f12e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f12e85]:
+              - link "Directory" [ref=f12e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f12e90]:
+              - link "Maintenance" [ref=f12e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f12e96]:
+              - link "Claim" [ref=f12e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f12e105]:
+              - link "Buzz" [ref=f12e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f12e110]:
+      - generic [ref=f12e111]:
+        - generic [ref=f12e112]:
+          - text: 
+          - generic [ref=f12e113]:
+            - heading "Admin" [level=6] [ref=f12e114]
+            - heading "/ Job" [level=6] [ref=f12e115]
+        - link [ref=f12e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f12e118] [cursor=pointer]
+        - list [ref=f12e124]:
+          - listitem [ref=f12e125]:
+            - generic [ref=f12e126] [cursor=pointer]:
+              - img "profile picture" [ref=f12e127]
+              - paragraph [ref=f12e128]: manda Don
+              - generic [ref=f12e129]: 
+      - navigation "Topbar Menu" [ref=f12e131]:
+        - list [ref=f12e132]:
+          - listitem [ref=f12e133] [cursor=pointer]:
+            - generic [ref=f12e134]:
+              - text: User Management
+              - generic [ref=f12e135]: 
+          - listitem [ref=f12e136] [cursor=pointer]:
+            - generic [ref=f12e137]:
+              - text: Job
+              - generic [ref=f12e138]: 
+          - listitem [ref=f12e139] [cursor=pointer]:
+            - generic [ref=f12e140]:
+              - text: Organization
+              - generic [ref=f12e141]: 
+          - listitem [ref=f12e142] [cursor=pointer]:
+            - generic [ref=f12e143]:
+              - text: Qualifications
+              - generic [ref=f12e144]: 
+          - listitem [ref=f12e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f12e146]:
+              - /url: "#"
+          - listitem [ref=f12e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f12e148]:
+              - /url: "#"
+          - listitem [ref=f12e149] [cursor=pointer]:
+            - generic [ref=f12e150]:
+              - text: Configuration
+              - generic [ref=f12e151]: 
+          - button "" [ref=f12e153] [cursor=pointer]
+  - generic [ref=f12e155]:
+    - generic [ref=f12e158]:
+      - generic [ref=f12e159]:
+        - heading "Work Shifts" [level=6] [ref=f12e160]
+        - button " Add" [ref=f12e162] [cursor=pointer]:
+          - generic [ref=f12e163]: 
+          - text: Add
+      - generic [ref=f12e164]:
+        - separator [ref=f12e165]
+        - generic [ref=f12e166]: (2) Records Found
+      - table [ref=f12e169]:
+        - rowgroup [ref=f12e170]:
+          - row [ref=f12e171]:
+            - columnheader "" [ref=f12e172]:
+              - generic [ref=f12e174] [cursor=pointer]:
+                - checkbox "" [ref=f12e175]
+                - generic [ref=f12e176]: 
+            - columnheader "Name" [ref=f12e178]
+            - columnheader "From" [ref=f12e179]
+            - columnheader "To" [ref=f12e180]
+            - columnheader "Hours Per Day" [ref=f12e181]
+            - columnheader "Actions" [ref=f12e182]
+        - rowgroup [ref=f12e183]:
+          - row [ref=f12e185]:
+            - cell "" [ref=f12e186]:
+              - generic [ref=f12e189] [cursor=pointer]:
+                - checkbox "" [ref=f12e190]
+                - generic [ref=f12e191]: 
+            - cell "General" [ref=f12e193]
+            - cell "08:00 AM" [ref=f12e195]
+            - cell "05:00 PM" [ref=f12e197]
+            - cell "9.00" [ref=f12e199]
+            - cell [ref=f12e201]:
+              - generic [ref=f12e202]:
+                - button "" [ref=f12e203] [cursor=pointer]
+                - button "" [ref=f12e205] [cursor=pointer]
+          - row [ref=f12e208]:
+            - cell "" [ref=f12e209]:
+              - generic [ref=f12e212] [cursor=pointer]:
+                - checkbox "" [ref=f12e213]
+                - generic [ref=f12e214]: 
+            - cell "Twilight" [ref=f12e216]
+            - cell "02:00 PM" [ref=f12e218]
+            - cell "11:00 PM" [ref=f12e220]
+            - cell "9.00" [ref=f12e222]
+            - cell [ref=f12e224]:
+              - generic [ref=f12e225]:
+                - button "" [ref=f12e226] [cursor=pointer]
+                - button "" [ref=f12e228] [cursor=pointer]
+    - generic [ref=f12e231]:
+      - paragraph [ref=f12e232]: OrangeHRM OS 5.9
+      - paragraph [ref=f12e233]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f12e234] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

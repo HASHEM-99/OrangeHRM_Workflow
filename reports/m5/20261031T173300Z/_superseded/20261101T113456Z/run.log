@@ -1,0 +1,495 @@
+
+Running 35 tests using 1 worker
+
+  ok  1 [setup] › tests\setup\auth.setup.ts:8:6 › authenticate as Admin (24.8s)
+  ok  2 [readonly] › tests\specs\readonly\auth.spec.ts:8:5 › TC-AUTH-001 Admin logs in with valid credentials (15.1s)
+  ok  3 [readonly] › tests\specs\readonly\auth.spec.ts:21:5 › TC-AUTH-002 Admin logs out from the user menu (31.1s)
+  x   4 [readonly] › tests\specs\readonly\dependencies.spec.ts:21:5 › TC-ADM-140 Job title options in PIM, Recruitment, Performance and Directory match Admin's list (28.1s)
+  ok  5 [readonly] › tests\specs\readonly\dependencies.spec.ts:28:5 › TC-ADM-141 Employment status, job category, sub unit and location options match Admin (26.2s)
+  ok  6 [readonly] › tests\specs\readonly\dependencies.spec.ts:44:5 › TC-ADM-142 Pay grade, skill, membership and nationality options in PIM match Admin (20.7s)
+  ok  7 [readonly] › tests\specs\readonly\job-titles.spec.ts:8:5 › TC-ADM-044 Existing job title is flagged as already existing (4.7s)
+  ok  8 [readonly] › tests\specs\readonly\navigation.spec.ts:5:5 › TC-NAV-001 Admin entry in the side panel opens System Users (5.7s)
+  x   9 [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page (22.7s)
+  x  10 [readonly] › tests\specs\readonly\navigation.spec.ts:43:5 › TC-NAV-003 Every Admin page opens and loads its data (53.4s)
+  x  11 [readonly] › tests\specs\readonly\system-users.spec.ts:7:5 › TC-ADM-001 System Users page shows its filters, columns and record count (21.2s)
+  x  12 [readonly] › tests\specs\readonly\system-users.spec.ts:42:5 › TC-ADM-002 Searching by an exact username returns only that user (14.3s)
+  x  13 [readonly] › tests\specs\readonly\system-users.spec.ts:52:5 › TC-ADM-009 Add User form shows the six required fields (23.0s)
+  ok 14 [readonly] › tests\specs\readonly\system-users.spec.ts:81:7 › Add User validation (typing only, never saved) › TC-ADM-010 Username shorter than 5 characters is rejected (6.8s)
+  ok 15 [readonly] › tests\specs\readonly\system-users.spec.ts:86:7 › Add User validation (typing only, never saved) › TC-ADM-011 Username longer than 40 characters is rejected (8.8s)
+  ok 16 [readonly] › tests\specs\readonly\system-users.spec.ts:92:7 › Add User validation (typing only, never saved) › TC-ADM-013 Existing username is flagged whatever its letter case (6.5s)
+  ok 17 [readonly] › tests\specs\readonly\system-users.spec.ts:100:7 › Add User validation (typing only, never saved) › TC-ADM-015 Password shorter than 7 characters is rejected by the form (15.4s)
+  ok 18 [readonly] › tests\specs\readonly\system-users.spec.ts:106:7 › Add User validation (typing only, never saved) › TC-ADM-016 Password without a number is rejected by the form (5.3s)
+  ok 19 [readonly] › tests\specs\readonly\system-users.spec.ts:110:7 › Add User validation (typing only, never saved) › TC-ADM-017 Password containing a space is rejected by the form (27.7s)
+  x  20 [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field (13.9s)
+  ok 21 [data-setup] › tests\setup\data.setup.ts:8:6 › pre-run sweep and run prefix (4.2s)
+  x  22 [data] › tests\specs\data\10-job-title.spec.ts:11:5 › TC-ADM-041 Admin creates, renames and deletes a job title (20.9s)
+  x  23 [data] › tests\specs\data\10-job-title.spec.ts:33:5 › TC-ADM-143 New, renamed and deleted job title is reflected in the other modules (1.1m)
+  x  24 [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave (44.8s)
+  x  25 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:38:5 › TC-ADM-012 Admin creates an ESS user for our own employee (0ms)
+  -  26 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:61:5 › TC-AUTH-004 Disabled user cannot log in, and can again after being re-enabled
+  -  27 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:86:5 › TC-ADM-030 ESS user has no Admin entry in the side panel
+  -  28 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:95:5 › TC-ADM-031 ESS user is denied Admin pages opened by URL
+  -  29 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:111:5 › TC-ADM-032 ESS session is denied the Admin users and job titles APIs
+  -  30 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:125:5 › TC-ADM-034 ESS session cannot create a job title through the API
+  -  31 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:144:5 › TC-ADM-014 API rejects a username that differs only in letter case
+  -  32 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:157:5 › TC-ADM-021 API rejects passwords that break the policy
+  -  33 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:175:5 › TC-ADM-025 Admin deletes our ESS user
+  -  34 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:195:5 › TC-ADM-148 Deleting our employee in PIM removes their system user from Admin
+  x  35 [data-teardown] › tests\setup\data.teardown.ts:8:9 › cleanup by id and final sweep (4.2s)
+
+
+  1) [readonly] › tests\specs\readonly\dependencies.spec.ts:21:5 › TC-ADM-140 Job title options in PIM, Recruitment, Performance and Directory match Admin's list › Performance Add KPI: Job Title 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Add Key Performance Indicator', exact: true }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Add Key Performance Indicator', exact: true }).first() with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Add Key Performance Indicator', exact: true }).first()
+
+
+       at pages\DropdownProbe.ts:18
+
+      16 |   async options(p: Place): Promise<string[]> {
+      17 |     await this.page.goto(APP + p.path);
+    > 18 |     await expect(this.page.getByRole('heading', { name: p.heading, exact: true }).first()).toBeVisible();
+         |                                                                                            ^
+      19 |     await formReady(this.page);
+      20 |     if (p.opener) { await p.opener(this.page).click(); await formReady(this.page); }
+      21 |     return readOptions(this.page, p.label);
+        at DropdownProbe.options (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\DropdownProbe.ts:18:92)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\dependencies.spec.ts:15:29
+        at checkAll (C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\dependencies.spec.ts:14:5)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\dependencies.spec.ts:25:3
+
+    Error Context: test-results\20261031T173300Z\output\specs-readonly-dependencie-e8ced-irectory-match-Admin-s-list-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-readonly-dependencie-e8ced-irectory-match-Admin-s-list-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-readonly-dependencie-e8ced-irectory-match-Admin-s-list-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first() with timeout 10000ms
+      - waiting for locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+
+
+       at pages\SystemUsersPage.ts:21
+
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+    > 21 |     await expect(recordLabel(this.page).first()).toBeVisible();
+         |                                                  ^
+      22 |     return json;
+      23 |   }
+      24 |
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:21:50)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\navigation.spec.ts:17:3
+
+    Error Context: test-results\20261031T173300Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [readonly] › tests\specs\readonly\navigation.spec.ts:43:5 › TC-NAV-003 Every Admin page opens and loads its data › /admin/listMailConfiguration shows "Email Configuration" 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Email Configuration', exact: true }).first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Email Configuration', exact: true }).first() with timeout 30000ms
+      - waiting for getByRole('heading', { name: 'Email Configuration', exact: true }).first()
+
+
+      49 |     await test.step(`${path} shows "${heading}"`, async () => {
+      50 |       await page.goto(APP + path);
+    > 51 |       await expect(page.getByRole('heading', { name: heading, exact: true }).first()).toBeVisible({ timeout: 30_000 });
+         |                                                                                       ^
+      52 |       await expect(page.locator('.oxd-toast--error'), 'error message').toHaveCount(0); // error toasts have no role
+      53 |     });
+      54 |   }
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\navigation.spec.ts:51:87
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\navigation.spec.ts:49:5
+
+    Error Context: test-results\20261031T173300Z\output\specs-readonly-navigation--4a7ea-ge-opens-and-loads-its-data-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-readonly-navigation--4a7ea-ge-opens-and-loads-its-data-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-readonly-navigation--4a7ea-ge-opens-and-loads-its-data-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [readonly] › tests\specs\readonly\system-users.spec.ts:7:5 › TC-ADM-001 System Users page shows its filters, columns and record count 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first() with timeout 10000ms
+      - waiting for locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+
+
+       at pages\SystemUsersPage.ts:21
+
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+    > 21 |     await expect(recordLabel(this.page).first()).toBeVisible();
+         |                                                  ^
+      22 |     return json;
+      23 |   }
+      24 |
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:21:50)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:8:16
+
+    Error Context: test-results\20261031T173300Z\output\specs-readonly-system-user-7a808-rs-columns-and-record-count-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-readonly-system-user-7a808-rs-columns-and-record-count-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-readonly-system-user-7a808-rs-columns-and-record-count-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [readonly] › tests\specs\readonly\system-users.spec.ts:42:5 › TC-ADM-002 Searching by an exact username returns only that user 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first() with timeout 10000ms
+      - waiting for locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+
+
+       at pages\SystemUsersPage.ts:21
+
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+    > 21 |     await expect(recordLabel(this.page).first()).toBeVisible();
+         |                                                  ^
+      22 |     return json;
+      23 |   }
+      24 |
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:21:50)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:43:3
+
+    Error Context: test-results\20261031T173300Z\output\specs-readonly-system-user-ca7ff-name-returns-only-that-user-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-readonly-system-user-ca7ff-name-returns-only-that-user-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-readonly-system-user-ca7ff-name-returns-only-that-user-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [readonly] › tests\specs\readonly\system-users.spec.ts:52:5 › TC-ADM-009 Add User form shows the six required fields 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first() with timeout 10000ms
+      - waiting for locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+
+
+       at pages\SystemUsersPage.ts:21
+
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+    > 21 |     await expect(recordLabel(this.page).first()).toBeVisible();
+         |                                                  ^
+      22 |     return json;
+      23 |   }
+      24 |
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:21:50)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:53:3
+
+    Error Context: test-results\20261031T173300Z\output\specs-readonly-system-user-3cde9-ows-the-six-required-fields-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-readonly-system-user-3cde9-ows-the-six-required-fields-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-readonly-system-user-3cde9-ows-the-six-required-fields-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first() with timeout 10000ms
+      - waiting for locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+
+
+       at pages\SystemUsersPage.ts:21
+
+      19 |     await expect(this.heading).toBeVisible();
+      20 |     const json = await (await resp).json();
+    > 21 |     await expect(recordLabel(this.page).first()).toBeVisible();
+         |                                                  ^
+      22 |     return json;
+      23 |   }
+      24 |
+        at SystemUsersPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\SystemUsersPage.ts:21:50)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:116:3
+
+    Error Context: test-results\20261031T173300Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [data-teardown] › tests\setup\data.teardown.ts:8:9 › cleanup by id and final sweep ────────────
+
+    Error: QA_AI_ records left after the run
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 17
+
+    - Array []
+    + Array [
+    +   "could not read /admin/job-titles (HTTP 401)",
+    +   "could not read /admin/pay-grades (HTTP 401)",
+    +   "could not read /admin/employment-statuses (HTTP 401)",
+    +   "could not read /admin/job-categories (HTTP 401)",
+    +   "could not read /admin/work-shifts (HTTP 401)",
+    +   "could not read /admin/locations (HTTP 401)",
+    +   "could not read /admin/skills (HTTP 401)",
+    +   "could not read /admin/educations (HTTP 401)",
+    +   "could not read /admin/licenses (HTTP 401)",
+    +   "could not read /admin/languages (HTTP 401)",
+    +   "could not read /admin/memberships (HTTP 401)",
+    +   "could not read /admin/nationalities (HTTP 401)",
+    +   "could not read subunits (HTTP 401)",
+    +   "could not read users (HTTP 401)",
+    +   "could not read employees (HTTP 401)",
+    + ]
+
+      16 |   teardown.info().annotations.push({ type: 'sweep-after', description: hits.length ? hits.join('; ') : 'clean' });
+      17 |   expect(tracked(), 'records this run created that are still present').toEqual([]);
+    > 18 |   expect(hits, 'QA_AI_ records left after the run').toEqual([]);
+         |                                                     ^
+      19 | });
+      20 |
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\setup\data.teardown.ts:18:53
+
+    Error Context: test-results\20261031T173300Z\output\setup-data.teardown.ts-cleanup-by-id-and-final-sweep-data-teardown\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\setup-data.teardown.ts-cleanup-by-id-and-final-sweep-data-teardown\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\setup-data.teardown.ts-cleanup-by-id-and-final-sweep-data-teardown\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [data] › tests\specs\data\10-job-title.spec.ts:11:5 › TC-ADM-041 Admin creates, renames and deletes a job title 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first() with timeout 10000ms
+      - waiting for locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+
+
+       at pages\ReferenceListPage.ts:14
+
+      12 |     await this.page.goto(APP + this.e.listPath);
+      13 |     await expect(this.page.getByRole('heading', { name: this.e.listHeading, exact: true }).first()).toBeVisible();
+    > 14 |     await expect(recordLabel(this.page).first()).toBeVisible();
+         |                                                  ^
+      15 |   }
+      16 |
+      17 |   async gotoAdd() {
+        at ReferenceListPage.gotoList (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\ReferenceListPage.ts:14:50)
+        at ReferenceListPage.isListed (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\ReferenceListPage.ts:52:5)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\10-job-title.spec.ts:20:10
+
+    Error Context: test-results\20261031T173300Z\output\specs-data-10-job-title-TC-3f3ec-mes-and-deletes-a-job-title-data\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-data-10-job-title-TC-3f3ec-mes-and-deletes-a-job-title-data\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-data-10-job-title-TC-3f3ec-mes-and-deletes-a-job-title-data\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [data] › tests\specs\data\10-job-title.spec.ts:33:5 › TC-ADM-143 New, renamed and deleted job title is reflected in the other modules › after create: Performance Add KPI Job Title 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Add Key Performance Indicator', exact: true }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Add Key Performance Indicator', exact: true }).first() with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Add Key Performance Indicator', exact: true }).first()
+
+
+       at pages\DropdownProbe.ts:18
+
+      16 |   async options(p: Place): Promise<string[]> {
+      17 |     await this.page.goto(APP + p.path);
+    > 18 |     await expect(this.page.getByRole('heading', { name: p.heading, exact: true }).first()).toBeVisible();
+         |                                                                                            ^
+      19 |     await formReady(this.page);
+      20 |     if (p.opener) { await p.opener(this.page).click(); await formReady(this.page); }
+      21 |     return readOptions(this.page, p.label);
+        at DropdownProbe.options (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\DropdownProbe.ts:18:92)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\DropdownProbe.ts:31:19
+        at DropdownProbe.checkOffered (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\DropdownProbe.ts:30:7)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\10-job-title.spec.ts:42:3
+
+    Error Context: test-results\20261031T173300Z\output\specs-data-10-job-title-TC-23389-lected-in-the-other-modules-data\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-data-10-job-title-TC-23389-lected-in-the-other-modules-data\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-data-10-job-title-TC-23389-lected-in-the-other-modules-data\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave › empStatus 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first() with timeout 10000ms
+      - waiting for locator('span').filter({ hasText: /^(\(\d+\) Records? Found|No Records Found)$/ }).first()
+
+
+       at pages\ReferenceListPage.ts:14
+
+      12 |     await this.page.goto(APP + this.e.listPath);
+      13 |     await expect(this.page.getByRole('heading', { name: this.e.listHeading, exact: true }).first()).toBeVisible();
+    > 14 |     await expect(recordLabel(this.page).first()).toBeVisible();
+         |                                                  ^
+      15 |   }
+      16 |
+      17 |   async gotoAdd() {
+        at ReferenceListPage.gotoList (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\ReferenceListPage.ts:14:50)
+        at ReferenceListPage.isListed (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\ReferenceListPage.ts:52:5)
+        at ReferenceListPage.deleteByName (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\ReferenceListPage.ts:65:11)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\20-reference-propagation.spec.ts:29:7
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\20-reference-propagation.spec.ts:18:5
+
+    Error Context: test-results\20261031T173300Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T173300Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T173300Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:38:5 › TC-ADM-012 Admin creates an ESS user for our own employee 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/pim\/viewPersonalDetails\/empNumber\/\d+$/
+    Received string:  "https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee"
+    Timeout: 45000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 45000ms
+        90 × locator resolved to <html>…</html>
+           - unexpected value "https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee"
+
+
+       at pages\PimPages.ts:18
+
+      16 |     await this.page.locator('input[name="lastName"]').fill(last);
+      17 |     await this.page.getByRole('button', { name: 'Save' }).click();
+    > 18 |     await expect(this.page).toHaveURL(/\/pim\/viewPersonalDetails\/empNumber\/\d+$/, { timeout: 45_000 });
+         |                             ^
+      19 |     return Number(this.page.url().match(/empNumber\/(\d+)/)![1]);
+      20 |   }
+      21 | }
+        at AddEmployeePage.create (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\PimPages.ts:18:29)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\30-ess-user-lifecycle.spec.ts:33:11
+
+    Error Context: test-results\20261031T173300Z\output\specs-data-30-ess-user-lif-77b7c-S-user-for-our-own-employee-data\error-context.md
+
+  12 failed
+    [readonly] › tests\specs\readonly\dependencies.spec.ts:21:5 › TC-ADM-140 Job title options in PIM, Recruitment, Performance and Directory match Admin's list 
+    [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page 
+    [readonly] › tests\specs\readonly\navigation.spec.ts:43:5 › TC-NAV-003 Every Admin page opens and loads its data 
+    [readonly] › tests\specs\readonly\system-users.spec.ts:7:5 › TC-ADM-001 System Users page shows its filters, columns and record count 
+    [readonly] › tests\specs\readonly\system-users.spec.ts:42:5 › TC-ADM-002 Searching by an exact username returns only that user 
+    [readonly] › tests\specs\readonly\system-users.spec.ts:52:5 › TC-ADM-009 Add User form shows the six required fields 
+    [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field 
+    [data-teardown] › tests\setup\data.teardown.ts:8:9 › cleanup by id and final sweep ─────────────
+    [data] › tests\specs\data\10-job-title.spec.ts:11:5 › TC-ADM-041 Admin creates, renames and deletes a job title 
+    [data] › tests\specs\data\10-job-title.spec.ts:33:5 › TC-ADM-143 New, renamed and deleted job title is reflected in the other modules 
+    [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave 
+    [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:38:5 › TC-ADM-012 Admin creates an ESS user for our own employee 
+  9 did not run
+  14 passed (11.0m)

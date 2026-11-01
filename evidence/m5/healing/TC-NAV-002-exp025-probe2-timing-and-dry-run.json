@@ -1,0 +1,69 @@
+[
+ "rep1 same tab again → 0ms:1 [V] 100ms:1 [V] 300ms:1 [V] 800ms:1 [V]",
+ "rep1 other tab (Job) → 0ms:2 [VV] 100ms:2 [VV] 300ms:2 [VV] 800ms:1 [V]",
+ "rep1 breadcrumb → 0ms:1 [V] 100ms:1 [V] 300ms:1 [V] 800ms:0 []",
+ "rep2 same tab again → 0ms:1 [V] 100ms:1 [V] 300ms:1 [V] 800ms:1 [V]",
+ "rep2 other tab (Job) → 0ms:2 [VV] 100ms:2 [VV] 300ms:2 [VV] 800ms:1 [V]",
+ "rep2 breadcrumb → 0ms:1 [V] 100ms:1 [V] 300ms:1 [V] 800ms:0 []",
+ {
+  "loop": {
+   "User Management": {
+    "equal": true,
+    "closed": true,
+    "got": [
+     "Users"
+    ]
+   },
+   "Job": {
+    "equal": true,
+    "closed": true,
+    "got": [
+     "Job Titles",
+     "Pay Grades",
+     "Employment Status",
+     "Job Categories",
+     "Work Shifts"
+    ]
+   },
+   "Organization": {
+    "equal": true,
+    "closed": true,
+    "got": [
+     "General Information",
+     "Locations",
+     "Structure"
+    ]
+   },
+   "Qualifications": {
+    "equal": true,
+    "closed": true,
+    "got": [
+     "Skills",
+     "Education",
+     "Licenses",
+     "Languages",
+     "Memberships"
+    ]
+   },
+   "Configuration": {
+    "equal": true,
+    "closed": true,
+    "got": [
+     "Email Configuration",
+     "Email Subscriptions",
+     "Localization",
+     "Language Packages",
+     "Modules",
+     "Social Media Authentication",
+     "Register OAuth Client",
+     "LDAP Configuration"
+    ]
+   }
+  },
+  "directItemsVisible": {
+   "Nationalities": true,
+   "Corporate Branding": true
+  },
+  "url": "/admin/viewSystemUsers"
+ }
+]

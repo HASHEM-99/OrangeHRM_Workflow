@@ -1,0 +1,246 @@
+[
+ {
+  "step": "A1 open User Management",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Users"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management "
+  ]
+ },
+ {
+  "step": "A2 click User Management again",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Users"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management "
+  ]
+ },
+ {
+  "step": "A3 click inner label",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Users"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management "
+  ]
+ },
+ {
+  "step": "B1 open User Management",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Users"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management "
+  ]
+ },
+ {
+  "step": "B2 click Job",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Job Titles",
+     "Pay Grades",
+     "Employment Status"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management",
+   "Job "
+  ]
+ },
+ {
+  "step": "B3 click Organization",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "General Information",
+     "Locations",
+     "Structure"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management",
+   "Organization "
+  ]
+ },
+ {
+  "step": "C-breadcrumb (EXP-021): open",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Users"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management "
+  ]
+ },
+ {
+  "step": "C-breadcrumb (EXP-021): after click",
+  "menuCount": 0,
+  "visibleMenus": 0,
+  "menus": [],
+  "activeTabs": [
+   "User Management"
+  ]
+ },
+ {
+  "step": "C-main content blank area: open",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Users"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management "
+  ]
+ },
+ {
+  "step": "C-main content blank area: after click",
+  "menuCount": 0,
+  "visibleMenus": 0,
+  "menus": [],
+  "activeTabs": [
+   "User Management"
+  ]
+ },
+ {
+  "step": "C-page title \"System Users\": open",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Users"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management "
+  ]
+ },
+ {
+  "step": "C-page title \"System Users\": after click",
+  "menuCount": 0,
+  "visibleMenus": 0,
+  "menus": [],
+  "activeTabs": [
+   "User Management"
+  ]
+ },
+ {
+  "step": "C-body element: open",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Users"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management "
+  ]
+ },
+ {
+  "step": "C-body element: after click",
+  "menuCount": 0,
+  "visibleMenus": 0,
+  "menus": [],
+  "activeTabs": [
+   "User Management"
+  ]
+ },
+ {
+  "step": "D1 open Job",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Job Titles",
+     "Pay Grades",
+     "Employment Status"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management",
+   "Job "
+  ]
+ },
+ {
+  "step": "D2 Escape",
+  "menuCount": 1,
+  "visibleMenus": 1,
+  "menus": [
+   {
+    "visible": true,
+    "items": [
+     "Job Titles",
+     "Pay Grades",
+     "Employment Status"
+    ]
+   }
+  ],
+  "activeTabs": [
+   "User Management",
+   "Job "
+  ]
+ },
+ {
+  "step": "E element at main-content blank point",
+  "element": null
+ }
+]

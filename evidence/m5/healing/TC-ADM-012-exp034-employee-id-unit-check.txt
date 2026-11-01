@@ -1,0 +1,10 @@
+PASS 20261101T131208Z -> QAFNZC8 (the value checked in the form)
+PASS range start -> QA00000
+PASS runs one second apart differ
+PASS today's two full runs would have had different Ids
+PASS every Id is 7 characters, "QA" + 5 of [0-9A-Z] (188279 sampled run ids through 2027-10)
+PASS 188279 sampled run ids give 188279 distinct Ids (no collisions)
+PASS unexpected run id formats are refused
+PASS before 2026-01-01 is refused
+PASS beyond the 5-character range (2027-12) is refused
+ALL PASSED

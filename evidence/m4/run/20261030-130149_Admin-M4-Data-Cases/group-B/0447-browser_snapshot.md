@@ -1,0 +1,81 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLicenses
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f71e180]:
+  - row [ref=f71e182]:
+    - cell "" [ref=f71e183]:
+      - generic [ref=f71e186] [cursor=pointer]:
+        - checkbox "" [ref=f71e187]
+        - generic [ref=f71e188]: 
+    - cell "Certified Digital Marketing Professional (CDMP)" [ref=f71e190]
+    - cell [ref=f71e192]:
+      - generic [ref=f71e193]:
+        - button "" [ref=f71e194] [cursor=pointer]
+        - button "" [ref=f71e196] [cursor=pointer]
+  - row [ref=f71e199]:
+    - cell "" [ref=f71e200]:
+      - generic [ref=f71e203] [cursor=pointer]:
+        - checkbox "" [ref=f71e204]
+        - generic [ref=f71e205]: 
+    - cell "Certified Information Security Manager (CISM)" [ref=f71e207]
+    - cell [ref=f71e209]:
+      - generic [ref=f71e210]:
+        - button "" [ref=f71e211] [cursor=pointer]
+        - button "" [ref=f71e213] [cursor=pointer]
+  - row [ref=f71e216]:
+    - cell "" [ref=f71e217]:
+      - generic [ref=f71e220] [cursor=pointer]:
+        - checkbox "" [ref=f71e221]
+        - generic [ref=f71e222]: 
+    - cell "Cisco Certified Network Associate (CCNA)" [ref=f71e224]
+    - cell [ref=f71e226]:
+      - generic [ref=f71e227]:
+        - button "" [ref=f71e228] [cursor=pointer]
+        - button "" [ref=f71e230] [cursor=pointer]
+  - row [ref=f71e233]:
+    - cell "" [ref=f71e234]:
+      - generic [ref=f71e237] [cursor=pointer]:
+        - checkbox "" [ref=f71e238]
+        - generic [ref=f71e239]: 
+    - cell "Cisco Certified Network Professional (CCNP)" [ref=f71e241]
+    - cell [ref=f71e243]:
+      - generic [ref=f71e244]:
+        - button "" [ref=f71e245] [cursor=pointer]
+        - button "" [ref=f71e247] [cursor=pointer]
+  - row [ref=f71e250]:
+    - cell "" [ref=f71e251]:
+      - generic [ref=f71e254] [cursor=pointer]:
+        - checkbox "" [ref=f71e255]
+        - generic [ref=f71e256]: 
+    - cell "Microsoft Certified Systems Engineer (MCSE)" [ref=f71e258]
+    - cell [ref=f71e260]:
+      - generic [ref=f71e261]:
+        - button "" [ref=f71e262] [cursor=pointer]
+        - button "" [ref=f71e264] [cursor=pointer]
+  - row [ref=f71e267]:
+    - cell "" [ref=f71e268]:
+      - generic [ref=f71e271] [cursor=pointer]:
+        - checkbox "" [ref=f71e272]
+        - generic [ref=f71e273]: 
+    - cell "PMI Agile Certified Practitioner (PMI-ACP)" [ref=f71e275]
+    - cell [ref=f71e277]:
+      - generic [ref=f71e278]:
+        - button "" [ref=f71e279] [cursor=pointer]
+        - button "" [ref=f71e281] [cursor=pointer]
+  - row [ref=f71e284]:
+    - cell "" [ref=f71e285]:
+      - generic [ref=f71e288] [cursor=pointer]:
+        - checkbox "" [ref=f71e289]
+        - generic [ref=f71e290]: 
+    - cell "QA_AI_1030a_License_Ed" [ref=f71e292]
+    - cell [ref=f71e294]:
+      - generic [ref=f71e295]:
+        - button "" [ref=f71e296] [cursor=pointer]
+        - button "" [ref=f71e298] [cursor=pointer]
+```

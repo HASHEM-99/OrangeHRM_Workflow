@@ -1,0 +1,34 @@
+{
+ "runId": "20261031T190729Z",
+ "slug": "20261031T190729Z_Admin-M5-Automation",
+ "generated_at": "2026-10-31T19:12:22.311Z",
+ "validate": false,
+ "counts": {
+  "Passed": 1,
+  "Failed": 1,
+  "Blocked": 8,
+  "Skipped": 0,
+  "Not Executed": 22
+ },
+ "replacements": {
+  "20261031T190729Z_Admin-M5-Automation.md": {
+   " (see NDC_Integration/Artifacts/Logs/)": 1,
+   "Proposed SPEC.md updates": 1,
+   "No SPEC.md updates proposed this round (Round 11's pending proposals are unchanged).": 1
+  },
+  "20261031T190729Z_Admin-M5-Automation.html": {
+   "NDC Integration - QA Execution Report": 1,
+   "Proposed SPEC.md updates": 1,
+   "No SPEC.md updates proposed this run.": 1
+  },
+  "20261031T190729Z_Admin-M5-Automation_TimeBreakdown.html": {
+   "NDC Integration - Execution Time Breakdown": 1
+  }
+ },
+ "leftover_terms": {
+  "20261031T190729Z_Admin-M5-Automation.md": [],
+  "20261031T190729Z_Admin-M5-Automation.html": [],
+  "20261031T190729Z_Admin-M5-Automation_TimeBreakdown.html": []
+ },
+ "publication_scan": "clean"
+}

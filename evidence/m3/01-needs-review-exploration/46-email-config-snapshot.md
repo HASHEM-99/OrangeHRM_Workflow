@@ -1,0 +1,146 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/listMailConfiguration
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f7e3]:
+  - generic:
+    - complementary [ref=f7e4]:
+      - navigation "Sidepanel" [ref=f7e5]:
+        - generic [ref=f7e6]:
+          - link [ref=f7e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f7e9]
+          - text: 
+        - generic [ref=f7e10]:
+          - generic [ref=f7e11]:
+            - generic [ref=f7e12]:
+              - textbox "Search" [ref=f7e15]
+              - button "" [ref=f7e16] [cursor=pointer]
+            - separator [ref=f7e18]
+          - list [ref=f7e19]:
+            - listitem [ref=f7e20]:
+              - link "Admin" [ref=f7e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f7e25]:
+              - link "PIM" [ref=f7e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f7e41]:
+              - link "Leave" [ref=f7e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f7e46]:
+              - link "Time" [ref=f7e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f7e54]:
+              - link "Recruitment" [ref=f7e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f7e62]:
+              - link "My Info" [ref=f7e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f7e70]:
+              - link "Performance" [ref=f7e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f7e80]:
+              - link "Dashboard" [ref=f7e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f7e85]:
+              - link "Directory" [ref=f7e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f7e90]:
+              - link "Maintenance" [ref=f7e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f7e96]:
+              - link "Claim" [ref=f7e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f7e105]:
+              - link "Buzz" [ref=f7e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f7e110]:
+      - generic [ref=f7e111]:
+        - generic [ref=f7e112]:
+          - text: 
+          - generic [ref=f7e113]:
+            - heading "Admin" [level=6] [ref=f7e114]
+            - heading "/ Configuration" [level=6] [ref=f7e115]
+        - link [ref=f7e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f7e118] [cursor=pointer]
+        - list [ref=f7e124]:
+          - listitem [ref=f7e125]:
+            - generic [ref=f7e126] [cursor=pointer]:
+              - img "profile picture" [ref=f7e127]
+              - paragraph [ref=f7e128]: manda user
+              - generic [ref=f7e129]: 
+      - navigation "Topbar Menu" [ref=f7e131]:
+        - list [ref=f7e132]:
+          - listitem [ref=f7e220] [cursor=pointer]:
+            - generic [ref=f7e221]:
+              - text: User Management
+              - generic [ref=f7e222]: 
+          - listitem [ref=f7e223] [cursor=pointer]:
+            - generic [ref=f7e224]:
+              - text: Job
+              - generic [ref=f7e225]: 
+          - listitem [ref=f7e226] [cursor=pointer]:
+            - generic [ref=f7e227]:
+              - text: Organization
+              - generic [ref=f7e228]: 
+          - listitem [ref=f7e229] [cursor=pointer]:
+            - generic [ref=f7e230]:
+              - text: Qualifications
+              - generic [ref=f7e231]: 
+          - listitem [ref=f7e232] [cursor=pointer]:
+            - link "Nationalities" [ref=f7e233]:
+              - /url: "#"
+          - listitem [ref=f7e234] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f7e235]:
+              - /url: "#"
+          - listitem [ref=f7e236] [cursor=pointer]:
+            - generic [ref=f7e237]:
+              - text: Configuration
+              - generic [ref=f7e238]: 
+          - button "" [ref=f7e153] [cursor=pointer]
+  - generic [ref=f7e155]:
+    - generic [ref=f7e158]:
+      - paragraph [ref=f7e159]: Email Configuration
+      - separator [ref=f7e160]
+      - generic [ref=f7e161]:
+        - generic [ref=f7e163]:
+          - generic [ref=f7e165]:
+            - generic [ref=f7e166]: Mail Sent As*
+            - textbox [ref=f7e169]: admin@mail.com
+          - generic [ref=f7e171]:
+            - generic [ref=f7e172]: Sending Method
+            - generic [ref=f7e175]:
+              - generic [ref=f7e179] [cursor=pointer]:
+                - radio "SECURE SMTP" [ref=f7e180]
+                - text: SECURE SMTP
+              - generic [ref=f7e185] [cursor=pointer]:
+                - radio "SMTP" [ref=f7e186]
+                - text: SMTP
+              - generic [ref=f7e191] [cursor=pointer]:
+                - radio "Sendmail" [checked] [ref=f7e192]
+                - text: Sendmail
+        - generic [ref=f7e197]:
+          - generic [ref=f7e198]: Path to Sendmail
+          - paragraph [ref=f7e201]: /usr/sbin/sendmail -bs
+        - generic [ref=f7e205]:
+          - paragraph [ref=f7e206]: Send Test Mail
+          - checkbox [ref=f7e209]
+        - separator [ref=f7e211]
+        - generic [ref=f7e212]:
+          - paragraph [ref=f7e213]: "* Required"
+          - button "Reset" [ref=f7e214] [cursor=pointer]
+          - button "Save" [ref=f7e215] [cursor=pointer]
+    - generic [ref=f7e216]:
+      - paragraph [ref=f7e217]: OrangeHRM OS 5.9
+      - paragraph [ref=f7e218]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f7e219] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

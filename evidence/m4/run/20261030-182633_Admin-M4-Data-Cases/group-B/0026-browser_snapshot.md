@@ -1,0 +1,81 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/employmentStatus
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f5e180]:
+  - row [ref=f5e182]:
+    - cell "" [ref=f5e183]:
+      - generic [ref=f5e186] [cursor=pointer]:
+        - checkbox "" [ref=f5e187]
+        - generic [ref=f5e188]: 
+    - cell "Freelance" [ref=f5e190]
+    - cell [ref=f5e192]:
+      - generic [ref=f5e193]:
+        - button "" [ref=f5e194] [cursor=pointer]
+        - button "" [ref=f5e196] [cursor=pointer]
+  - row [ref=f5e199]:
+    - cell "" [ref=f5e200]:
+      - generic [ref=f5e203] [cursor=pointer]:
+        - checkbox "" [ref=f5e204]
+        - generic [ref=f5e205]: 
+    - cell "Full-Time Contract" [ref=f5e207]
+    - cell [ref=f5e209]:
+      - generic [ref=f5e210]:
+        - button "" [ref=f5e211] [cursor=pointer]
+        - button "" [ref=f5e213] [cursor=pointer]
+  - row [ref=f5e216]:
+    - cell "" [ref=f5e217]:
+      - generic [ref=f5e220] [cursor=pointer]:
+        - checkbox "" [ref=f5e221]
+        - generic [ref=f5e222]: 
+    - cell "Full-Time Permanent" [ref=f5e224]
+    - cell [ref=f5e226]:
+      - generic [ref=f5e227]:
+        - button "" [ref=f5e228] [cursor=pointer]
+        - button "" [ref=f5e230] [cursor=pointer]
+  - row [ref=f5e233]:
+    - cell "" [ref=f5e234]:
+      - generic [ref=f5e237] [cursor=pointer]:
+        - checkbox "" [ref=f5e238]
+        - generic [ref=f5e239]: 
+    - cell "Full-Time Probation" [ref=f5e241]
+    - cell [ref=f5e243]:
+      - generic [ref=f5e244]:
+        - button "" [ref=f5e245] [cursor=pointer]
+        - button "" [ref=f5e247] [cursor=pointer]
+  - row [ref=f5e250]:
+    - cell "" [ref=f5e251]:
+      - generic [ref=f5e254] [cursor=pointer]:
+        - checkbox "" [ref=f5e255]
+        - generic [ref=f5e256]: 
+    - cell "Part-Time Contract" [ref=f5e258]
+    - cell [ref=f5e260]:
+      - generic [ref=f5e261]:
+        - button "" [ref=f5e262] [cursor=pointer]
+        - button "" [ref=f5e264] [cursor=pointer]
+  - row [ref=f5e267]:
+    - cell "" [ref=f5e268]:
+      - generic [ref=f5e271] [cursor=pointer]:
+        - checkbox "" [ref=f5e272]
+        - generic [ref=f5e273]: 
+    - cell "Part-Time Internship" [ref=f5e275]
+    - cell [ref=f5e277]:
+      - generic [ref=f5e278]:
+        - button "" [ref=f5e279] [cursor=pointer]
+        - button "" [ref=f5e281] [cursor=pointer]
+  - row [ref=f5e284]:
+    - cell "" [ref=f5e285]:
+      - generic [ref=f5e288] [cursor=pointer]:
+        - checkbox "" [ref=f5e289]
+        - generic [ref=f5e290]: 
+    - cell "QA_AI_1030a_EmpStatus" [ref=f5e292]
+    - cell [ref=f5e294]:
+      - generic [ref=f5e295]:
+        - button "" [ref=f5e296] [cursor=pointer]
+        - button "" [ref=f5e298] [cursor=pointer]
+```

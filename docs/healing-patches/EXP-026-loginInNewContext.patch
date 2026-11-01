@@ -1,0 +1,11 @@
+--- a/tests/fixtures/index.ts	2026-10-31 23:28:43.680488900 +0200
++++ b/tests/fixtures/index.ts	2026-10-31 23:28:52.566243000 +0200
+@@ -59,7 +59,7 @@
+ 
+ /** A separate browser context logged in as another user (second-context logins in the test design). */
+ export async function loginInNewContext(browser: Browser, user: string, pass: string): Promise<{ context: BrowserContext; page: Page; outcome: LoginOutcome }> {
+-  const context = await browser.newContext({ viewport: VIEWPORT });
++  const context = await browser.newContext({ viewport: VIEWPORT, storageState: { cookies: [], origins: [] } }); // start logged out: inside a test, newContext() inherits the project storageState (the Admin session), EXP-026
+   const page = await context.newPage();
+   const login = new LoginPage(page);
+   await login.goto();

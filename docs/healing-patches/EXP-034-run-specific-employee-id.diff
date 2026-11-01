@@ -1,0 +1,78 @@
+--- a/tests/data/entities.ts
++++ b/tests/data/entities.ts
+@@ -16,6 +16,21 @@
+   location: { key: 'location', listPath: '/admin/viewLocations', listHeading: 'Locations', addPath: '/admin/saveLocation', addHeading: 'Add Location', editPath: (id: number) => `/admin/saveLocation/${id}`, field: 'Name', apiPath: '/admin/locations', nameKey: 'name', extra: async (p: Page) => { await choose(p, 'Country', 'Canada'); } },
+ } satisfies Record<string, Entity>;
+ 
++/**
++ * R-20's Employee Id (D-065, EXP-034): "QA" + the run's start second since 2026-01-01T00:00Z in base 36, padded to
++ * 5 characters, e.g. run 20261101T131208Z → "QAFNZC8". 7 characters (the form allows 10, verified in EXP-034).
++ * Unique per run, unlike the run prefix, which is reused once a run's records are cleaned up. Valid until 2027-11.
++ */
++export function employeeIdFor(runId: string): string {
++  const m = runId.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/);
++  if (!m) throw new Error(`unexpected run id format: ${runId}`);
++  const [y, mo, d, h, mi, s] = m.slice(1).map(Number);
++  const seconds = (Date.UTC(y, mo - 1, d, h, mi, s) - Date.UTC(2026, 0, 1)) / 1000;
++  const code = seconds.toString(36).toUpperCase();
++  if (seconds < 0 || code.length > 5) throw new Error(`run id ${runId} is outside the Employee Id range (2026-01-01 to 2027-11)`);
++  return `QA${code.padStart(5, '0')}`;
++}
++
+ /** Record names (data plan §3.1, R-01, R-01b, R-03, R-04, R-06, R-07, R-20–R-22). */
+ export const names = (prefix: string) => ({
+   jobTitle: `${prefix}_JobTitle`, jobTitle143: `${prefix}_JobTitle143`, empStatus: `${prefix}_EmpStatus`, jobCat: `${prefix}_JobCat`,
+--- a/tests/pages/PimPages.ts
++++ b/tests/pages/PimPages.ts
+@@ -6,14 +6,20 @@
+ export class AddEmployeePage {
+   constructor(readonly page: Page) {}
+ 
+-  /** Creates an employee (no photo, no login details) and returns its empNumber. */
+-  async create(first: string, last: string): Promise<number> {
++  /** Creates an employee with this Employee Id (no photo, no login details) and returns its empNumber. */
++  async create(first: string, last: string, employeeId: string): Promise<number> {
+     await this.page.goto(`${APP}/pim/addEmployee`);
+     await expect(this.page.getByRole('heading', { name: 'Add Employee', exact: true })).toBeVisible();
+     await formReady(this.page);
+     // name inputs have placeholders but no linked labels; the name attributes are stable
+     await this.page.locator('input[name="firstName"]').fill(first);
+     await this.page.locator('input[name="lastName"]').fill(last);
++    // Our run-specific Id replaces the auto-filled one, which every form opened at the same time is offered, so a
++    // concurrent visitor could take it first (EXP-033, EXP-034). Wait for the auto-fill so it can't overwrite ours.
++    const id = input(this.page, 'Employee Id');
++    await expect(id).not.toHaveValue('');
++    await id.fill(employeeId);
++    await expect(id).toHaveValue(employeeId);
+     await this.page.getByRole('button', { name: 'Save' }).click();
+     await expect(this.page).toHaveURL(/\/pim\/viewPersonalDetails\/empNumber\/\d+$/, { timeout: 45_000 });
+     return Number(this.page.url().match(/empNumber\/(\d+)/)![1]);
+--- a/tests/specs/data/30-ess-user-lifecycle.spec.ts
++++ b/tests/specs/data/30-ess-user-lifecycle.spec.ts
+@@ -5,11 +5,11 @@
+ // Serial: a failure skips the rest of the chain (reported Blocked); data.teardown.ts still removes every
+ // tracked record by id, behind the ownership gate. Passwords and captured user bodies stay in memory.
+ import { test, expect, recordUnconfirmed, blocked, loginInNewContext, adminContext, closeSession } from '../../fixtures';
+-import { names } from '../../data/entities';
++import { employeeIdFor, names } from '../../data/entities';
+ import { AddEmployeePage, EmployeeListPage } from '../../pages/PimPages';
+ import { Shell } from '../../pages/Shell';
+ import { ApiClient } from '../../support/api';
+-import { APP } from '../../support/env';
++import { APP, runId } from '../../support/env';
+ import { choose, generatePassword, recordLabel } from '../../support/oxd';
+ import { runPrefix, track, untrack } from '../../support/state';
+ 
+@@ -28,10 +28,10 @@
+ test.beforeAll(async ({ browser }) => {
+   prefix = runPrefix();
+   n = names(prefix);
+-  // precondition of TC-ADM-012: our employee R-20 (plan 3.1)
++  // precondition of TC-ADM-012: our employee R-20 (plan 3.1), with a run-specific Employee Id (D-065, EXP-034)
+   const admin = await adminContext(browser);
+   try {
+-    R20 = await new AddEmployeePage(admin.page).create(prefix, n.employeeLast);
++    R20 = await new AddEmployeePage(admin.page).create(prefix, n.employeeLast, employeeIdFor(runId()));
+     track({ kind: 'employee', path: '/pim/employees', id: R20, name: `${prefix} ${n.employeeLast}`, createdBy: 'precondition of TC-ADM-012 (R-20)' });
+   } finally { await admin.context.close(); }
+ });

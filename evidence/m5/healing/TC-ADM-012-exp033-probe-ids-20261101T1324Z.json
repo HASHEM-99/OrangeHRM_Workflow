@@ -1,0 +1,260 @@
+{
+ "at": "2026-11-01T13:24:47.835Z",
+ "holders0475": [
+  {
+   "empNumber": 275,
+   "employeeId": "0475",
+   "past": false,
+   "ours": false
+  }
+ ],
+ "total": 192,
+ "topByEmpNumber": [
+  {
+   "empNumber": 280,
+   "employeeId": "0480",
+   "ours": false
+  },
+  {
+   "empNumber": 279,
+   "employeeId": "0479",
+   "ours": false
+  },
+  {
+   "empNumber": 278,
+   "employeeId": "0478",
+   "ours": false
+  },
+  {
+   "empNumber": 277,
+   "employeeId": "0477",
+   "ours": false
+  },
+  {
+   "empNumber": 276,
+   "employeeId": "0476",
+   "ours": false
+  },
+  {
+   "empNumber": 275,
+   "employeeId": "0475",
+   "ours": false
+  },
+  {
+   "empNumber": 273,
+   "employeeId": "1",
+   "ours": false
+  },
+  {
+   "empNumber": 272,
+   "employeeId": "0472",
+   "ours": false
+  },
+  {
+   "empNumber": 270,
+   "employeeId": "0470",
+   "ours": false
+  },
+  {
+   "empNumber": 269,
+   "employeeId": "0469",
+   "ours": false
+  },
+  {
+   "empNumber": 268,
+   "employeeId": "0468",
+   "ours": false
+  },
+  {
+   "empNumber": 267,
+   "employeeId": "0467",
+   "ours": false
+  }
+ ],
+ "numericIdsNear": [
+  {
+   "employeeId": "00502",
+   "empNumber": 189
+  },
+  {
+   "employeeId": "01257",
+   "empNumber": 198
+  },
+  {
+   "employeeId": "01715",
+   "empNumber": 116
+  },
+  {
+   "employeeId": "01841",
+   "empNumber": 188
+  },
+  {
+   "employeeId": "0291029900",
+   "empNumber": 82
+  },
+  {
+   "employeeId": "0293029900",
+   "empNumber": 84
+  },
+  {
+   "employeeId": "0303029900",
+   "empNumber": 94
+  },
+  {
+   "employeeId": "03660447",
+   "empNumber": 162
+  },
+  {
+   "employeeId": "0367010",
+   "empNumber": 165
+  },
+  {
+   "employeeId": "03671",
+   "empNumber": 164
+  },
+  {
+   "employeeId": "03694567",
+   "empNumber": 166
+  },
+  {
+   "employeeId": "0470",
+   "empNumber": 270
+  },
+  {
+   "employeeId": "0472",
+   "empNumber": 272
+  },
+  {
+   "employeeId": "0475",
+   "empNumber": 275
+  },
+  {
+   "employeeId": "0476",
+   "empNumber": 276
+  },
+  {
+   "employeeId": "0477",
+   "empNumber": 277
+  },
+  {
+   "employeeId": "0478",
+   "empNumber": 278
+  },
+  {
+   "employeeId": "0479",
+   "empNumber": 279
+  },
+  {
+   "employeeId": "0480",
+   "empNumber": 280
+  },
+  {
+   "employeeId": "06485",
+   "empNumber": 183
+  },
+  {
+   "employeeId": "09557",
+   "empNumber": 118
+  },
+  {
+   "employeeId": "09876",
+   "empNumber": 136
+  },
+  {
+   "employeeId": "11222",
+   "empNumber": 202
+  },
+  {
+   "employeeId": "1234",
+   "empNumber": 137
+  },
+  {
+   "employeeId": "1235",
+   "empNumber": 157
+  },
+  {
+   "employeeId": "13710",
+   "empNumber": 177
+  },
+  {
+   "employeeId": "2287257",
+   "empNumber": 244
+  },
+  {
+   "employeeId": "32532",
+   "empNumber": 217
+  },
+  {
+   "employeeId": "3322",
+   "empNumber": 46
+  },
+  {
+   "employeeId": "36808",
+   "empNumber": 210
+  },
+  {
+   "employeeId": "37276085",
+   "empNumber": 229
+  },
+  {
+   "employeeId": "44199",
+   "empNumber": 218
+  },
+  {
+   "employeeId": "461123",
+   "empNumber": 172
+  },
+  {
+   "employeeId": "48431",
+   "empNumber": 209
+  },
+  {
+   "employeeId": "56417",
+   "empNumber": 224
+  },
+  {
+   "employeeId": "575658",
+   "empNumber": 170
+  },
+  {
+   "employeeId": "618710",
+   "empNumber": 256
+  },
+  {
+   "employeeId": "66259",
+   "empNumber": 221
+  },
+  {
+   "employeeId": "66439",
+   "empNumber": 232
+  },
+  {
+   "employeeId": "7085114",
+   "empNumber": 242
+  },
+  {
+   "employeeId": "741",
+   "empNumber": 175
+  },
+  {
+   "employeeId": "806096",
+   "empNumber": 257
+  },
+  {
+   "employeeId": "82072",
+   "empNumber": 196
+  },
+  {
+   "employeeId": "82366",
+   "empNumber": 203
+  },
+  {
+   "employeeId": "93758",
+   "empNumber": 179
+  },
+  {
+   "employeeId": "98232",
+   "empNumber": 182
+  }
+ ]
+}

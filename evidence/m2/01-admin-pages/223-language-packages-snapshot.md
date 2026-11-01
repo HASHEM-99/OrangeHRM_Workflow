@@ -1,0 +1,246 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/languagePackage
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f34e3]:
+  - generic:
+    - complementary [ref=f34e4]:
+      - navigation "Sidepanel" [ref=f34e5]:
+        - generic [ref=f34e6]:
+          - link [ref=f34e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f34e9]
+          - text: 
+        - generic [ref=f34e10]:
+          - generic [ref=f34e11]:
+            - generic [ref=f34e12]:
+              - textbox "Search" [ref=f34e15]
+              - button "" [ref=f34e16] [cursor=pointer]
+            - separator [ref=f34e18]
+          - list [ref=f34e19]:
+            - listitem [ref=f34e20]:
+              - link "Admin" [ref=f34e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f34e25]:
+              - link "PIM" [ref=f34e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f34e41]:
+              - link "Leave" [ref=f34e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f34e46]:
+              - link "Time" [ref=f34e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f34e54]:
+              - link "Recruitment" [ref=f34e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f34e62]:
+              - link "My Info" [ref=f34e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f34e70]:
+              - link "Performance" [ref=f34e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f34e80]:
+              - link "Dashboard" [ref=f34e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f34e85]:
+              - link "Directory" [ref=f34e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f34e90]:
+              - link "Maintenance" [ref=f34e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f34e96]:
+              - link "Claim" [ref=f34e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f34e105]:
+              - link "Buzz" [ref=f34e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f34e110]:
+      - generic [ref=f34e111]:
+        - generic [ref=f34e112]:
+          - text: 
+          - generic [ref=f34e113]:
+            - heading "Admin" [level=6] [ref=f34e114]
+            - heading "/ Configuration" [level=6] [ref=f34e115]
+        - link [ref=f34e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f34e118] [cursor=pointer]
+        - list [ref=f34e124]:
+          - listitem [ref=f34e125]:
+            - generic [ref=f34e126] [cursor=pointer]:
+              - img "profile picture" [ref=f34e127]
+              - paragraph [ref=f34e128]: Zoë<b>x</b> Don
+              - generic [ref=f34e129]: 
+      - navigation "Topbar Menu" [ref=f34e131]:
+        - list [ref=f34e132]:
+          - listitem [ref=f34e133] [cursor=pointer]:
+            - generic [ref=f34e134]:
+              - text: User Management
+              - generic [ref=f34e135]: 
+          - listitem [ref=f34e136] [cursor=pointer]:
+            - generic [ref=f34e137]:
+              - text: Job
+              - generic [ref=f34e138]: 
+          - listitem [ref=f34e139] [cursor=pointer]:
+            - generic [ref=f34e140]:
+              - text: Organization
+              - generic [ref=f34e141]: 
+          - listitem [ref=f34e142] [cursor=pointer]:
+            - generic [ref=f34e143]:
+              - text: Qualifications
+              - generic [ref=f34e144]: 
+          - listitem [ref=f34e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f34e146]:
+              - /url: "#"
+          - listitem [ref=f34e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f34e148]:
+              - /url: "#"
+          - listitem [ref=f34e149] [cursor=pointer]:
+            - generic [ref=f34e150]:
+              - text: Configuration
+              - generic [ref=f34e151]: 
+          - button "" [ref=f34e153] [cursor=pointer]
+  - generic [ref=f34e155]:
+    - generic [ref=f34e158]:
+      - generic [ref=f34e159]:
+        - heading "Language Packages" [level=6] [ref=f34e160]
+        - button " Add" [ref=f34e162] [cursor=pointer]:
+          - generic [ref=f34e163]: 
+          - text: Add
+      - generic [ref=f34e164]:
+        - separator [ref=f34e165]
+        - generic [ref=f34e166]: (9) Records Found
+      - table [ref=f34e169]:
+        - rowgroup [ref=f34e170]:
+          - row [ref=f34e171]:
+            - columnheader "" [ref=f34e172]:
+              - generic [ref=f34e174] [cursor=pointer]:
+                - checkbox "" [ref=f34e175]
+                - generic [ref=f34e176]: 
+            - columnheader "Language Packages " [ref=f34e178]:
+              - text: Language Packages
+              - generic [ref=f34e179]:
+                - generic [ref=f34e180] [cursor=pointer]: 
+                - text:  
+            - columnheader "Actions" [ref=f34e181]
+        - rowgroup [ref=f34e182]:
+          - row [ref=f34e184]:
+            - cell "" [ref=f34e185]:
+              - generic [ref=f34e188] [cursor=pointer]:
+                - checkbox "" [ref=f34e189]
+                - generic [ref=f34e190]: 
+            - cell "Chinese (Simplified, China) - 中文（简体，中国）" [ref=f34e192]
+            - cell [ref=f34e194]:
+              - generic [ref=f34e195]:
+                - button "" [ref=f34e196] [cursor=pointer]
+                - button "" [ref=f34e198] [cursor=pointer]
+                - button "" [ref=f34e200] [cursor=pointer]
+                - button "" [ref=f34e202] [cursor=pointer]
+          - row [ref=f34e205]:
+            - cell "" [ref=f34e206]:
+              - generic [ref=f34e209] [cursor=pointer]:
+                - checkbox "" [ref=f34e210]
+                - generic [ref=f34e211]: 
+            - cell "Chinese (Traditional, Taiwan) - 中文（繁體，台灣）" [ref=f34e213]
+            - cell [ref=f34e215]:
+              - generic [ref=f34e216]:
+                - button "" [ref=f34e217] [cursor=pointer]
+                - button "" [ref=f34e219] [cursor=pointer]
+                - button "" [ref=f34e221] [cursor=pointer]
+                - button "" [ref=f34e223] [cursor=pointer]
+          - row [ref=f34e226]:
+            - cell "" [ref=f34e227]:
+              - generic [ref=f34e230] [cursor=pointer]:
+                - checkbox "" [ref=f34e231]
+                - generic [ref=f34e232]: 
+            - cell "Dutch - Nederlands" [ref=f34e234]
+            - cell [ref=f34e236]:
+              - generic [ref=f34e237]:
+                - button "" [ref=f34e238] [cursor=pointer]
+                - button "" [ref=f34e240] [cursor=pointer]
+                - button "" [ref=f34e242] [cursor=pointer]
+                - button "" [ref=f34e244] [cursor=pointer]
+          - row [ref=f34e247]:
+            - cell "" [ref=f34e248]:
+              - generic [ref=f34e251] [cursor=pointer]:
+                - checkbox "" [ref=f34e252]
+                - generic [ref=f34e253]: 
+            - cell "English (United States)" [ref=f34e255]
+            - cell [ref=f34e257]:
+              - generic [ref=f34e258]:
+                - button "" [ref=f34e259] [cursor=pointer]
+                - button "" [ref=f34e261] [cursor=pointer]
+                - button "" [ref=f34e263] [cursor=pointer]
+                - button "" [ref=f34e265] [cursor=pointer]
+          - row [ref=f34e268]:
+            - cell "" [ref=f34e269]:
+              - generic [ref=f34e272] [cursor=pointer]:
+                - checkbox "" [ref=f34e273]
+                - generic [ref=f34e274]: 
+            - cell "French - Français" [ref=f34e276]
+            - cell [ref=f34e278]:
+              - generic [ref=f34e279]:
+                - button "" [ref=f34e280] [cursor=pointer]
+                - button "" [ref=f34e282] [cursor=pointer]
+                - button "" [ref=f34e284] [cursor=pointer]
+                - button "" [ref=f34e286] [cursor=pointer]
+          - row [ref=f34e289]:
+            - cell "" [ref=f34e290]:
+              - generic [ref=f34e293] [cursor=pointer]:
+                - checkbox "" [ref=f34e294]
+                - generic [ref=f34e295]: 
+            - cell "German - Deutsch" [ref=f34e297]
+            - cell [ref=f34e299]:
+              - generic [ref=f34e300]:
+                - button "" [ref=f34e301] [cursor=pointer]
+                - button "" [ref=f34e303] [cursor=pointer]
+                - button "" [ref=f34e305] [cursor=pointer]
+                - button "" [ref=f34e307] [cursor=pointer]
+          - row [ref=f34e310]:
+            - cell "" [ref=f34e311]:
+              - generic [ref=f34e314] [cursor=pointer]:
+                - checkbox "" [ref=f34e315]
+                - generic [ref=f34e316]: 
+            - cell "Spanish (Costa Rica) - Español (Costa Rica)" [ref=f34e318]
+            - cell [ref=f34e320]:
+              - generic [ref=f34e321]:
+                - button "" [ref=f34e322] [cursor=pointer]
+                - button "" [ref=f34e324] [cursor=pointer]
+                - button "" [ref=f34e326] [cursor=pointer]
+                - button "" [ref=f34e328] [cursor=pointer]
+          - row [ref=f34e331]:
+            - cell "" [ref=f34e332]:
+              - generic [ref=f34e335] [cursor=pointer]:
+                - checkbox "" [ref=f34e336]
+                - generic [ref=f34e337]: 
+            - cell "Spanish - Español" [ref=f34e339]
+            - cell [ref=f34e341]:
+              - generic [ref=f34e342]:
+                - button "" [ref=f34e343] [cursor=pointer]
+                - button "" [ref=f34e345] [cursor=pointer]
+                - button "" [ref=f34e347] [cursor=pointer]
+                - button "" [ref=f34e349] [cursor=pointer]
+          - row [ref=f34e352]:
+            - cell "" [ref=f34e353]:
+              - generic [ref=f34e356] [cursor=pointer]:
+                - checkbox "" [ref=f34e357]
+                - generic [ref=f34e358]: 
+            - cell "Tamil (India) - தமிழ் (இந்தியா)" [ref=f34e360]
+            - cell [ref=f34e362]:
+              - generic [ref=f34e363]:
+                - button "" [ref=f34e364] [cursor=pointer]
+                - button "" [ref=f34e366] [cursor=pointer]
+                - button "" [ref=f34e368] [cursor=pointer]
+                - button "" [ref=f34e370] [cursor=pointer]
+    - generic [ref=f34e373]:
+      - paragraph [ref=f34e374]: OrangeHRM OS 5.9
+      - paragraph [ref=f34e375]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f34e376] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

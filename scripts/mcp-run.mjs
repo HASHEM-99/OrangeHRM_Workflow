@@ -98,7 +98,20 @@ async function visit(s) {
   if (s.settle) await call('browser_wait_for', { time: s.settle }, `${name}-settle`, false);
   await call('browser_snapshot', {}, `${name}-snapshot`);
   if (s.screenshot) await call('browser_take_screenshot', { filename: join(outDir, `${name}.png`), fullPage: true }, `${name}-screenshot`);
-  if (s.network) await call('browser_network_requests', { filter: s.networkFilter || '/api/' }, `${name}-network`);
+  if (s.network || s.bodies) {
+    const { body: netList } = await call('browser_network_requests', { filter: s.networkFilter || '/api/' }, `${name}-network`);
+    // Response bodies only. Request headers are never saved, because they carry
+    // the session cookie. Each body is capped so evidence stays reviewable.
+    if (s.bodies) {
+      const idx = [...netList.matchAll(/^(\d+)\. \[GET\] (\S+) => \[(\d+)\]/gm)];
+      for (const [, n, url, status] of idx) {
+        const short = url.replace(/^https?:\/\/[^/]+\/web\/index\.php\/api\/v2\//, '').split('?')[0].replace(/[^\w]+/g, '_');
+        const { body: resp } = await call('browser_network_request', { index: Number(n), part: 'response-body' }, `${name}-body-${short}`, false);
+        const capped = resp.length > 20000 ? resp.slice(0, 20000) + '\n...[truncated]' : resp;
+        writeFileSync(join(outDir, `${String(stepNo).padStart(2, '0')}-${name}-body-${short}.md`), redact(`# GET ${url} => ${status}\n\n${capped}\n`));
+      }
+    }
+  }
 }
 
 const t0 = Date.now();

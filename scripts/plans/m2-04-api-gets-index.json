@@ -1,0 +1,242 @@
+[
+ {
+  "name": "users-default",
+  "path": "admin/users",
+  "why": "default paging and shape"
+ },
+ {
+  "name": "users-limit2",
+  "path": "admin/users?limit=2&offset=0",
+  "why": "paging: limit"
+ },
+ {
+  "name": "users-limit2-offset2",
+  "path": "admin/users?limit=2&offset=2",
+  "why": "paging: offset"
+ },
+ {
+  "name": "users-sort-desc",
+  "path": "admin/users?limit=5&sortField=u.userName&sortOrder=DESC",
+  "why": "sorting"
+ },
+ {
+  "name": "users-filter-username",
+  "path": "admin/users?username=Admin",
+  "why": "filter: exact username"
+ },
+ {
+  "name": "users-filter-role-admin",
+  "path": "admin/users?userRoleId=1",
+  "why": "filter: role id 1"
+ },
+ {
+  "name": "users-filter-role-ess",
+  "path": "admin/users?userRoleId=2",
+  "why": "filter: role id 2"
+ },
+ {
+  "name": "users-filter-status-false",
+  "path": "admin/users?status=false",
+  "why": "filter: disabled users"
+ },
+ {
+  "name": "users-unknown-param",
+  "path": "admin/users?foo=bar",
+  "why": "F1: unexpected parameter"
+ },
+ {
+  "name": "users-bad-sortfield",
+  "path": "admin/users?sortField=password",
+  "why": "invalid sortField"
+ },
+ {
+  "name": "users-bad-sortorder",
+  "path": "admin/users?sortOrder=UP",
+  "why": "invalid sortOrder"
+ },
+ {
+  "name": "users-negative-limit",
+  "path": "admin/users?limit=-1",
+  "why": "invalid limit"
+ },
+ {
+  "name": "users-one-missing",
+  "path": "admin/users/999999",
+  "why": "GET one: unknown id"
+ },
+ {
+  "name": "users-one-nonnumeric",
+  "path": "admin/users/abc",
+  "why": "GET one: non-numeric id"
+ },
+ {
+  "name": "username-check-existing",
+  "path": "admin/validation/user-name?userName=Admin",
+  "why": "uniqueness: existing"
+ },
+ {
+  "name": "username-check-new",
+  "path": "admin/validation/user-name?userName=qa_ai_m2_probe_1029",
+  "why": "uniqueness: new"
+ },
+ {
+  "name": "username-check-case",
+  "path": "admin/validation/user-name?userName=admin",
+  "why": "uniqueness: case sensitivity"
+ },
+ {
+  "name": "job-titles-default",
+  "path": "admin/job-titles",
+  "why": "default list"
+ },
+ {
+  "name": "job-titles-sort-desc",
+  "path": "admin/job-titles?limit=3&sortField=jt.jobTitleName&sortOrder=DESC",
+  "why": "sorting"
+ },
+ {
+  "name": "job-titles-one-missing",
+  "path": "admin/job-titles/999999",
+  "why": "unknown id"
+ },
+ {
+  "name": "job-categories-badsort",
+  "path": "admin/job-categories?sortField=x.name",
+  "why": "only jc.name allowed"
+ },
+ {
+  "name": "employment-statuses",
+  "path": "admin/employment-statuses",
+  "why": "list"
+ },
+ {
+  "name": "pay-grades",
+  "path": "admin/pay-grades",
+  "why": "list with currencies"
+ },
+ {
+  "name": "work-shifts",
+  "path": "admin/work-shifts",
+  "why": "list with times"
+ },
+ {
+  "name": "work-shift-employees",
+  "path": "admin/work-shifts/employees?limit=5",
+  "why": "employee picker"
+ },
+ {
+  "name": "locations",
+  "path": "admin/locations",
+  "why": "list incl. noOfEmployees"
+ },
+ {
+  "name": "subunits",
+  "path": "admin/subunits",
+  "why": "company structure"
+ },
+ {
+  "name": "subunits-one-root",
+  "path": "admin/subunits/1",
+  "why": "root unit"
+ },
+ {
+  "name": "organization",
+  "path": "admin/organization",
+  "why": "general info"
+ },
+ {
+  "name": "skills",
+  "path": "admin/skills?limit=3",
+  "why": "list"
+ },
+ {
+  "name": "educations",
+  "path": "admin/educations",
+  "why": "list"
+ },
+ {
+  "name": "licenses",
+  "path": "admin/licenses",
+  "why": "list"
+ },
+ {
+  "name": "languages",
+  "path": "admin/languages",
+  "why": "list"
+ },
+ {
+  "name": "memberships",
+  "path": "admin/memberships",
+  "why": "list"
+ },
+ {
+  "name": "nationalities",
+  "path": "admin/nationalities?limit=3",
+  "why": "list"
+ },
+ {
+  "name": "nationalities-total",
+  "path": "admin/nationalities?limit=1",
+  "why": "meta.total"
+ },
+ {
+  "name": "email-configuration",
+  "path": "admin/email-configuration",
+  "why": "SMTP settings (password must not be returned)"
+ },
+ {
+  "name": "email-subscriptions",
+  "path": "admin/email-subscriptions",
+  "why": "notification types"
+ },
+ {
+  "name": "localization",
+  "path": "admin/localization",
+  "why": "current language + date format"
+ },
+ {
+  "name": "i18n-languages-active",
+  "path": "admin/i18n/languages?activeOnly=true",
+  "why": "language packs"
+ },
+ {
+  "name": "modules",
+  "path": "admin/modules",
+  "why": "module toggles"
+ },
+ {
+  "name": "theme",
+  "path": "admin/theme",
+  "why": "corporate branding"
+ },
+ {
+  "name": "oauth-clients",
+  "path": "admin/oauth-clients",
+  "why": "OAuth clients"
+ },
+ {
+  "name": "openid-providers",
+  "path": "auth/openid-providers",
+  "why": "social auth providers"
+ },
+ {
+  "name": "ldap-config",
+  "path": "admin/ldap-config",
+  "why": "LDAP settings"
+ },
+ {
+  "name": "unique-jobtitle",
+  "path": "core/validation/unique?entityName=JobTitle&attributeName=jobTitleName&value=Account%20Assistant",
+  "why": "generic uniqueness"
+ },
+ {
+  "name": "core-about",
+  "path": "core/about",
+  "why": "about dialog data"
+ },
+ {
+  "name": "data-groups",
+  "path": "core/data-groups",
+  "why": "permissions of the current user"
+ }
+]

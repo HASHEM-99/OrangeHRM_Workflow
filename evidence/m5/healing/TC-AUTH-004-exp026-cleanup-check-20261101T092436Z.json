@@ -1,0 +1,31 @@
+{
+ "at": "2026-11-01T09:27:15.601Z",
+ "users": {
+  "status": 200,
+  "total": 25,
+  "qaai": []
+ },
+ "employees_current": {
+  "status": 422,
+  "count": 0,
+  "names": []
+ },
+ "employees_currentAndPast": {
+  "status": 200,
+  "count": 0,
+  "names": []
+ },
+ "employees_past": {
+  "status": 422,
+  "count": 0,
+  "names": []
+ },
+ "usernameFree_QA_AI_1101a_ess": {
+  "status": 200,
+  "valid": true
+ },
+ "usernameFree_QA_AI_1101a_ess2": {
+  "status": 200,
+  "valid": true
+ }
+}

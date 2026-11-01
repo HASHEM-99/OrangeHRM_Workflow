@@ -1,0 +1,126 @@
+
+Running 12 tests using 1 worker
+
+  ok  1 [setup] › tests\setup\auth.setup.ts:8:6 › authenticate as Admin (11.5s)
+  ok  2 [readonly] › tests\specs\readonly\dependencies.spec.ts:21:5 › TC-ADM-140 Job title options in PIM, Recruitment, Performance and Directory match Admin's list (25.1s)
+  x   3 [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page (17.7s)
+  ok  4 [readonly] › tests\specs\readonly\system-users.spec.ts:7:5 › TC-ADM-001 System Users page shows its filters, columns and record count (6.2s)
+  ok  5 [readonly] › tests\specs\readonly\system-users.spec.ts:42:5 › TC-ADM-002 Searching by an exact username returns only that user (13.6s)
+  ok  6 [readonly] › tests\specs\readonly\system-users.spec.ts:52:5 › TC-ADM-009 Add User form shows the six required fields (5.0s)
+  x   7 [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field (19.4s)
+  ok  8 [data-setup] › tests\setup\data.setup.ts:8:6 › pre-run sweep and run prefix (4.1s)
+  ok  9 [data] › tests\specs\data\10-job-title.spec.ts:11:5 › TC-ADM-041 Admin creates, renames and deletes a job title (24.6s)
+  ok 10 [data] › tests\specs\data\10-job-title.spec.ts:33:5 › TC-ADM-143 New, renamed and deleted job title is reflected in the other modules (50.6s)
+  x  11 [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave (1.6m)
+  ok 12 [data-teardown] › tests\setup\data.teardown.ts:8:9 › cleanup by id and final sweep (4.6s)
+
+
+  1) [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.oxd-dropdown-menu')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.oxd-dropdown-menu') with timeout 10000ms
+      - waiting for locator('.oxd-dropdown-menu')
+        23 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+       at pages\Shell.ts:29
+
+      27 |     const texts = (await items.allInnerTexts()).map((t) => t.trim()).filter(Boolean);
+      28 |     await tab.click(); // the tab toggles its dropdown
+    > 29 |     await expect(this.page.locator('.oxd-dropdown-menu')).toHaveCount(0);
+         |                                                           ^
+      30 |     return texts;
+      31 |   }
+      32 |
+        at Shell.topMenuItems (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\Shell.ts:29:59)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\navigation.spec.ts:25:64
+
+    Error Context: test-results\20261031T184619Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T184619Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T184619Z\output\specs-readonly-navigation--3d9e4-menu-lists-every-Admin-page-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field 
+
+    Error: Confirm Password: Required
+
+    expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('.oxd-input-group').filter({ has: locator('label').filter({ hasText: /^Confirm Password\*?$/ }) }).locator('.oxd-input-field-error-message')
+    Expected: "Required"
+    Received: "Passwords do not match"
+    Timeout:  10000ms
+
+    Call log:
+      - Confirm Password: Required locator('.oxd-input-group').filter({ has: locator('label').filter({ hasText: /^Confirm Password\*?$/ }) }).locator('.oxd-input-field-error-message') with timeout 10000ms
+      - waiting for locator('.oxd-input-group').filter({ has: locator('label').filter({ hasText: /^Confirm Password\*?$/ }) }).locator('.oxd-input-field-error-message')
+        23 × locator resolved to <span data-v-7b563373="" data-v-957b4417="" class="oxd-text oxd-text--span oxd-input-field-error-message oxd-input-group__message">Passwords do not match</span>
+           - unexpected value "Passwords do not match"
+
+
+      122 |   await expect(page).toHaveURL(/\/admin\/saveSystemUser$/);
+      123 |   for (const f of ['User Role', 'Employee Name', 'Status', 'Username', 'Password', 'Confirm Password']) {
+    > 124 |     await expect(fieldMessage(page, f), `${f}: Required`).toHaveText('Required');
+          |                                                           ^
+      125 |   }
+      126 |   await users.goto();
+      127 |   expect(await recordCount(page), 'user count unchanged').toBe(before);
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\readonly\system-users.spec.ts:124:59
+
+    Error Context: test-results\20261031T184619Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T184619Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T184619Z\output\specs-readonly-system-user-f4764--flags-every-required-field-readonly\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave › subunit 
+
+    Error: sub unit renamed (dialog stayed in its loading state; known lead: DEF-001)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "QA_AI_1031a_Unit_Ed"
+    Received: "QA_AI_1031a_Unit"
+
+      46 |
+      47 |     const closed = await org.rename(name, renamed);
+    > 48 |     expect((await stored(unit!.id))?.name, `sub unit renamed (dialog ${closed ? 'closed' : 'stayed in its loading state'}; known lead: DEF-001)`).toBe(renamed);
+         |                                                                                                                                                   ^
+      49 |     await probe.checkOffered('subunit after rename', unitPlaces, [renamed], [name]);
+      50 |
+      51 |     await org.delete(renamed);
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\20-reference-propagation.spec.ts:48:147
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\20-reference-propagation.spec.ts:35:3
+
+    Error Context: test-results\20261031T184619Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\20261031T184619Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\20261031T184619Z\output\specs-data-20-reference-pr-76341--in-PIM-Directory-and-Leave-data\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [readonly] › tests\specs\readonly\navigation.spec.ts:16:5 › TC-NAV-002 Admin top menu lists every Admin page 
+    [readonly] › tests\specs\readonly\system-users.spec.ts:115:5 › TC-ADM-023 Saving an empty Add User form flags every required field 
+    [data] › tests\specs\data\20-reference-propagation.spec.ts:12:5 › TC-ADM-144 New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave 
+  9 passed (4.9m)

@@ -1,0 +1,26 @@
+# api.orangehrm.com re-check, 2026-10-29T12:40:49Z
+GET https://api.orangehrm.com/ -> 200
+GET https://api.orangehrm.com/api/v2/core/public/version -> 404
+GET https://api.orangehrm.com/web/index.php/api/v2/core/public/version -> 404
+GET https://api.orangehrm.com/api/v1 -> 404
+GET https://api.orangehrm.com/oauth2/token -> 404
+
+# 421 body (first lines)
+  Loading...
+      x
+      {{#each nav}}
+      {{#if title}}
+      {{#if isHeader}}
+      {{#if isSubHeader}}
+
+# TLS certificate
+subject=CN=*.orangehrm.com
+issuer=C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1
+X509v3 Subject Alternative Name: 
+    DNS:*.orangehrm.com, DNS:orangehrm.com
+
+# DNS
+
+Name:    api.orangehrm.com
+Address:  50.19.134.225
+

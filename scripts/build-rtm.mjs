@@ -56,36 +56,42 @@ let out = `# Requirements Traceability Matrix (initial)
 
 | | |
 |---|---|
-| Generated from | \`docs/PRD.md\` v0.1 + \`docs/rtm-scope.json\` by \`node scripts/build-rtm.mjs\` |
-| Status | Proposed scope, awaiting the reviewer's decision (M1) |
+| Generated from | \`docs/PRD.md\` + \`docs/rtm-scope.json\` (${scope.version || 'v0.1'}) by \`node scripts/build-rtm.mjs\` |
+| Status | ${scope.statusText || 'Proposed scope'} |
 | Last generated | ${new Date().toISOString().slice(0, 10)} |
 
 Don't edit this file by hand. To change a scope decision, edit \`docs/rtm-scope.json\` and regenerate. Test case and result columns stay empty until M3 and M4.
 
-**Scope values:**
-- **In**: proposed for test design and execution
-- **In (needs Q-009)**: in scope, but executable only if we may create our own test data
-- **Smoke**: page-level, read-only checks only
-- **Out**: not tested, with the reason in \`docs/test-scope-proposal.md\`
+**Scope values (UI / API):**
+- **In**: in scope for test design
+- **Out (D-019)**: outside the Admin-only scope; kept for reference (D-023)
+- **—**: not applicable
+
+**Execution status (Exec), per D-023:**
+- **Ready**: executable now, read-only
+- **Blocked (Dn)**: needs data group Dn from \`docs/test-data-proposal.md\`
+- **Unverified**: source-only, and not executable on the shared demo without changing global settings (not proposed)
+- **n/a**: out of scope
 
 ## Summary
 
 | | Count |
 |---|---|
 | Requirements | ${reqs.length} |
-| UI In / In (needs Q-009) / Smoke / Out | ${count((r) => sc(r).ui === 'In')} / ${count((r) => sc(r).ui === 'In (needs Q-009)')} / ${count((r) => sc(r).ui === 'Smoke')} / ${count((r) => sc(r).ui === 'Out')} |
-| Requirements with a proposed API check | ${count((r) => sc(r).api && sc(r).api !== 'Out' && sc(r).api !== '—')} |
+| In scope (UI or API) / Out (D-019) | ${count((r) => sc(r).ui === 'In' || sc(r).api === 'In')} / ${count((r) => sc(r).ui !== 'In' && sc(r).api !== 'In')} |
+| Exec: Ready / Blocked / Unverified | ${count((r) => (sc(r).exec || '').startsWith('Ready'))} / ${count((r) => (sc(r).exec || '').startsWith('Blocked'))} / ${count((r) => (sc(r).exec || '').startsWith('Unverified'))} |
+| In-scope requirements with an API check | ${count((r) => sc(r).api === 'In')} |
 | Requirements whose only source is NC (wholly unverified) | ${count((r) => r.source.trim() === "NC")} |
 | Requirements with NC parts in the acceptance criteria | ${ncParts} |
 
 ## Requirements
 
-| Req ID | Area | Summary | Source | Priority | UI scope | API scope | Depends on | Test cases (M3) | Result (M4) |
-|---|---|---|---|---|---|---|---|---|---|
+| Req ID | Area | Summary | Source | Priority | UI scope | API scope | Exec | Depends on / reason | Test cases (M3) | Result (M4) |
+|---|---|---|---|---|---|---|---|---|---|---|
 `;
 for (const r of reqs) {
   const s = sc(r);
-  out += `| ${r.id} | ${r.area} | ${short(r.summary)} | ${r.source} | ${r.priority} | ${s.ui} | ${s.api || '—'} | ${s.depends || '—'} | | |\n`;
+  out += `| ${r.id} | ${r.area} | ${short(r.summary)} | ${r.source} | ${r.priority} | ${s.ui} | ${s.api || '—'} | ${s.exec || '—'} | ${s.depends || '—'} | | |\n`;
 }
 out += `
 ## Business rules and non-functional requirements

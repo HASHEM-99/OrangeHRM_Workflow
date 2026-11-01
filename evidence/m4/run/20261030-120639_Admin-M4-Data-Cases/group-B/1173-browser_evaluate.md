@@ -1,0 +1,39 @@
+# browser_evaluate
+
+args: {"function":"async () => { const r = await fetch('/web/index.php/api/v2/admin/users?limit=50&username=QA_AI_1030a_ess', { method: 'GET', credentials: 'same-origin' }); let b = null; try { b = await r.json(); } catch (e) {} return { status: r.status, body: b }; }"}
+
+### Result
+{
+  "status": 200,
+  "body": {
+    "data": [
+      {
+        "id": 110,
+        "userName": "QA_AI_1030a_ess",
+        "deleted": false,
+        "status": true,
+        "employee": {
+          "empNumber": 263,
+          "employeeId": "0462",
+          "firstName": "QA_AI_1030a",
+          "middleName": "",
+          "lastName": "Employee",
+          "terminationId": null
+        },
+        "userRole": {
+          "id": 2,
+          "name": "ESS",
+          "displayName": "ESS"
+        }
+      }
+    ],
+    "meta": {
+      "total": 1
+    },
+    "rels": []
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r = await fetch(\'/web/index.php/api/v2/admin/users?limit=50&username=QA_AI_1030a_ess\', { method: \'GET\', credentials: \'same-origin\' }); let b = null; try { b = await r.json(); } catch (e) {} return { status: r.status, body: b }; }');
+```

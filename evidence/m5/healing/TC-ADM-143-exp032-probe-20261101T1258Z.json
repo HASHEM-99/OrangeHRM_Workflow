@@ -1,0 +1,61 @@
+{
+ "at": "2026-11-01T12:58:09.445Z",
+ "visits": [
+  {
+   "t": "/recruitment/addJobVacancy",
+   "at": "2026-11-01T12:58:47.761Z",
+   "docStatus": 200,
+   "finalPath": "/recruitment/addJobVacancy",
+   "state": "title-visible",
+   "ms": 35891
+  },
+  {
+   "t": "/recruitment/viewJobVacancy",
+   "at": "2026-11-01T12:58:50.014Z",
+   "docStatus": null,
+   "finalPath": "/recruitment/viewJobVacancy",
+   "state": "title-visible",
+   "ms": 2253
+  },
+  {
+   "t": "/recruitment/addJobVacancy",
+   "at": "2026-11-01T12:58:53.678Z",
+   "docStatus": null,
+   "finalPath": "/recruitment/addJobVacancy",
+   "state": "title-visible",
+   "ms": 3664
+  },
+  {
+   "t": "/performance/saveKpi",
+   "at": "2026-11-01T12:58:55.424Z",
+   "docStatus": null,
+   "finalPath": "/performance/saveKpi",
+   "state": "title-visible",
+   "ms": 1747
+  },
+  {
+   "t": "/recruitment/addJobVacancy",
+   "at": "2026-11-01T12:58:56.928Z",
+   "docStatus": null,
+   "finalPath": "/recruitment/addJobVacancy",
+   "state": "title-visible",
+   "ms": 1503
+  }
+ ],
+ "modules": {
+  "status": 200,
+  "data": {
+   "admin": true,
+   "pim": true,
+   "leave": true,
+   "time": true,
+   "recruitment": true,
+   "performance": true,
+   "maintenance": true,
+   "mobile": true,
+   "directory": true,
+   "claim": true,
+   "buzz": true
+  }
+ }
+}

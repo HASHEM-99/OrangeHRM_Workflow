@@ -1,0 +1,51 @@
+
+Running 13 tests using 1 worker
+
+  ok  1 [setup] › tests\setup\auth.setup.ts:8:6 › authenticate as Admin (5.0s)
+  ok  2 [data-setup] › tests\setup\data.setup.ts:8:6 › pre-run sweep and run prefix (4.2s)
+  ok  3 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:38:5 › TC-ADM-012 Admin creates an ESS user for our own employee (23.5s)
+  x   4 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:61:5 › TC-AUTH-004 Disabled user cannot log in, and can again after being re-enabled (34.5s)
+  -   5 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:86:5 › TC-ADM-030 ESS user has no Admin entry in the side panel
+  -   6 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:95:5 › TC-ADM-031 ESS user is denied Admin pages opened by URL
+  -   7 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:111:5 › TC-ADM-032 ESS session is denied the Admin users and job titles APIs
+  -   8 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:125:5 › TC-ADM-034 ESS session cannot create a job title through the API
+  -   9 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:144:5 › TC-ADM-014 API rejects a username that differs only in letter case
+  -  10 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:157:5 › TC-ADM-021 API rejects passwords that break the policy
+  -  11 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:175:5 › TC-ADM-025 Admin deletes our ESS user
+  -  12 [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:195:5 › TC-ADM-148 Deleting our employee in PIM removes their system user from Admin
+  ok 13 [data-teardown] › tests\setup\data.teardown.ts:8:9 › cleanup by id and final sweep (8.8s)
+
+
+  1) [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:61:5 › TC-AUTH-004 Disabled user cannot log in, and can again after being re-enabled 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Login', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Login', exact: true }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: 'Login', exact: true })
+
+
+       at pages\LoginPage.ts:20
+
+      18 |   async goto() {
+      19 |     await this.page.goto(`${APP}/auth/login`);
+    > 20 |     await expect(this.heading).toBeVisible();
+         |                                ^
+      21 |   }
+      22 |
+      23 |   /** Submits the credentials and waits until the app either opens the Dashboard or shows an alert. */
+        at LoginPage.goto (C:\Hashem\1- Software Testing\Orange_HRM\tests\pages\LoginPage.ts:20:32)
+        at loginInNewContext (C:\Hashem\1- Software Testing\Orange_HRM\tests\fixtures\index.ts:65:3)
+        at C:\Hashem\1- Software Testing\Orange_HRM\tests\specs\data\30-ess-user-lifecycle.spec.ts:67:14
+
+    Error Context: test-results\20261031T190729Z\output\specs-data-30-ess-user-lif-fe955-gain-after-being-re-enabled-data\error-context.md
+
+  1 failed
+    [data] › tests\specs\data\30-ess-user-lifecycle.spec.ts:61:5 › TC-AUTH-004 Disabled user cannot log in, and can again after being re-enabled 
+  8 did not run
+  4 passed (1.5m)

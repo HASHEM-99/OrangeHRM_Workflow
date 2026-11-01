@@ -1,0 +1,70 @@
+# browser_evaluate
+
+args: {"function":"async () => { const r = await fetch('/web/index.php/api/v2/admin/pay-grades?limit=200', { method: 'GET', credentials: 'same-origin' }); let b = null; try { b = await r.json(); } catch (e) {} return { status: r.status, body: b }; }"}
+
+### Result
+{
+  "status": 200,
+  "body": {
+    "data": [
+      {
+        "id": 1,
+        "name": "Grade 1",
+        "currencies": [
+          {
+            "name": "United States Dollar",
+            "id": "USD"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Grade 2",
+        "currencies": [
+          {
+            "name": "United States Dollar",
+            "id": "USD"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Grade 3",
+        "currencies": [
+          {
+            "name": "United States Dollar",
+            "id": "USD"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Grade 4",
+        "currencies": [
+          {
+            "name": "United States Dollar",
+            "id": "USD"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Grade 5",
+        "currencies": [
+          {
+            "name": "United States Dollar",
+            "id": "USD"
+          }
+        ]
+      }
+    ],
+    "meta": {
+      "total": 5
+    },
+    "rels": []
+  }
+}
+### Ran Playwright code
+```js
+await page.evaluate('async () => { const r = await fetch(\'/web/index.php/api/v2/admin/pay-grades?limit=200\', { method: \'GET\', credentials: \'same-origin\' }); let b = null; try { b = await r.json(); } catch (e) {} return { status: r.status, body: b }; }');
+```

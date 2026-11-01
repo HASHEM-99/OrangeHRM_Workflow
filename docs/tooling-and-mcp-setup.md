@@ -5,8 +5,8 @@
 | Owner | Claude (Senior QC role) |
 | Reviewer | Project owner |
 | Milestone | M0 |
-| Status | **Resubmitted for review (R0.2)** |
-| Last updated | 2026-10-24 (after review R0.1) |
+| Status | **M0 closed by the reviewer after this resubmission (R0.2, D-012, 2026-10-24).** This records the closure, not an approval of every item: the items still open in §0 were moved to the open questions in `docs/logs/decision-log.md` (D-012), and §0 shows their state on 2026-10-24. The later additions (skills table update; "M5: Playwright Test setup", D-051) were not part of the M0 review. |
+| Last updated | 2026-10-24 (after review R0.1); skills table and M5 section added 2026-10-31; status row updated 2026-11-01 (R5.27) |
 
 ## 0. Summary of status
 
@@ -168,10 +168,10 @@ No headers and no secrets. Claude Code runs the OAuth flow via `/mcp`.
 |---|---|---|
 | `qa-project-setup` | M0 | Created: `.claude/skills/qa-project-setup/` |
 | `qa-app-exploration`, `qa-prd-generation` | M1 | Created |
-| `qa-deep-exploration` | M2 | Planned |
-| `qa-test-design-review` | M3 | Planned |
-| `qa-manual-execution` | M4 | Planned |
-| `qa-automation-healing` | M5 | Planned |
+| `qa-deep-exploration` | M2 | Created |
+| `qa-test-design-review` (uses `qa-test-design-standard`) | M3 | Created |
+| `qa-manual-execution` + vendored `generate-qa-report` | M4 | Created |
+| `qa-playwright-automation` (automation, execution, reporting) and `qa-automation-healing` (healing) (D-050) | M5 | Created |
 | `qa-final-reporting` | M6 | Planned |
 
 **Manual action M-4 (user):** in a new interactive `claude` session in this folder, type `/` and confirm `qa-project-setup` is listed. Don't run it; it would re-verify the setup. Optionally run `/qa-project-setup verify-only` to re-run the verification.
@@ -228,3 +228,18 @@ claude mcp list          # Claude Code's view (after approval: ✔ Connected / !
 ```
 
 Inside a session, run `/mcp` for status and authentication.
+
+## M5: Playwright Test setup (2026-10-31, Q-024 approved, D-051)
+
+| Item | Version / value |
+|---|---|
+| Node / npm | v26.4.0 / 11.17.0 |
+| `@playwright/test` | **1.64.1** (exact pin, `package.json` devDependencies) |
+| `typescript` | **7.0.2** (type-check only: `npm run typecheck`) |
+| `@types/node` | **26.6.5** (26.6.6 skipped: published 3 days before install) |
+| Browser | Chromium **156.0.8078.4** (Playwright revision 1248), in `%LOCALAPPDATA%ms-playwrightchromium-1248` |
+| Config | `playwright.config.ts`: projects setup → readonly / data-setup → data → data-teardown; `workers: 1`, `retries: 0`; one output folder per run id: raw and git-ignored `test-results/<runId>/` (incl. `results.json`, D-054) and `playwright-report/<runId>/`; published, scanned derivatives in `reports/m5/<runId>/` |
+| Credentials | `.env`: `ORANGEHRM_BASE_URL`, `ORANGEHRM_USERNAME`, `ORANGEHRM_PASSWORD`, loaded with `process.loadEnvFile` |
+| Git-ignored | `node_modules/`, `test-results/`, `playwright-report/`, `tests/.auth/storageState*.json` |
+| Commands | `npx playwright test --list` (no execution), `npx playwright test` (**G3 approval required**), `node scripts/m5/secret-scan.mjs <runId>` |
+| IntelliJ (M-3) | IntelliJ IDEA CE 2024.3 and the Claude Code plugin are installed. **Connection not confirmed yet.** |

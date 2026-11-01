@@ -1,0 +1,180 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f4e240]:
+  - row [ref=f4e242]:
+    - cell "" [ref=f4e243]:
+      - generic [ref=f4e246] [cursor=pointer]:
+        - checkbox "" [ref=f4e247]
+        - generic [ref=f4e248]: 
+    - cell "809dsuajaofds987fhhusdfuserr87d7" [ref=f4e250]
+    - cell "Admin" [ref=f4e252]
+    - cell "Sara Tencrady" [ref=f4e254]
+    - cell "Enabled" [ref=f4e256]
+    - cell [ref=f4e258]:
+      - generic [ref=f4e259]:
+        - button "" [ref=f4e260] [cursor=pointer]
+        - button "" [ref=f4e262] [cursor=pointer]
+  - row [ref=f4e265]:
+    - cell "" [ref=f4e266]:
+      - generic [ref=f4e270]:
+        - checkbox "" [ref=f4e271]
+        - generic [ref=f4e272]: 
+    - cell "Admin" [ref=f4e274]
+    - cell "Admin" [ref=f4e276]
+    - cell "manda user" [ref=f4e278]
+    - cell "Enabled" [ref=f4e280]
+    - cell [ref=f4e282]:
+      - generic [ref=f4e283]:
+        - button "" [ref=f4e284] [cursor=pointer]
+        - button "" [ref=f4e286] [cursor=pointer]
+  - row [ref=f4e289]:
+    - cell "" [ref=f4e290]:
+      - generic [ref=f4e293] [cursor=pointer]:
+        - checkbox "" [ref=f4e294]
+        - generic [ref=f4e295]: 
+    - cell "asdasd" [ref=f4e297]
+    - cell "ESS" [ref=f4e299]
+    - cell "asd asd" [ref=f4e301]
+    - cell "Enabled" [ref=f4e303]
+    - cell [ref=f4e305]:
+      - generic [ref=f4e306]:
+        - button "" [ref=f4e307] [cursor=pointer]
+        - button "" [ref=f4e309] [cursor=pointer]
+  - row [ref=f4e312]:
+    - cell "" [ref=f4e313]:
+      - generic [ref=f4e316] [cursor=pointer]:
+        - checkbox "" [ref=f4e317]
+        - generic [ref=f4e318]: 
+    - cell "auto_LeaveE2E_c42d" [ref=f4e320]
+    - cell "ESS" [ref=f4e322]
+    - cell "HRM_E2E_c42d TestEmp" [ref=f4e324]
+    - cell "Enabled" [ref=f4e326]
+    - cell [ref=f4e328]:
+      - generic [ref=f4e329]:
+        - button "" [ref=f4e330] [cursor=pointer]
+        - button "" [ref=f4e332] [cursor=pointer]
+  - row [ref=f4e335]:
+    - cell "" [ref=f4e336]:
+      - generic [ref=f4e339] [cursor=pointer]:
+        - checkbox "" [ref=f4e340]
+        - generic [ref=f4e341]: 
+    - cell "FMLName" [ref=f4e343]
+    - cell "ESS" [ref=f4e345]
+    - cell "Qwerty LName" [ref=f4e347]
+    - cell "Enabled" [ref=f4e349]
+    - cell [ref=f4e351]:
+      - generic [ref=f4e352]:
+        - button "" [ref=f4e353] [cursor=pointer]
+        - button "" [ref=f4e355] [cursor=pointer]
+  - row [ref=f4e358]:
+    - cell "" [ref=f4e359]:
+      - generic [ref=f4e362] [cursor=pointer]:
+        - checkbox "" [ref=f4e363]
+        - generic [ref=f4e364]: 
+    - cell "FMLName1" [ref=f4e366]
+    - cell "ESS" [ref=f4e368]
+    - cell "FName LName" [ref=f4e370]
+    - cell "Enabled" [ref=f4e372]
+    - cell [ref=f4e374]:
+      - generic [ref=f4e375]:
+        - button "" [ref=f4e376] [cursor=pointer]
+        - button "" [ref=f4e378] [cursor=pointer]
+  - row [ref=f4e381]:
+    - cell "" [ref=f4e382]:
+      - generic [ref=f4e385] [cursor=pointer]:
+        - checkbox "" [ref=f4e386]
+        - generic [ref=f4e387]: 
+    - cell "gepajogeagjoagjeea" [ref=f4e389]
+    - cell "ESS" [ref=f4e391]
+    - cell "Joao Silva" [ref=f4e393]
+    - cell "Enabled" [ref=f4e395]
+    - cell [ref=f4e397]:
+      - generic [ref=f4e398]:
+        - button "" [ref=f4e399] [cursor=pointer]
+        - button "" [ref=f4e401] [cursor=pointer]
+  - row [ref=f4e404]:
+    - cell "" [ref=f4e405]:
+      - generic [ref=f4e408] [cursor=pointer]:
+        - checkbox "" [ref=f4e409]
+        - generic [ref=f4e410]: 
+    - cell "gjaieoiegjoiegjaiogajiigoiageoji" [ref=f4e412]
+    - cell "ESS" [ref=f4e414]
+    - cell "Joao Silva" [ref=f4e416]
+    - cell "Enabled" [ref=f4e418]
+    - cell [ref=f4e420]:
+      - generic [ref=f4e421]:
+        - button "" [ref=f4e422] [cursor=pointer]
+        - button "" [ref=f4e424] [cursor=pointer]
+  - row [ref=f4e427]:
+    - cell "" [ref=f4e428]:
+      - generic [ref=f4e431] [cursor=pointer]:
+        - checkbox "" [ref=f4e432]
+        - generic [ref=f4e433]: 
+    - cell "Jobinsam@6742" [ref=f4e435]
+    - cell "ESS" [ref=f4e437]
+    - cell "Jobin Sam" [ref=f4e439]
+    - cell "Enabled" [ref=f4e441]
+    - cell [ref=f4e443]:
+      - generic [ref=f4e444]:
+        - button "" [ref=f4e445] [cursor=pointer]
+        - button "" [ref=f4e447] [cursor=pointer]
+  - row [ref=f4e450]:
+    - cell "" [ref=f4e451]:
+      - generic [ref=f4e454] [cursor=pointer]:
+        - checkbox "" [ref=f4e455]
+        - generic [ref=f4e456]: 
+    - cell "safaasd" [ref=f4e458]
+    - cell "ESS" [ref=f4e460]
+    - cell "Timothy Amiano" [ref=f4e462]
+    - cell "Enabled" [ref=f4e464]
+    - cell [ref=f4e466]:
+      - generic [ref=f4e467]:
+        - button "" [ref=f4e468] [cursor=pointer]
+        - button "" [ref=f4e470] [cursor=pointer]
+  - row [ref=f4e473]:
+    - cell "" [ref=f4e474]:
+      - generic [ref=f4e477] [cursor=pointer]:
+        - checkbox "" [ref=f4e478]
+        - generic [ref=f4e479]: 
+    - cell "sesegomez" [ref=f4e481]
+    - cell "ESS" [ref=f4e483]
+    - cell "Sebastian Gomez" [ref=f4e485]
+    - cell "Enabled" [ref=f4e487]
+    - cell [ref=f4e489]:
+      - generic [ref=f4e490]:
+        - button "" [ref=f4e491] [cursor=pointer]
+        - button "" [ref=f4e493] [cursor=pointer]
+  - row [ref=f4e496]:
+    - cell "" [ref=f4e497]:
+      - generic [ref=f4e500] [cursor=pointer]:
+        - checkbox "" [ref=f4e501]
+        - generic [ref=f4e502]: 
+    - cell "TAmiano" [ref=f4e504]
+    - cell "ESS" [ref=f4e506]
+    - cell "Timothy Amiano" [ref=f4e508]
+    - cell "Enabled" [ref=f4e510]
+    - cell [ref=f4e512]:
+      - generic [ref=f4e513]:
+        - button "" [ref=f4e514] [cursor=pointer]
+        - button "" [ref=f4e516] [cursor=pointer]
+  - row [ref=f4e519]:
+    - cell "" [ref=f4e520]:
+      - generic [ref=f4e523] [cursor=pointer]:
+        - checkbox "" [ref=f4e524]
+        - generic [ref=f4e525]: 
+    - cell "username19282739test" [ref=f4e527]
+    - cell "Admin" [ref=f4e529]
+    - cell "Sara Tencrady" [ref=f4e531]
+    - cell "Enabled" [ref=f4e533]
+    - cell [ref=f4e535]:
+      - generic [ref=f4e536]:
+        - button "" [ref=f4e537] [cursor=pointer]
+        - button "" [ref=f4e539] [cursor=pointer]
+```

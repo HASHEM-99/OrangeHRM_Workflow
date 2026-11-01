@@ -1,0 +1,201 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewPayGrades
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f6e3]:
+  - generic:
+    - complementary [ref=f6e4]:
+      - navigation "Sidepanel" [ref=f6e5]:
+        - generic [ref=f6e6]:
+          - link [ref=f6e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f6e9]
+          - text: 
+        - generic [ref=f6e10]:
+          - generic [ref=f6e11]:
+            - generic [ref=f6e12]:
+              - textbox "Search" [ref=f6e15]
+              - button "" [ref=f6e16] [cursor=pointer]
+            - separator [ref=f6e18]
+          - list [ref=f6e19]:
+            - listitem [ref=f6e20]:
+              - link "Admin" [ref=f6e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f6e25]:
+              - link "PIM" [ref=f6e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f6e41]:
+              - link "Leave" [ref=f6e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f6e46]:
+              - link "Time" [ref=f6e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f6e54]:
+              - link "Recruitment" [ref=f6e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f6e62]:
+              - link "My Info" [ref=f6e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f6e70]:
+              - link "Performance" [ref=f6e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f6e80]:
+              - link "Dashboard" [ref=f6e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f6e85]:
+              - link "Directory" [ref=f6e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f6e90]:
+              - link "Maintenance" [ref=f6e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f6e96]:
+              - link "Claim" [ref=f6e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f6e105]:
+              - link "Buzz" [ref=f6e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f6e110]:
+      - generic [ref=f6e111]:
+        - generic [ref=f6e112]:
+          - text: 
+          - generic [ref=f6e113]:
+            - heading "Admin" [level=6] [ref=f6e114]
+            - heading "/ Job" [level=6] [ref=f6e115]
+        - link [ref=f6e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f6e118] [cursor=pointer]
+        - list [ref=f6e124]:
+          - listitem [ref=f6e125]:
+            - generic [ref=f6e126] [cursor=pointer]:
+              - img "profile picture" [ref=f6e127]
+              - paragraph [ref=f6e128]: manda Don
+              - generic [ref=f6e129]: 
+      - navigation "Topbar Menu" [ref=f6e131]:
+        - list [ref=f6e132]:
+          - listitem [ref=f6e133] [cursor=pointer]:
+            - generic [ref=f6e134]:
+              - text: User Management
+              - generic [ref=f6e135]: 
+          - listitem [ref=f6e136] [cursor=pointer]:
+            - generic [ref=f6e137]:
+              - text: Job
+              - generic [ref=f6e138]: 
+          - listitem [ref=f6e139] [cursor=pointer]:
+            - generic [ref=f6e140]:
+              - text: Organization
+              - generic [ref=f6e141]: 
+          - listitem [ref=f6e142] [cursor=pointer]:
+            - generic [ref=f6e143]:
+              - text: Qualifications
+              - generic [ref=f6e144]: 
+          - listitem [ref=f6e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f6e146]:
+              - /url: "#"
+          - listitem [ref=f6e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f6e148]:
+              - /url: "#"
+          - listitem [ref=f6e149] [cursor=pointer]:
+            - generic [ref=f6e150]:
+              - text: Configuration
+              - generic [ref=f6e151]: 
+          - button "" [ref=f6e153] [cursor=pointer]
+  - generic [ref=f6e155]:
+    - generic [ref=f6e158]:
+      - generic [ref=f6e159]:
+        - heading "Pay Grades" [level=6] [ref=f6e160]
+        - button " Add" [ref=f6e162] [cursor=pointer]:
+          - generic [ref=f6e163]: 
+          - text: Add
+      - generic [ref=f6e164]:
+        - separator [ref=f6e165]
+        - generic [ref=f6e166]: (6) Records Found
+      - table [ref=f6e169]:
+        - rowgroup [ref=f6e170]:
+          - row [ref=f6e171]:
+            - columnheader "" [ref=f6e172]:
+              - generic [ref=f6e174] [cursor=pointer]:
+                - checkbox "" [ref=f6e175]
+                - generic [ref=f6e176]: 
+            - columnheader "Name" [ref=f6e178]
+            - columnheader "Currency" [ref=f6e179]
+            - columnheader "Actions" [ref=f6e180]
+        - rowgroup [ref=f6e181]:
+          - row [ref=f6e183]:
+            - cell "" [ref=f6e184]:
+              - generic [ref=f6e187] [cursor=pointer]:
+                - checkbox "" [ref=f6e188]
+                - generic [ref=f6e189]: 
+            - cell "Grade 1" [ref=f6e191]
+            - cell "United States Dollar" [ref=f6e193]
+            - cell [ref=f6e195]:
+              - generic [ref=f6e196]:
+                - button "" [ref=f6e197] [cursor=pointer]
+                - button "" [ref=f6e199] [cursor=pointer]
+          - row [ref=f6e202]:
+            - cell "" [ref=f6e203]:
+              - generic [ref=f6e206] [cursor=pointer]:
+                - checkbox "" [ref=f6e207]
+                - generic [ref=f6e208]: 
+            - cell "Grade 2" [ref=f6e210]
+            - cell "United States Dollar" [ref=f6e212]
+            - cell [ref=f6e214]:
+              - generic [ref=f6e215]:
+                - button "" [ref=f6e216] [cursor=pointer]
+                - button "" [ref=f6e218] [cursor=pointer]
+          - row [ref=f6e221]:
+            - cell "" [ref=f6e222]:
+              - generic [ref=f6e225] [cursor=pointer]:
+                - checkbox "" [ref=f6e226]
+                - generic [ref=f6e227]: 
+            - cell "Grade 3" [ref=f6e229]
+            - cell "United States Dollar" [ref=f6e231]
+            - cell [ref=f6e233]:
+              - generic [ref=f6e234]:
+                - button "" [ref=f6e235] [cursor=pointer]
+                - button "" [ref=f6e237] [cursor=pointer]
+          - row [ref=f6e240]:
+            - cell "" [ref=f6e241]:
+              - generic [ref=f6e244] [cursor=pointer]:
+                - checkbox "" [ref=f6e245]
+                - generic [ref=f6e246]: 
+            - cell "Grade 4" [ref=f6e248]
+            - cell "United States Dollar" [ref=f6e250]
+            - cell [ref=f6e252]:
+              - generic [ref=f6e253]:
+                - button "" [ref=f6e254] [cursor=pointer]
+                - button "" [ref=f6e256] [cursor=pointer]
+          - row [ref=f6e259]:
+            - cell "" [ref=f6e260]:
+              - generic [ref=f6e263] [cursor=pointer]:
+                - checkbox "" [ref=f6e264]
+                - generic [ref=f6e265]: 
+            - cell "Grade 5" [ref=f6e267]
+            - cell "United States Dollar" [ref=f6e269]
+            - cell [ref=f6e271]:
+              - generic [ref=f6e272]:
+                - button "" [ref=f6e273] [cursor=pointer]
+                - button "" [ref=f6e275] [cursor=pointer]
+          - row [ref=f6e278]:
+            - cell "" [ref=f6e279]:
+              - generic [ref=f6e282] [cursor=pointer]:
+                - checkbox "" [ref=f6e283]
+                - generic [ref=f6e284]: 
+            - cell "QA swarmm4 grade" [ref=f6e286]
+            - cell [ref=f6e288]
+            - cell [ref=f6e289]:
+              - generic [ref=f6e290]:
+                - button "" [ref=f6e291] [cursor=pointer]
+                - button "" [ref=f6e293] [cursor=pointer]
+    - generic [ref=f6e296]:
+      - paragraph [ref=f6e297]: OrangeHRM OS 5.9
+      - paragraph [ref=f6e298]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f6e299] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

@@ -1,0 +1,35 @@
+{
+ "slug": "20261030-120639_Admin-M4-Data-Cases",
+ "original_log": "reports/m4/20261030-120639_Admin-M4-Data-Cases.jsonl (not modified)",
+ "test_case_lines_identical": true,
+ "screenshots_redacted": [],
+ "run_status": "COMPLETE",
+ "files": {
+  "20261030-120639_Admin-M4-Data-Cases.md": {
+   "replacements": {
+    " (see NDC_Integration/Artifacts/Logs/)": 1,
+    "Proposed SPEC.md updates": 1,
+    "No SPEC.md updates proposed this round (Round 11's pending proposals are unchanged).": 1,
+    "&mdash; pnr ": 17
+   },
+   "remaining_original_project_terms": []
+  },
+  "20261030-120639_Admin-M4-Data-Cases.html": {
+   "replacements": {
+    "NDC Integration - QA Execution Report": 1,
+    "Proposed SPEC.md updates": 1,
+    "No SPEC.md updates proposed this run.": 1,
+    "Raw supplier payloads are redacted per SPEC.md &sect;7.14.": 4,
+    "<span class=\"k\">Status</span><span class=\"v\">COMPLETE</span>": 1
+   },
+   "remaining_original_project_terms": []
+  },
+  "20261030-120639_Admin-M4-Data-Cases_TimeBreakdown.html": {
+   "replacements": {
+    "NDC Integration - Execution Time Breakdown": 1,
+    "proposed SPEC.md updates": 1
+   },
+   "remaining_original_project_terms": []
+  }
+ }
+}

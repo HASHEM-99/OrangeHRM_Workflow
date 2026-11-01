@@ -1,0 +1,180 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f172e3]:
+  - generic:
+    - complementary [ref=f172e4]:
+      - navigation "Sidepanel" [ref=f172e5]:
+        - generic [ref=f172e6]:
+          - link [ref=f172e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f172e9]
+          - text: 
+        - generic [ref=f172e10]:
+          - generic [ref=f172e11]:
+            - generic [ref=f172e12]:
+              - textbox "Search" [ref=f172e15]
+              - button "" [ref=f172e16] [cursor=pointer]
+            - separator [ref=f172e18]
+          - list [ref=f172e19]:
+            - listitem [ref=f172e20]:
+              - link "PIM" [ref=f172e21] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f172e36]:
+              - link "Leave" [ref=f172e37] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f172e41]:
+              - link "Time" [ref=f172e42] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f172e49]:
+              - link "My Info" [ref=f172e50] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f172e57]:
+              - link "Performance" [ref=f172e58] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f172e67]:
+              - link "Dashboard" [ref=f172e68] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f172e72]:
+              - link "Directory" [ref=f172e73] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f172e77]:
+              - link "Claim" [ref=f172e78] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f172e86]:
+              - link "Buzz" [ref=f172e87] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f172e91]:
+      - generic [ref=f172e92]:
+        - generic [ref=f172e93]:
+          - text: 
+          - heading "Dashboard" [level=6] [ref=f172e95]
+        - list [ref=f172e97]:
+          - listitem [ref=f172e98]:
+            - generic [ref=f172e99] [cursor=pointer]:
+              - img "profile picture" [ref=f172e100]
+              - paragraph [ref=f172e101]: QA_AI_1030a Employee
+              - generic [ref=f172e102]: 
+      - navigation "Topbar Menu" [ref=f172e104]:
+        - list [ref=f172e105]:
+          - button "" [ref=f172e107] [cursor=pointer]
+  - generic [ref=f172e109]:
+    - generic [ref=f172e111]:
+      - generic [ref=f172e113]:
+        - generic [ref=f172e115]:
+          - generic [ref=f172e116]: 
+          - paragraph [ref=f172e117]: Time at Work
+        - separator [ref=f172e118]
+        - generic [ref=f172e166]:
+          - generic [ref=f172e167]:
+            - img "profile picture" [ref=f172e169]
+            - generic [ref=f172e170]:
+              - paragraph [ref=f172e171]: Not Punched In
+              - paragraph
+          - generic [ref=f172e172]:
+            - generic [ref=f172e173]: 0h 0m Today
+            - button "" [ref=f172e174] [cursor=pointer]
+          - separator [ref=f172e176]
+          - generic [ref=f172e177]:
+            - generic [ref=f172e178]:
+              - paragraph [ref=f172e179]: This Week
+              - paragraph [ref=f172e180]: Oct 26 - Nov 01
+            - generic [ref=f172e181]:
+              - generic [ref=f172e182]: 
+              - paragraph [ref=f172e183]: 0h 0m
+      - generic [ref=f172e122]:
+        - generic [ref=f172e124]:
+          - generic [ref=f172e125]: 
+          - paragraph [ref=f172e126]: My Actions
+        - separator [ref=f172e127]
+        - generic [ref=f172e129]:
+          - img "No Content" [ref=f172e130]
+          - paragraph [ref=f172e131]: No Pending Actions to Perform
+      - generic [ref=f172e133]:
+        - generic [ref=f172e135]:
+          - generic [ref=f172e136]: 
+          - paragraph [ref=f172e137]: Quick Launch
+        - separator [ref=f172e138]
+        - generic [ref=f172e187]:
+          - generic [ref=f172e188]:
+            - button "Assign Leave" [ref=f172e189] [cursor=pointer]
+            - generic "Assign Leave" [ref=f172e192]:
+              - paragraph [ref=f172e193]: Assign Leave
+          - generic [ref=f172e194]:
+            - button "Leave List" [ref=f172e195] [cursor=pointer]
+            - generic "Leave List" [ref=f172e202]:
+              - paragraph [ref=f172e203]: Leave List
+          - generic [ref=f172e204]:
+            - button "Timesheets" [ref=f172e205] [cursor=pointer]
+            - generic "Timesheets" [ref=f172e211]:
+              - paragraph [ref=f172e212]: Timesheets
+          - generic [ref=f172e213]:
+            - button "Apply Leave" [ref=f172e214] [cursor=pointer]
+            - generic "Apply Leave" [ref=f172e217]:
+              - paragraph [ref=f172e218]: Apply Leave
+          - generic [ref=f172e219]:
+            - button "My Leave" [ref=f172e220] [cursor=pointer]
+            - generic "My Leave" [ref=f172e225]:
+              - paragraph [ref=f172e226]: My Leave
+          - generic [ref=f172e227]:
+            - button "My Timesheet" [ref=f172e228] [cursor=pointer]
+            - generic "My Timesheet" [ref=f172e231]:
+              - paragraph [ref=f172e232]: My Timesheet
+      - generic [ref=f172e142]:
+        - generic [ref=f172e144]:
+          - generic [ref=f172e145]: 
+          - paragraph [ref=f172e146]: Buzz Latest Posts
+        - separator [ref=f172e147]
+        - generic [ref=f172e234]:
+          - generic [ref=f172e235]:
+            - generic [ref=f172e236] [cursor=pointer]:
+              - img "profile picture" [ref=f172e238]
+              - generic [ref=f172e239]:
+                - paragraph [ref=f172e240]: manda akhil user
+                - paragraph [ref=f172e241]: 2020-10-08 05:38 AM
+            - separator [ref=f172e242]
+            - paragraph [ref=f172e243]: "Hi All; Linda has been blessed with a baby boy! Linda: With love, we welcome your dear new baby to this world. Congratulations!"
+          - generic [ref=f172e244]:
+            - generic [ref=f172e245] [cursor=pointer]:
+              - img "profile picture" [ref=f172e247]
+              - generic [ref=f172e248]:
+                - paragraph [ref=f172e249]: Sania Shaheen
+                - paragraph [ref=f172e250]: 2020-10-08 05:38 AM
+            - separator [ref=f172e251]
+            - paragraph [ref=f172e252]: "World Championship: What makes the perfect snooker player? Mark Selby: Robertson has one of the best techniques in the game. It is very, very straight and he fully commits to every single shot he plays. John Higgins: Every shot is repetitive. He always keeps the same technique and cues through the ball bang straight. Barry Hawkins: Robertson is textbook with his grip and has a ramrod solid cue action, delivering it in a straight line. Honourable mentions: Shaun Murphy, Ding Junhui, Jack Lisowski."
+          - generic [ref=f172e253]:
+            - generic [ref=f172e254] [cursor=pointer]:
+              - img "profile picture" [ref=f172e256]
+              - generic [ref=f172e257]:
+                - paragraph [ref=f172e258]: Rebecca Harmony
+                - paragraph [ref=f172e259]: 2020-10-08 05:34 AM
+            - separator [ref=f172e260]
+            - paragraph [ref=f172e261]: Throwback Thursdays!!
+          - generic [ref=f172e263]:
+            - generic [ref=f172e264] [cursor=pointer]:
+              - img "profile picture" [ref=f172e266]
+              - generic [ref=f172e267]:
+                - paragraph [ref=f172e268]: Russel Hamilton
+                - paragraph [ref=f172e269]: 2020-10-08 05:33 AM
+            - separator [ref=f172e270]
+            - paragraph [ref=f172e271]: Live SIMPLY Dream BIG Be GREATFULL Give LOVE Laugh LOT.......
+      - generic [ref=f172e151]:
+        - paragraph [ref=f172e157]: Employees on Leave Today
+        - separator [ref=f172e158]
+        - generic [ref=f172e273]:
+          - img "No Content" [ref=f172e274]
+          - paragraph [ref=f172e275]: No Employees are on Leave Today
+    - generic [ref=f172e161]:
+      - paragraph [ref=f172e162]: OrangeHRM OS 5.9
+      - paragraph [ref=f172e163]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f172e164] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

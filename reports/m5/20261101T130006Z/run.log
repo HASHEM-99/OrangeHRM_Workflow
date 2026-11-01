@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 [setup] › tests\setup\auth.setup.ts:8:6 › authenticate as Admin (7.2s)
+  ok 2 [readonly] › tests\specs\readonly\system-users.spec.ts:7:5 › TC-ADM-001 System Users page shows its filters, columns and record count (5.1s)
+  ok 3 [readonly] › tests\specs\readonly\system-users.spec.ts:42:5 › TC-ADM-002 Searching by an exact username returns only that user (10.8s)
+  ok 4 [data-setup] › tests\setup\data.setup.ts:8:6 › pre-run sweep and run prefix (4.7s)
+  ok 5 [data] › tests\specs\data\10-job-title.spec.ts:33:5 › TC-ADM-143 New, renamed and deleted job title is reflected in the other modules (44.0s)
+  ok 6 [data-teardown] › tests\setup\data.teardown.ts:8:9 › cleanup by id and final sweep (4.1s)
+
+  6 passed (1.4m)

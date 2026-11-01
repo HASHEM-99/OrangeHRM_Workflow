@@ -1,0 +1,119 @@
+Test Case ID,Title,Preconditions,Steps / Endpoint Chain,Expected Result
+"TC-AUTH-001","Admin logs in with valid credentials","No active session. Login page reachable.","1. Open https://opensource-demo.orangehrmlive.com/web/index.php/auth/login.
+2. Wait until the ""Login"" heading and the Username and Password fields are shown.
+3. Enter the Admin username and password.
+4. Click ""Login"".","The Dashboard opens at /web/index.php/dashboard/index, and the logged-in user's name is shown in the header."
+"TC-AUTH-002","Admin logs out from the user menu","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Click the user name in the top-right corner.
+2. Click ""Logout"".","The login page is shown with the ""Login"" heading."
+"TC-AUTH-004","Disabled user cannot log in, and can again after being re-enabled","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our ESS user <RUN>_ess (R-21) exists, Enabled, linked to our employee R-20 (TC-ADM-012). A second browser context is available.","1. As Admin, open Admin > User Management > Users and edit <RUN>_ess.
+2. Set Status to ""Disabled"" and click ""Save"".
+3. In the second browser context, log in as <RUN>_ess.
+4. Note the message shown.
+5. As Admin, edit <RUN>_ess again, set Status to ""Enabled"" and click ""Save"".
+6. In the second context, log in as <RUN>_ess again.","Step 3: login is refused, the login page stays open and shows ""Account disabled"" (exact text Needs confirmation).
+Step 6: login succeeds and the Dashboard opens."
+"TC-NAV-001","Admin entry in the side panel opens System Users","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. On the Dashboard, read the side panel entries.
+2. Click ""Admin"".","The side panel lists Admin, PIM, Leave, Time, Recruitment, My Info, Performance, Dashboard, Directory, Maintenance, Claim, Buzz, in that order.
+""Admin"" opens /web/index.php/admin/viewSystemUsers with the heading ""System Users""."
+"TC-NAV-002","Admin top menu lists every Admin page","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. On Admin > User Management > Users.","1. Open each top-menu dropdown in turn and read its items: User Management, Job, Organization, Qualifications, Configuration.
+2. Read the single items Nationalities and Corporate Branding.","User Management: Users.
+Job: Job Titles, Pay Grades, Employment Status, Job Categories, Work Shifts.
+Organization: General Information, Locations, Structure.
+Qualifications: Skills, Education, Licenses, Languages, Memberships.
+Nationalities and Corporate Branding are direct items.
+Configuration: Email Configuration, Email Subscriptions, Localization, Language Packages, Modules, Social Media Authentication, Register OAuth Client, LDAP Configuration."
+"TC-NAV-003","Every Admin page opens and loads its data","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Open each Admin page from the top menu.
+2. Wait for its heading (e.g. ""Job Titles"", ""Organization Structure"", ""Module Configuration"").
+3. Check the API calls the page made (browser network log).","Each page shows its own heading and content, with no error message.
+Every /api/v2/admin/* call made by the page returns 200."
+"TC-ADM-001","System Users page shows its filters, columns and record count","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Open Admin > User Management > Users.
+2. Wait for the ""System Users"" heading.
+3. Read the filter area, the buttons, the column headers and the record label.
+4. Compare the record count with meta.total in the page's GET /api/v2/admin/users response.","Filters: Username, User Role, Employee Name (""Type for hints...""), Status. Buttons: Reset, Search, Add.
+Columns: Username, User Role, Employee Name, Status, Actions. Every row has the delete (trash) and edit (pencil) icons. Every row shows a selection checkbox except the logged-in user's own row, which is not selectable.
+The label reads ""(n) Records Found"", where n equals meta.total."
+"TC-ADM-002","Searching by an exact username returns only that user","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. On the System Users page.","1. Type ""Admin"" in the Username filter.
+2. Click ""Search"".","""(1) Record Found"" is shown, with one row: Username ""Admin"", User Role ""Admin""."
+"TC-ADM-009","Add User form shows the six required fields","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. On the System Users page.","1. Click ""Add"".
+2. Read the heading, the fields and the buttons.
+3. Click ""Cancel"".","URL /web/index.php/admin/saveSystemUser, heading ""Add User"".
+Fields: User Role*, Employee Name*, Status*, Username*, Password*, Confirm Password*.
+Buttons: Cancel, Save. Cancel returns to System Users."
+"TC-ADM-010","Username shorter than 5 characters is rejected","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Add User form open.","1. Type ""abcd"" in Username and move focus away.
+2. Replace it with ""qaaib"".
+3. Click ""Cancel"".","""abcd"": ""Should be at least 5 characters"" under Username.
+""qaaib"": no message."
+"TC-ADM-011","Username longer than 40 characters is rejected","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Add User form open.","1. Type the 40-character username and move focus away.
+2. Add one more character (41).
+3. Click ""Cancel"".","40 characters: no message.
+41 characters: ""Should not exceed 40 characters""."
+"TC-ADM-012","Admin creates an ESS user for our own employee","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 (First name QA_AI_<MMDD><letter>, Last name Employee) exists in PIM (plan 3.1).","1. On System Users, click ""Add"".
+2. Select User Role ""ESS"".
+3. Type R-20's first name in Employee Name and pick the suggestion.
+4. Select Status ""Enabled"".
+5. Enter the username, password and confirmation.
+6. Click ""Save"".
+7. Search for <RUN>_ess.","A success message appears (text Needs confirmation) and the System Users list opens.
+The search returns one row: <RUN>_ess, ESS, R-20's name, Enabled."
+"TC-ADM-013","Existing username is flagged whatever its letter case","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Add User form open.","1. Type ""Admin"" in Username and wait for the check.
+2. Replace it with ""admin"" and wait for the check.
+3. Click ""Cancel"".","Both values show ""Already exists"" under Username."
+"TC-ADM-014","API rejects a username that differs only in letter case","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 (<RUN>_ess) exists. The request body sent by the UI in TC-ADM-012 is available.","1. POST /api/v2/admin/users with the captured body, username changed to <RUN>_ESS.
+2. GET /api/v2/admin/users?username=<RUN>_ESS.","The POST is rejected (status and message Needs confirmation; not 200). No second user exists."
+"TC-ADM-015","Password shorter than 7 characters is rejected by the form","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Add User form open.","1. Type ""Abcde1"" in Password.
+2. Replace it with ""Abcdef1"".
+3. Click ""Cancel"".","6 characters: ""Should have at least 7 characters"".
+7 characters: no length message."
+"TC-ADM-016","Password without a number is rejected by the form","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Add User form open.","1. Type ""abcdefgh"" in Password.
+2. Click ""Cancel"".","""Your password must contain minimum 1 number"" under Password."
+"TC-ADM-017","Password containing a space is rejected by the form","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Add User form open.","1. Type ""Abc def1!x"" in Password.
+2. Click ""Cancel"".","""Your password should not contain spaces"" under Password."
+"TC-ADM-021","API rejects passwords that break the policy","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 exists. The request body from TC-ADM-012 is available.","1. POST /api/v2/admin/users with the captured body, changing the username and the password to the first value.
+2. Repeat for the other three passwords.
+3. GET /api/v2/admin/users and search for <RUN>_pw.","All four requests are rejected (status and message Needs confirmation; not 200). No <RUN>_pw user exists."
+"TC-ADM-023","Saving an empty Add User form flags every required field","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Add User form open, nothing entered.","1. Click ""Save"" without entering anything.
+2. Read the messages under each field.
+3. Open System Users and confirm the user count is unchanged.","The form stays open. ""Required"" appears under User Role, Employee Name, Status, Username, Password and Confirm Password. No user is created."
+"TC-ADM-025","Admin deletes our ESS user","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. R-21 exists (after TC-AUTH-004, TC-ADM-030–034 and plan D6).","1. On System Users, click the trash icon on the <RUN>_ess row.
+2. Read the confirmation dialog and confirm.
+3. Search for <RUN>_ess.
+4. GET /api/v2/admin/users?username=<RUN>_ess.
+5. In a second context, try to log in as <RUN>_ess.","A confirmation dialog is shown (text Needs confirmation).
+After confirming, the search shows ""No Records Found"" and the API returns meta.total 0.
+Login as <RUN>_ess is refused."
+"TC-ADM-030","ESS user has no Admin entry in the side panel","R-21 exists as ESS, Enabled, employee not terminated. Logged in as R-21.","1. After login, read the side panel entries.","""Admin"" is not in the side panel."
+"TC-ADM-031","ESS user is denied Admin pages opened by URL","Logged in as R-21 (ESS).","1. Open each URL directly in the address bar.
+2. Wait for the page to settle.","None of the Admin pages shows its content (no System Users list, no Job Titles list, no Localization form). How the denial is shown Needs confirmation."
+"TC-ADM-032","ESS session is denied the Admin users and job titles APIs","Logged in as R-21 (ESS).","1. Send each GET from the ESS session.","Neither request returns 200 with data. Status and message Need confirmation."
+"TC-ADM-034","ESS session cannot create a job title through the API","Logged in as R-21 (ESS). The job title create body captured as Admin in TC-ADM-041 is available.","1. POST /api/v2/admin/job-titles from the ESS session with the captured body and title <RUN>_EssWrite.
+2. As Admin, search the Job Titles list for <RUN>_EssWrite.","The POST is denied (status Needs confirmation; not 200). No job title <RUN>_EssWrite exists."
+"TC-ADM-041","Admin creates, renames and deletes a job title","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. Click ""Add"" on Job Titles, enter the title and description, click ""Save"".
+2. Edit the new title, rename it to <RUN>_JobTitle_Ed and save.
+3. Delete it from the list and confirm.
+4. GET /api/v2/admin/job-titles/{id} with the id captured at creation.","After save: <RUN>_JobTitle is listed with its description.
+After rename: only <RUN>_JobTitle_Ed is listed.
+After delete: it is no longer listed. The GET result Needs confirmation for a soft-deleted title."
+"TC-ADM-044","Existing job title is flagged as already existing","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Add Job Title form open.","1. Type an existing job title exactly as listed.
+2. Click ""Cancel"".","""Already exists"" under Job Title."
+"TC-ADM-140","Job title options in PIM, Recruitment, Performance and Directory match Admin's list","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. GET /api/v2/admin/job-titles and note all titles.
+2. Open the Job Title dropdown in: PIM Employee List filter; an existing employee's Job tab (do not save); Recruitment Add Vacancy (do not save); Performance Add KPI (do not save); Directory filter.
+3. Compare each option list with the API list.","Every dropdown offers exactly the Admin job titles."
+"TC-ADM-141","Employment status, job category, sub unit and location options match Admin","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. GET the Admin employment statuses, job categories, subunits (flatten the tree) and locations.
+2. Read the matching dropdowns in the PIM Employee List filters and an existing employee's Job tab (do not save), the Directory Location filter, and the Leave List Sub Unit filter.
+3. Compare each with the Admin list.","Each dropdown offers exactly the Admin values. The PIM list Sub Unit filter includes the root; the Job tab and Leave filter exclude it."
+"TC-ADM-142","Pay grade, skill, membership and nationality options in PIM match Admin","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080.","1. GET the Admin pay grades, skills, memberships and nationalities.
+2. On an existing employee, open (do not save): Salary > Add > Pay Grade; Qualifications > Skills > Add; Memberships > Add; Personal Details > Nationality.
+3. Compare each with the Admin list.","Pay grades, memberships and nationalities match exactly. Skills match Admin skills minus the ones the employee already has."
+"TC-ADM-143","New, renamed and deleted job title is reflected in the other modules","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Runs inside TC-ADM-041.","1. After creating R-01, open the five dropdowns listed in TC-ADM-140 and look for it.
+2. After renaming it, look for the new name.
+3. After deleting it, look again.","After create: offered in all five. After rename: offered under the new name only. After delete: no longer offered."
+"TC-ADM-144","New, renamed and deleted employment status, job category, location and sub unit are reflected in PIM, Directory and Leave","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Runs inside TC-ADM-060, 063, 073 and 081.","1. After each create, rename and delete, open the dropdowns listed in TC-ADM-141 for that entity.","Each record is offered after create, offered under its new name after rename, and gone after delete."
+"TC-ADM-148","Deleting our employee in PIM removes their system user from Admin","Logged in as Admin (credentials shown on the demo login page). Chrome, 1920×1080. Our employee R-20 with user R-22 linked, both created in the current run (ids captured at creation). Final cleanup step. R-20 may or may not be terminated (plan 4.3 is excluded until Q-022).","1. Ownership gate (read-only): GET /api/v2/pim/employees/{R-20}. Confirm the empNumber equals the id captured at creation and the first name is this run's QA_AI_<MMDD><letter>.
+2. GET /api/v2/admin/users?empNumber={R-20}. Confirm the only user is <RUN>_ess2 and its id equals the one captured at creation.
+3. Dependency gate (read-only): GET /api/v2/pim/employees/{R-20}/supervisors and /subordinates. Confirm both are empty (R-23 from D5b already deleted).
+4. If any gate check fails or can't be established: stop, record the case as Not Executed (skipped), and ask the reviewer. Don't delete.
+5. Note R-22 in Admin > Users.
+6. In PIM, delete R-20 and confirm.
+7. Search for <RUN>_ess2 in Admin > Users.
+8. GET /api/v2/admin/users?username=<RUN>_ess2.","Steps 1–3: R-20 and R-22 are confirmed as this run's own records, with no other user or link depending on them.
+After the delete: R-20 is gone from PIM, the search shows ""No Records Found"", and the API total is 0."

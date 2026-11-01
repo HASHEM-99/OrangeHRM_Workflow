@@ -1,0 +1,18 @@
+# EXP-030/EXP-031 (TC-ADM-001, TC-ADM-002), run 20261101T123748Z: network timeline from the local traces (URL, method, status, duration only).
+# status -1 / -1ms = the response never completed before the test ended (20 s waitForResponse timeout at SystemUsersPage.ts:17).
+
+## TC-ADM-001
+12:41:36.340 GET 200 662ms /index.php/admin/viewSystemUsers
+12:41:36.862 GET 200 3440ms /dist/css/chunk-vendors.css
+12:41:36.862 GET 200 4421ms /dist/css/app.css
+12:41:36.862 GET -1 -1ms /dist/js/chunk-vendors.js
+12:41:36.862 GET -1 -1ms /dist/js/app.js
+5 requests
+
+## TC-ADM-002
+12:41:58.417 GET 200 457ms /index.php/admin/viewSystemUsers
+12:41:58.816 GET 200 3378ms /dist/css/chunk-vendors.css
+12:41:58.816 GET 200 3438ms /dist/css/app.css
+12:41:58.816 GET 200 17528ms /dist/js/chunk-vendors.js
+12:41:58.816 GET -1 -1ms /dist/js/app.js
+5 requests

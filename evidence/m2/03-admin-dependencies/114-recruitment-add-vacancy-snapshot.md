@@ -1,0 +1,136 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/recruitment/addJobVacancy
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f10e3]:
+  - generic:
+    - complementary [ref=f10e4]:
+      - navigation "Sidepanel" [ref=f10e5]:
+        - generic [ref=f10e6]:
+          - link [ref=f10e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f10e9]
+          - text: 
+        - generic [ref=f10e10]:
+          - generic [ref=f10e11]:
+            - generic [ref=f10e12]:
+              - textbox "Search" [ref=f10e15]
+              - button "" [ref=f10e16] [cursor=pointer]
+            - separator [ref=f10e18]
+          - list [ref=f10e19]:
+            - listitem [ref=f10e20]:
+              - link "Admin" [ref=f10e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f10e25]:
+              - link "PIM" [ref=f10e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f10e41]:
+              - link "Leave" [ref=f10e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f10e46]:
+              - link "Time" [ref=f10e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f10e54]:
+              - link "Recruitment" [ref=f10e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f10e62]:
+              - link "My Info" [ref=f10e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f10e70]:
+              - link "Performance" [ref=f10e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f10e80]:
+              - link "Dashboard" [ref=f10e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f10e85]:
+              - link "Directory" [ref=f10e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f10e90]:
+              - link "Maintenance" [ref=f10e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f10e96]:
+              - link "Claim" [ref=f10e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f10e105]:
+              - link "Buzz" [ref=f10e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f10e110]:
+      - generic [ref=f10e111]:
+        - generic [ref=f10e112]:
+          - text: 
+          - heading "Recruitment" [level=6] [ref=f10e114]
+        - link [ref=f10e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f10e117] [cursor=pointer]
+        - list [ref=f10e123]:
+          - listitem [ref=f10e124]:
+            - generic [ref=f10e125] [cursor=pointer]:
+              - img "profile picture" [ref=f10e126]
+              - paragraph [ref=f10e127]: Muhammad Rehman
+              - generic [ref=f10e128]: 
+      - navigation "Topbar Menu" [ref=f10e130]:
+        - list [ref=f10e131]:
+          - listitem [ref=f10e132] [cursor=pointer]:
+            - link "Candidates" [ref=f10e133]:
+              - /url: "#"
+          - listitem [ref=f10e134] [cursor=pointer]:
+            - link "Vacancies" [ref=f10e135]:
+              - /url: "#"
+          - button "" [ref=f10e137] [cursor=pointer]
+  - generic [ref=f10e139]:
+    - generic [ref=f10e142]:
+      - heading "Add Vacancy" [level=6] [ref=f10e143]
+      - separator [ref=f10e144]
+      - generic [ref=f10e145]:
+        - generic [ref=f10e146]:
+          - generic [ref=f10e148]:
+            - generic [ref=f10e149]: Vacancy Name*
+            - textbox [ref=f10e152]
+          - generic [ref=f10e154]:
+            - generic [ref=f10e155]: Job Title*
+            - generic [ref=f10e159] [cursor=pointer]:
+              - generic [ref=f10e160]: "-- Select --"
+              - generic [ref=f10e161]: 
+        - generic [ref=f10e165]:
+          - generic [ref=f10e166]: Description
+          - textbox "Type description here" [ref=f10e169]
+        - generic [ref=f10e170]:
+          - generic [ref=f10e172]:
+            - generic [ref=f10e173]: Hiring Manager*
+            - textbox "Type for hints..." [ref=f10e178]
+          - generic [ref=f10e182]:
+            - generic [ref=f10e183]: Number of Positions
+            - textbox [ref=f10e186]
+        - generic [ref=f10e188]:
+          - paragraph [ref=f10e189]: Active
+          - checkbox [checked] [ref=f10e192]
+        - generic [ref=f10e195]:
+          - paragraph [ref=f10e196]: Publish in RSS Feed and Web Page
+          - checkbox [checked] [ref=f10e199]
+        - generic [ref=f10e203]:
+          - generic [ref=f10e204]:
+            - paragraph [ref=f10e205]: "RSS Feed URL :"
+            - link "https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.rss" [ref=f10e206] [cursor=pointer]:
+              - /url: https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.rss
+          - generic [ref=f10e207]:
+            - paragraph [ref=f10e208]: "Web Page URL :"
+            - link "https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.html" [ref=f10e209] [cursor=pointer]:
+              - /url: https://opensource-demo.orangehrmlive.com/web/index.php/recruitmentApply/jobs.html
+        - separator [ref=f10e210]
+        - generic [ref=f10e211]:
+          - paragraph [ref=f10e212]: "* Required"
+          - button "Cancel" [ref=f10e213] [cursor=pointer]
+          - button "Save" [ref=f10e214] [cursor=pointer]
+    - generic [ref=f10e215]:
+      - paragraph [ref=f10e216]: OrangeHRM OS 5.9
+      - paragraph [ref=f10e217]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f10e218] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

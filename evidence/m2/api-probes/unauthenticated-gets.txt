@@ -1,0 +1,28 @@
+# Unauthenticated GET probes, 2026-10-29T12:40:12Z
+# curl -s -H 'Accept: application/json' <url> (no cookie, no auth header)
+GET /api/v2/admin/users -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/job-titles -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/pay-grades -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/employment-statuses -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/job-categories -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/work-shifts -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/organization -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/locations -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/subunits -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/skills -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/educations -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/licenses -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/languages -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/memberships -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/nationalities -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/email-configuration -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/email-subscriptions -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/localization -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/i18n/languages -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/modules -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/theme -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/oauth-clients -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/auth/openid-providers -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/admin/validation/user-name?userName=test -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/core/about -> HTTP401 {"error":{"status":401,"message":"Session expired"}}
+GET /api/v2/core/public/version -> HTTP200 {"data":{"version":"2.8.0"},"meta":[],"rels":[]}

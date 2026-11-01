@@ -1,0 +1,275 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSkills
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f48e181]:
+  - row [ref=f48e183]:
+    - cell "" [ref=f48e184]:
+      - generic [ref=f48e187] [cursor=pointer]:
+        - checkbox "" [ref=f48e188]
+        - generic [ref=f48e189]: 
+    - cell "Content Creation" [ref=f48e191]
+    - cell "Marketing Skill" [ref=f48e193]
+    - cell [ref=f48e195]:
+      - generic [ref=f48e196]:
+        - button "" [ref=f48e197] [cursor=pointer]
+        - button "" [ref=f48e199] [cursor=pointer]
+  - row [ref=f48e202]:
+    - cell "" [ref=f48e203]:
+      - generic [ref=f48e206] [cursor=pointer]:
+        - checkbox "" [ref=f48e207]
+        - generic [ref=f48e208]: 
+    - cell "Copywriting" [ref=f48e210]
+    - cell "Marketing Skill" [ref=f48e212]
+    - cell [ref=f48e214]:
+      - generic [ref=f48e215]:
+        - button "" [ref=f48e216] [cursor=pointer]
+        - button "" [ref=f48e218] [cursor=pointer]
+  - row [ref=f48e221]:
+    - cell "" [ref=f48e222]:
+      - generic [ref=f48e225] [cursor=pointer]:
+        - checkbox "" [ref=f48e226]
+        - generic [ref=f48e227]: 
+    - cell "G Suite" [ref=f48e229]
+    - cell "Productivity Tools" [ref=f48e231]
+    - cell [ref=f48e233]:
+      - generic [ref=f48e234]:
+        - button "" [ref=f48e235] [cursor=pointer]
+        - button "" [ref=f48e237] [cursor=pointer]
+  - row [ref=f48e240]:
+    - cell "" [ref=f48e241]:
+      - generic [ref=f48e244] [cursor=pointer]:
+        - checkbox "" [ref=f48e245]
+        - generic [ref=f48e246]: 
+    - cell "Google Analytics" [ref=f48e248]
+    - cell "Marketing Skill" [ref=f48e250]
+    - cell [ref=f48e252]:
+      - generic [ref=f48e253]:
+        - button "" [ref=f48e254] [cursor=pointer]
+        - button "" [ref=f48e256] [cursor=pointer]
+  - row [ref=f48e259]:
+    - cell "" [ref=f48e260]:
+      - generic [ref=f48e263] [cursor=pointer]:
+        - checkbox "" [ref=f48e264]
+        - generic [ref=f48e265]: 
+    - cell "Java" [ref=f48e267]
+    - cell "Programming Language" [ref=f48e269]
+    - cell [ref=f48e271]:
+      - generic [ref=f48e272]:
+        - button "" [ref=f48e273] [cursor=pointer]
+        - button "" [ref=f48e275] [cursor=pointer]
+  - row [ref=f48e278]:
+    - cell "" [ref=f48e279]:
+      - generic [ref=f48e282] [cursor=pointer]:
+        - checkbox "" [ref=f48e283]
+        - generic [ref=f48e284]: 
+    - cell "JavaScript" [ref=f48e286]
+    - cell "Programming Language" [ref=f48e288]
+    - cell [ref=f48e290]:
+      - generic [ref=f48e291]:
+        - button "" [ref=f48e292] [cursor=pointer]
+        - button "" [ref=f48e294] [cursor=pointer]
+  - row [ref=f48e297]:
+    - cell "" [ref=f48e298]:
+      - generic [ref=f48e301] [cursor=pointer]:
+        - checkbox "" [ref=f48e302]
+        - generic [ref=f48e303]: 
+    - cell "JIRA" [ref=f48e305]
+    - cell "Project Management Tools" [ref=f48e307]
+    - cell [ref=f48e309]:
+      - generic [ref=f48e310]:
+        - button "" [ref=f48e311] [cursor=pointer]
+        - button "" [ref=f48e313] [cursor=pointer]
+  - row [ref=f48e316]:
+    - cell "" [ref=f48e317]:
+      - generic [ref=f48e320] [cursor=pointer]:
+        - checkbox "" [ref=f48e321]
+        - generic [ref=f48e322]: 
+    - cell "Office Suite" [ref=f48e324]
+    - cell "Productivity Tools" [ref=f48e326]
+    - cell [ref=f48e328]:
+      - generic [ref=f48e329]:
+        - button "" [ref=f48e330] [cursor=pointer]
+        - button "" [ref=f48e332] [cursor=pointer]
+  - row [ref=f48e335]:
+    - cell "" [ref=f48e336]:
+      - generic [ref=f48e339] [cursor=pointer]:
+        - checkbox "" [ref=f48e340]
+        - generic [ref=f48e341]: 
+    - cell "Perl" [ref=f48e343]
+    - cell "Programming Language" [ref=f48e345]
+    - cell [ref=f48e347]:
+      - generic [ref=f48e348]:
+        - button "" [ref=f48e349] [cursor=pointer]
+        - button "" [ref=f48e351] [cursor=pointer]
+  - row [ref=f48e354]:
+    - cell "" [ref=f48e355]:
+      - generic [ref=f48e358] [cursor=pointer]:
+        - checkbox "" [ref=f48e359]
+        - generic [ref=f48e360]: 
+    - cell "Photoshop" [ref=f48e362]
+    - cell "Graphic Design" [ref=f48e364]
+    - cell [ref=f48e366]:
+      - generic [ref=f48e367]:
+        - button "" [ref=f48e368] [cursor=pointer]
+        - button "" [ref=f48e370] [cursor=pointer]
+  - row [ref=f48e373]:
+    - cell "" [ref=f48e374]:
+      - generic [ref=f48e377] [cursor=pointer]:
+        - checkbox "" [ref=f48e378]
+        - generic [ref=f48e379]: 
+    - cell "PHP" [ref=f48e381]
+    - cell "Programming Language" [ref=f48e383]
+    - cell [ref=f48e385]:
+      - generic [ref=f48e386]:
+        - button "" [ref=f48e387] [cursor=pointer]
+        - button "" [ref=f48e389] [cursor=pointer]
+  - row [ref=f48e392]:
+    - cell "" [ref=f48e393]:
+      - generic [ref=f48e396] [cursor=pointer]:
+        - checkbox "" [ref=f48e397]
+        - generic [ref=f48e398]: 
+    - cell "Python" [ref=f48e400]
+    - cell "Programming Language" [ref=f48e402]
+    - cell [ref=f48e404]:
+      - generic [ref=f48e405]:
+        - button "" [ref=f48e406] [cursor=pointer]
+        - button "" [ref=f48e408] [cursor=pointer]
+  - row [ref=f48e411]:
+    - cell "" [ref=f48e412]:
+      - generic [ref=f48e415] [cursor=pointer]:
+        - checkbox "" [ref=f48e416]
+        - generic [ref=f48e417]: 
+    - cell "QA_AI_1030a_Skill_Ed" [ref=f48e419]
+    - cell "QA_AI test record" [ref=f48e421]
+    - cell [ref=f48e423]:
+      - generic [ref=f48e424]:
+        - button "" [ref=f48e425] [cursor=pointer]
+        - button "" [ref=f48e427] [cursor=pointer]
+  - row [ref=f48e430]:
+    - cell "" [ref=f48e431]:
+      - generic [ref=f48e434] [cursor=pointer]:
+        - checkbox "" [ref=f48e435]
+        - generic [ref=f48e436]: 
+    - cell "React Native" [ref=f48e438]
+    - cell "Programming Language" [ref=f48e440]
+    - cell [ref=f48e442]:
+      - generic [ref=f48e443]:
+        - button "" [ref=f48e444] [cursor=pointer]
+        - button "" [ref=f48e446] [cursor=pointer]
+  - row [ref=f48e449]:
+    - cell "" [ref=f48e450]:
+      - generic [ref=f48e453] [cursor=pointer]:
+        - checkbox "" [ref=f48e454]
+        - generic [ref=f48e455]: 
+    - cell "Ruby" [ref=f48e457]
+    - cell "Programming Language" [ref=f48e459]
+    - cell [ref=f48e461]:
+      - generic [ref=f48e462]:
+        - button "" [ref=f48e463] [cursor=pointer]
+        - button "" [ref=f48e465] [cursor=pointer]
+  - row [ref=f48e468]:
+    - cell "" [ref=f48e469]:
+      - generic [ref=f48e472] [cursor=pointer]:
+        - checkbox "" [ref=f48e473]
+        - generic [ref=f48e474]: 
+    - cell "Search Engine Optimization (SEO)" [ref=f48e476]
+    - cell "Marketing Skill" [ref=f48e478]
+    - cell [ref=f48e480]:
+      - generic [ref=f48e481]:
+        - button "" [ref=f48e482] [cursor=pointer]
+        - button "" [ref=f48e484] [cursor=pointer]
+  - row [ref=f48e487]:
+    - cell "" [ref=f48e488]:
+      - generic [ref=f48e491] [cursor=pointer]:
+        - checkbox "" [ref=f48e492]
+        - generic [ref=f48e493]: 
+    - cell "Seleniumwebdriver" [ref=f48e495]
+    - cell [ref=f48e497]
+    - cell [ref=f48e498]:
+      - generic [ref=f48e499]:
+        - button "" [ref=f48e500] [cursor=pointer]
+        - button "" [ref=f48e502] [cursor=pointer]
+  - row [ref=f48e505]:
+    - cell "" [ref=f48e506]:
+      - generic [ref=f48e509] [cursor=pointer]:
+        - checkbox "" [ref=f48e510]
+        - generic [ref=f48e511]: 
+    - cell "Skill-1793362420246" [ref=f48e513]
+    - cell [ref=f48e515]
+    - cell [ref=f48e516]:
+      - generic [ref=f48e517]:
+        - button "" [ref=f48e518] [cursor=pointer]
+        - button "" [ref=f48e520] [cursor=pointer]
+  - row [ref=f48e523]:
+    - cell "" [ref=f48e524]:
+      - generic [ref=f48e527] [cursor=pointer]:
+        - checkbox "" [ref=f48e528]
+        - generic [ref=f48e529]: 
+    - cell "Skill-1793362461668" [ref=f48e531]
+    - cell [ref=f48e533]
+    - cell [ref=f48e534]:
+      - generic [ref=f48e535]:
+        - button "" [ref=f48e536] [cursor=pointer]
+        - button "" [ref=f48e538] [cursor=pointer]
+  - row [ref=f48e541]:
+    - cell "" [ref=f48e542]:
+      - generic [ref=f48e545] [cursor=pointer]:
+        - checkbox "" [ref=f48e546]
+        - generic [ref=f48e547]: 
+    - cell "SQL" [ref=f48e549]
+    - cell "Programming Language" [ref=f48e551]
+    - cell [ref=f48e553]:
+      - generic [ref=f48e554]:
+        - button "" [ref=f48e555] [cursor=pointer]
+        - button "" [ref=f48e557] [cursor=pointer]
+  - row [ref=f48e560]:
+    - cell "" [ref=f48e561]:
+      - generic [ref=f48e564] [cursor=pointer]:
+        - checkbox "" [ref=f48e565]
+        - generic [ref=f48e566]: 
+    - cell "Swift" [ref=f48e568]
+    - cell "Programming Language" [ref=f48e570]
+    - cell [ref=f48e572]:
+      - generic [ref=f48e573]:
+        - button "" [ref=f48e574] [cursor=pointer]
+        - button "" [ref=f48e576] [cursor=pointer]
+  - row [ref=f48e579]:
+    - cell "" [ref=f48e580]:
+      - generic [ref=f48e583] [cursor=pointer]:
+        - checkbox "" [ref=f48e584]
+        - generic [ref=f48e585]: 
+    - cell "Trello" [ref=f48e587]
+    - cell "Project Management Tools" [ref=f48e589]
+    - cell [ref=f48e591]:
+      - generic [ref=f48e592]:
+        - button "" [ref=f48e593] [cursor=pointer]
+        - button "" [ref=f48e595] [cursor=pointer]
+  - row [ref=f48e598]:
+    - cell "" [ref=f48e599]:
+      - generic [ref=f48e602] [cursor=pointer]:
+        - checkbox "" [ref=f48e603]
+        - generic [ref=f48e604]: 
+    - cell "UI/UX Design" [ref=f48e606]
+    - cell "Graphic Design" [ref=f48e608]
+    - cell [ref=f48e610]:
+      - generic [ref=f48e611]:
+        - button "" [ref=f48e612] [cursor=pointer]
+        - button "" [ref=f48e614] [cursor=pointer]
+  - row [ref=f48e617]:
+    - cell "" [ref=f48e618]:
+      - generic [ref=f48e621] [cursor=pointer]:
+        - checkbox "" [ref=f48e622]
+        - generic [ref=f48e623]: 
+    - cell "Wireframing" [ref=f48e625]
+    - cell "Graphic Design" [ref=f48e627]
+    - cell [ref=f48e629]:
+      - generic [ref=f48e630]:
+        - button "" [ref=f48e631] [cursor=pointer]
+        - button "" [ref=f48e633] [cursor=pointer]
+```

@@ -1,0 +1,129 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/performance/saveKpi
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f11e3]:
+  - generic:
+    - complementary [ref=f11e4]:
+      - navigation "Sidepanel" [ref=f11e5]:
+        - generic [ref=f11e6]:
+          - link [ref=f11e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f11e9]
+          - text: 
+        - generic [ref=f11e10]:
+          - generic [ref=f11e11]:
+            - generic [ref=f11e12]:
+              - textbox "Search" [ref=f11e15]
+              - button "" [ref=f11e16] [cursor=pointer]
+            - separator [ref=f11e18]
+          - list [ref=f11e19]:
+            - listitem [ref=f11e20]:
+              - link "Admin" [ref=f11e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f11e25]:
+              - link "PIM" [ref=f11e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f11e41]:
+              - link "Leave" [ref=f11e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f11e46]:
+              - link "Time" [ref=f11e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f11e54]:
+              - link "Recruitment" [ref=f11e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f11e62]:
+              - link "My Info" [ref=f11e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f11e70]:
+              - link "Performance" [ref=f11e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f11e80]:
+              - link "Dashboard" [ref=f11e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f11e85]:
+              - link "Directory" [ref=f11e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f11e90]:
+              - link "Maintenance" [ref=f11e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f11e96]:
+              - link "Claim" [ref=f11e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f11e105]:
+              - link "Buzz" [ref=f11e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f11e110]:
+      - generic [ref=f11e111]:
+        - generic [ref=f11e112]:
+          - text: 
+          - heading "Performance" [level=6] [ref=f11e114]
+        - link [ref=f11e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f11e117] [cursor=pointer]
+        - list [ref=f11e123]:
+          - listitem [ref=f11e124]:
+            - generic [ref=f11e125] [cursor=pointer]:
+              - img "profile picture" [ref=f11e126]
+              - paragraph [ref=f11e127]: Muhammad Rehman
+              - generic [ref=f11e128]: 
+      - navigation "Topbar Menu" [ref=f11e130]:
+        - list [ref=f11e131]:
+          - listitem [ref=f11e132] [cursor=pointer]:
+            - generic [ref=f11e133]:
+              - text: Configure
+              - generic [ref=f11e134]: 
+          - listitem [ref=f11e135] [cursor=pointer]:
+            - generic [ref=f11e136]:
+              - text: Manage Reviews
+              - generic [ref=f11e137]: 
+          - listitem [ref=f11e138] [cursor=pointer]:
+            - link "My Trackers" [ref=f11e139]:
+              - /url: "#"
+          - listitem [ref=f11e140] [cursor=pointer]:
+            - link "Employee Trackers" [ref=f11e141]:
+              - /url: "#"
+          - button "" [ref=f11e143] [cursor=pointer]
+  - generic [ref=f11e145]:
+    - generic [ref=f11e148]:
+      - paragraph [ref=f11e149]: Add Key Performance Indicator
+      - separator [ref=f11e150]
+      - generic [ref=f11e151]:
+        - generic [ref=f11e153]:
+          - generic [ref=f11e155]:
+            - generic [ref=f11e156]: Key Performance Indicator*
+            - textbox [ref=f11e159]
+          - generic [ref=f11e161]:
+            - generic [ref=f11e162]: Job Title*
+            - generic [ref=f11e166] [cursor=pointer]:
+              - generic [ref=f11e167]: "-- Select --"
+              - generic [ref=f11e168]: 
+        - generic [ref=f11e171]:
+          - generic [ref=f11e173]:
+            - generic [ref=f11e174]: Minimum Rating*
+            - textbox [ref=f11e177]: "0"
+          - generic [ref=f11e179]:
+            - generic [ref=f11e180]: Maximum Rating*
+            - textbox [ref=f11e183]: "100"
+          - generic [ref=f11e185]:
+            - paragraph [ref=f11e186]: Make Default Scale
+            - checkbox [ref=f11e189]
+        - separator [ref=f11e191]
+        - generic [ref=f11e192]:
+          - paragraph [ref=f11e193]: "* Required"
+          - button "Cancel" [ref=f11e194] [cursor=pointer]
+          - button "Save" [ref=f11e195] [cursor=pointer]
+    - generic [ref=f11e196]:
+      - paragraph [ref=f11e197]: OrangeHRM OS 5.9
+      - paragraph [ref=f11e198]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f11e199] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

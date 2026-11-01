@@ -1,0 +1,101 @@
+# browser_snapshot
+
+args: {"target":".oxd-table-body"}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- rowgroup [ref=f49e180]:
+  - row [ref=f49e182]:
+    - cell "" [ref=f49e183]:
+      - generic [ref=f49e186] [cursor=pointer]:
+        - checkbox "" [ref=f49e187]
+        - generic [ref=f49e188]: 
+    - cell "Craft Workers" [ref=f49e190]
+    - cell [ref=f49e192]:
+      - generic [ref=f49e193]:
+        - button "" [ref=f49e194] [cursor=pointer]
+        - button "" [ref=f49e196] [cursor=pointer]
+  - row [ref=f49e199]:
+    - cell "" [ref=f49e200]:
+      - generic [ref=f49e203] [cursor=pointer]:
+        - checkbox "" [ref=f49e204]
+        - generic [ref=f49e205]: 
+    - cell "Laborers and Helpers" [ref=f49e207]
+    - cell [ref=f49e209]:
+      - generic [ref=f49e210]:
+        - button "" [ref=f49e211] [cursor=pointer]
+        - button "" [ref=f49e213] [cursor=pointer]
+  - row [ref=f49e216]:
+    - cell "" [ref=f49e217]:
+      - generic [ref=f49e220] [cursor=pointer]:
+        - checkbox "" [ref=f49e221]
+        - generic [ref=f49e222]: 
+    - cell "Office and Clerical Workers" [ref=f49e224]
+    - cell [ref=f49e226]:
+      - generic [ref=f49e227]:
+        - button "" [ref=f49e228] [cursor=pointer]
+        - button "" [ref=f49e230] [cursor=pointer]
+  - row [ref=f49e233]:
+    - cell "" [ref=f49e234]:
+      - generic [ref=f49e237] [cursor=pointer]:
+        - checkbox "" [ref=f49e238]
+        - generic [ref=f49e239]: 
+    - cell "Officials and Managers" [ref=f49e241]
+    - cell [ref=f49e243]:
+      - generic [ref=f49e244]:
+        - button "" [ref=f49e245] [cursor=pointer]
+        - button "" [ref=f49e247] [cursor=pointer]
+  - row [ref=f49e250]:
+    - cell "" [ref=f49e251]:
+      - generic [ref=f49e254] [cursor=pointer]:
+        - checkbox "" [ref=f49e255]
+        - generic [ref=f49e256]: 
+    - cell "Operatives" [ref=f49e258]
+    - cell [ref=f49e260]:
+      - generic [ref=f49e261]:
+        - button "" [ref=f49e262] [cursor=pointer]
+        - button "" [ref=f49e264] [cursor=pointer]
+  - row [ref=f49e267]:
+    - cell "" [ref=f49e268]:
+      - generic [ref=f49e271] [cursor=pointer]:
+        - checkbox "" [ref=f49e272]
+        - generic [ref=f49e273]: 
+    - cell "Professionals" [ref=f49e275]
+    - cell [ref=f49e277]:
+      - generic [ref=f49e278]:
+        - button "" [ref=f49e279] [cursor=pointer]
+        - button "" [ref=f49e281] [cursor=pointer]
+  - row [ref=f49e284]:
+    - cell "" [ref=f49e285]:
+      - generic [ref=f49e288] [cursor=pointer]:
+        - checkbox "" [ref=f49e289]
+        - generic [ref=f49e290]: 
+    - cell "Sales Workers" [ref=f49e292]
+    - cell [ref=f49e294]:
+      - generic [ref=f49e295]:
+        - button "" [ref=f49e296] [cursor=pointer]
+        - button "" [ref=f49e298] [cursor=pointer]
+  - row [ref=f49e301]:
+    - cell "" [ref=f49e302]:
+      - generic [ref=f49e305] [cursor=pointer]:
+        - checkbox "" [ref=f49e306]
+        - generic [ref=f49e307]: 
+    - cell "Service Workers" [ref=f49e309]
+    - cell [ref=f49e311]:
+      - generic [ref=f49e312]:
+        - button "" [ref=f49e313] [cursor=pointer]
+        - button "" [ref=f49e315] [cursor=pointer]
+  - row [ref=f49e318]:
+    - cell "" [ref=f49e319]:
+      - generic [ref=f49e322] [cursor=pointer]:
+        - checkbox "" [ref=f49e323]
+        - generic [ref=f49e324]: 
+    - cell "Technicians" [ref=f49e326]
+    - cell [ref=f49e328]:
+      - generic [ref=f49e329]:
+        - button "" [ref=f49e330] [cursor=pointer]
+        - button "" [ref=f49e332] [cursor=pointer]
+```

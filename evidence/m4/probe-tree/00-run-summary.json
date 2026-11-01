@@ -1,0 +1,93 @@
+{
+  "plan": "C:/Users/<user>/AppData/Local/Temp/claude/c--Hashem-1--Software-Testing-Orange-HRM/1bd554af-7b33-4110-91a2-f4e354176f51/scratchpad/probe-tree.json",
+  "outDir": "evidence/m4/probe-tree",
+  "startedAt": "2026-10-29T23:08:23.094Z",
+  "durationMs": 108311,
+  "failure": null,
+  "steps": [
+    {
+      "step": 1,
+      "tool": "browser_navigate",
+      "name": "login-navigate",
+      "error": false,
+      "file": "01-login-navigate.md"
+    },
+    {
+      "step": 2,
+      "tool": "browser_wait_for",
+      "name": "login-wait",
+      "error": false,
+      "file": "02-login-wait.md"
+    },
+    {
+      "step": 3,
+      "tool": "browser_snapshot",
+      "name": "login-snapshot",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 4,
+      "tool": "browser_type",
+      "name": "login-username",
+      "error": false,
+      "file": "04-login-username.md"
+    },
+    {
+      "step": 5,
+      "tool": "browser_type",
+      "name": "login-password",
+      "error": false,
+      "file": "05-login-password.md"
+    },
+    {
+      "step": 6,
+      "tool": "browser_click",
+      "name": "login-submit",
+      "error": false,
+      "file": "06-login-submit.md"
+    },
+    {
+      "step": 7,
+      "tool": "browser_wait_for",
+      "name": "login-wait-dashboard",
+      "error": false,
+      "file": "07-login-wait-dashboard.md"
+    },
+    {
+      "step": 8,
+      "tool": "browser_navigate",
+      "name": "structure-navigate",
+      "error": false,
+      "file": "08-structure-navigate.md"
+    },
+    {
+      "step": 9,
+      "tool": "browser_wait_for",
+      "name": "structure-wait",
+      "error": false,
+      "file": "09-structure-wait.md"
+    },
+    {
+      "step": 10,
+      "tool": "browser_wait_for",
+      "name": "structure-settle",
+      "error": false,
+      "file": null
+    },
+    {
+      "step": 11,
+      "tool": "browser_snapshot",
+      "name": "structure-snapshot",
+      "error": false,
+      "file": "11-structure-snapshot.md"
+    },
+    {
+      "step": 12,
+      "tool": "browser_evaluate",
+      "name": "tree-dom",
+      "error": false,
+      "file": "12-tree-dom.md"
+    }
+  ]
+}

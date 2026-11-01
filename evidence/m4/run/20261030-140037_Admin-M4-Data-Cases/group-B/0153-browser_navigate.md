@@ -1,0 +1,13 @@
+# browser_navigate
+
+args: {"url":"https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory"}
+
+### Ran Playwright code
+```js
+await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory');
+```
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory
+- Page Title: OrangeHRM
+### Snapshot
+- [Snapshot](evidence\playwright-mcp\page-2026-10-30T14-06-36-271Z.yml)

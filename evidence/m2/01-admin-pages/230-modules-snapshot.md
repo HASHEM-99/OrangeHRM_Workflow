@@ -1,0 +1,155 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f35e3]:
+  - generic:
+    - complementary [ref=f35e4]:
+      - navigation "Sidepanel" [ref=f35e5]:
+        - generic [ref=f35e6]:
+          - link [ref=f35e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f35e9]
+          - text: 
+        - generic [ref=f35e10]:
+          - generic [ref=f35e11]:
+            - generic [ref=f35e12]:
+              - textbox "Search" [ref=f35e15]
+              - button "" [ref=f35e16] [cursor=pointer]
+            - separator [ref=f35e18]
+          - list [ref=f35e19]:
+            - listitem [ref=f35e20]:
+              - link "Admin" [ref=f35e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f35e25]:
+              - link "PIM" [ref=f35e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f35e41]:
+              - link "Leave" [ref=f35e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f35e46]:
+              - link "Time" [ref=f35e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f35e54]:
+              - link "Recruitment" [ref=f35e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f35e62]:
+              - link "My Info" [ref=f35e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f35e70]:
+              - link "Performance" [ref=f35e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f35e80]:
+              - link "Dashboard" [ref=f35e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f35e85]:
+              - link "Directory" [ref=f35e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f35e90]:
+              - link "Maintenance" [ref=f35e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f35e96]:
+              - link "Claim" [ref=f35e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f35e105]:
+              - link "Buzz" [ref=f35e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f35e110]:
+      - generic [ref=f35e111]:
+        - generic [ref=f35e112]:
+          - text: 
+          - generic [ref=f35e113]:
+            - heading "Admin" [level=6] [ref=f35e114]
+            - heading "/ Configuration" [level=6] [ref=f35e115]
+        - link [ref=f35e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f35e118] [cursor=pointer]
+        - list [ref=f35e124]:
+          - listitem [ref=f35e125]:
+            - generic [ref=f35e126] [cursor=pointer]:
+              - img "profile picture" [ref=f35e127]
+              - paragraph [ref=f35e128]: Muhammad Rehman
+              - generic [ref=f35e129]: 
+      - navigation "Topbar Menu" [ref=f35e131]:
+        - list [ref=f35e132]:
+          - listitem [ref=f35e133] [cursor=pointer]:
+            - generic [ref=f35e134]:
+              - text: User Management
+              - generic [ref=f35e135]: 
+          - listitem [ref=f35e136] [cursor=pointer]:
+            - generic [ref=f35e137]:
+              - text: Job
+              - generic [ref=f35e138]: 
+          - listitem [ref=f35e139] [cursor=pointer]:
+            - generic [ref=f35e140]:
+              - text: Organization
+              - generic [ref=f35e141]: 
+          - listitem [ref=f35e142] [cursor=pointer]:
+            - generic [ref=f35e143]:
+              - text: Qualifications
+              - generic [ref=f35e144]: 
+          - listitem [ref=f35e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f35e146]:
+              - /url: "#"
+          - listitem [ref=f35e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f35e148]:
+              - /url: "#"
+          - listitem [ref=f35e149] [cursor=pointer]:
+            - generic [ref=f35e150]:
+              - text: Configuration
+              - generic [ref=f35e151]: 
+          - button "" [ref=f35e153] [cursor=pointer]
+  - generic [ref=f35e155]:
+    - generic [ref=f35e158]:
+      - heading "Module Configuration" [level=6] [ref=f35e159]
+      - separator [ref=f35e160]
+      - generic [ref=f35e161]:
+        - generic [ref=f35e163]:
+          - generic [ref=f35e164]:
+            - paragraph [ref=f35e165]: Admin Module
+            - checkbox [checked] [disabled] [ref=f35e168]
+          - generic [ref=f35e170]:
+            - paragraph [ref=f35e171]: Pim Module
+            - checkbox [checked] [disabled] [ref=f35e174]
+          - generic [ref=f35e176]:
+            - paragraph [ref=f35e177]: Leave Module
+            - checkbox [checked] [ref=f35e180]
+          - generic [ref=f35e182]:
+            - paragraph [ref=f35e183]: Time Module
+            - checkbox [checked] [ref=f35e186]
+          - generic [ref=f35e188]:
+            - paragraph [ref=f35e189]: Recruitment Module
+            - checkbox [checked] [ref=f35e192]
+          - generic [ref=f35e194]:
+            - paragraph [ref=f35e195]: Performance Module
+            - checkbox [checked] [ref=f35e198]
+          - generic [ref=f35e200]:
+            - paragraph [ref=f35e201]: Directory Module
+            - checkbox [checked] [ref=f35e204]
+          - generic [ref=f35e206]:
+            - paragraph [ref=f35e207]: Maintenance Module
+            - checkbox [checked] [ref=f35e210]
+          - generic [ref=f35e212]:
+            - paragraph [ref=f35e213]: Mobile
+            - checkbox [checked] [ref=f35e216]
+          - generic [ref=f35e218]:
+            - paragraph [ref=f35e219]: Claim Module
+            - checkbox [checked] [ref=f35e222]
+          - generic [ref=f35e224]:
+            - paragraph [ref=f35e225]: Buzz
+            - checkbox [checked] [ref=f35e228]
+        - separator [ref=f35e230]
+        - button "Save" [ref=f35e232] [cursor=pointer]
+    - generic [ref=f35e233]:
+      - paragraph [ref=f35e234]: OrangeHRM OS 5.9
+      - paragraph [ref=f35e235]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f35e236] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

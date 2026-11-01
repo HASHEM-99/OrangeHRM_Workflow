@@ -1,0 +1,46 @@
+{
+ "at": "2026-11-01T13:23:46.015Z",
+ "visits": [
+  {
+   "i": 0,
+   "autoEmployeeId": "0481",
+   "fieldMessage": []
+  },
+  {
+   "i": 1,
+   "autoEmployeeId": "0481",
+   "fieldMessage": []
+  },
+  {
+   "i": 2,
+   "autoEmployeeId": "0481",
+   "fieldMessage": []
+  }
+ ],
+ "formRequests": [
+  {
+   "method": "GET",
+   "url": "/pim/employees",
+   "status": 200
+  },
+  {
+   "method": "GET",
+   "url": "/pim/employees",
+   "status": 200
+  }
+ ],
+ "lookup_currentAndPast": {
+  "status": 200,
+  "matches": []
+ },
+ "uniqueCheck": {
+  "status": 200,
+  "body": {
+   "data": {
+    "valid": true
+   },
+   "meta": [],
+   "rels": []
+  }
+ }
+}

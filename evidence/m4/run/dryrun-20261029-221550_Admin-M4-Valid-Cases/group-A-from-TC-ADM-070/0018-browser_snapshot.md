@@ -1,0 +1,174 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewOrganizationGeneralInformation
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f3e3]:
+  - generic:
+    - complementary [ref=f3e4]:
+      - navigation "Sidepanel" [ref=f3e5]:
+        - generic [ref=f3e6]:
+          - link [ref=f3e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f3e9]
+          - text: 
+        - generic [ref=f3e10]:
+          - generic [ref=f3e11]:
+            - generic [ref=f3e12]:
+              - textbox "Search" [ref=f3e15]
+              - button "" [ref=f3e16] [cursor=pointer]
+            - separator [ref=f3e18]
+          - list [ref=f3e19]:
+            - listitem [ref=f3e20]:
+              - link "Admin" [ref=f3e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f3e25]:
+              - link "PIM" [ref=f3e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f3e41]:
+              - link "Leave" [ref=f3e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f3e46]:
+              - link "Time" [ref=f3e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f3e54]:
+              - link "Recruitment" [ref=f3e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f3e62]:
+              - link "My Info" [ref=f3e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f3e70]:
+              - link "Performance" [ref=f3e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f3e80]:
+              - link "Dashboard" [ref=f3e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f3e85]:
+              - link "Directory" [ref=f3e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f3e90]:
+              - link "Maintenance" [ref=f3e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f3e96]:
+              - link "Claim" [ref=f3e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f3e105]:
+              - link "Buzz" [ref=f3e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f3e110]:
+      - generic [ref=f3e111]:
+        - generic [ref=f3e112]:
+          - text: 
+          - generic [ref=f3e113]:
+            - heading "Admin" [level=6] [ref=f3e114]
+            - heading "/ Organization" [level=6] [ref=f3e115]
+        - link [ref=f3e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f3e118] [cursor=pointer]
+        - list [ref=f3e124]:
+          - listitem [ref=f3e125]:
+            - generic [ref=f3e126] [cursor=pointer]:
+              - img "profile picture" [ref=f3e127]
+              - paragraph [ref=f3e128]: Akesa Vakamoce
+              - generic [ref=f3e129]: 
+      - navigation "Topbar Menu" [ref=f3e131]:
+        - list [ref=f3e132]:
+          - listitem [ref=f3e133] [cursor=pointer]:
+            - generic [ref=f3e134]:
+              - text: User Management
+              - generic [ref=f3e135]: 
+          - listitem [ref=f3e136] [cursor=pointer]:
+            - generic [ref=f3e137]:
+              - text: Job
+              - generic [ref=f3e138]: 
+          - listitem [ref=f3e139] [cursor=pointer]:
+            - generic [ref=f3e140]:
+              - text: Organization
+              - generic [ref=f3e141]: 
+          - listitem [ref=f3e142] [cursor=pointer]:
+            - generic [ref=f3e143]:
+              - text: Qualifications
+              - generic [ref=f3e144]: 
+          - listitem [ref=f3e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f3e146]:
+              - /url: "#"
+          - listitem [ref=f3e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f3e148]:
+              - /url: "#"
+          - listitem [ref=f3e149] [cursor=pointer]:
+            - generic [ref=f3e150]:
+              - text: Configuration
+              - generic [ref=f3e151]: 
+          - button "" [ref=f3e153] [cursor=pointer]
+  - generic [ref=f3e155]:
+    - generic [ref=f3e158]:
+      - generic [ref=f3e159]:
+        - heading "General Information" [level=6] [ref=f3e160]
+        - generic [ref=f3e162] [cursor=pointer]:
+          - text: Edit
+          - checkbox "Edit" [ref=f3e163]
+      - separator [ref=f3e165]
+      - generic [ref=f3e166]:
+        - generic [ref=f3e168]:
+          - generic [ref=f3e170]:
+            - generic [ref=f3e171]: Organization Name*
+            - textbox [disabled] [ref=f3e174]: OrangeHRM
+          - generic [ref=f3e176]:
+            - generic [ref=f3e177]: Number of Employees
+            - paragraph [ref=f3e180]: "145"
+        - generic [ref=f3e182]:
+          - generic [ref=f3e184]:
+            - generic [ref=f3e185]: Registration Number
+            - textbox [disabled] [ref=f3e188]: "1234"
+          - generic [ref=f3e190]:
+            - generic [ref=f3e191]: Tax ID
+            - textbox [disabled] [ref=f3e194]: "5678"
+        - separator [ref=f3e195]
+        - generic [ref=f3e197]:
+          - generic [ref=f3e199]:
+            - generic [ref=f3e200]: Phone
+            - textbox [disabled] [ref=f3e203]: "0123456789"
+          - generic [ref=f3e205]:
+            - generic [ref=f3e206]: Fax
+            - textbox [disabled] [ref=f3e209]: "9101"
+          - generic [ref=f3e211]:
+            - generic [ref=f3e212]: Email
+            - textbox [disabled] [ref=f3e215]: info@orangehrm.com
+        - separator [ref=f3e216]
+        - generic [ref=f3e218]:
+          - generic [ref=f3e220]:
+            - generic [ref=f3e221]: Address Street 1
+            - textbox [disabled] [ref=f3e224]: 538 Teal Plaza
+          - generic [ref=f3e226]:
+            - generic [ref=f3e227]: Address Street 2
+            - textbox [disabled] [ref=f3e230]: Mysore
+          - generic [ref=f3e232]:
+            - generic [ref=f3e233]: City
+            - textbox [disabled] [ref=f3e236]: Secaucus
+        - generic [ref=f3e238]:
+          - generic [ref=f3e240]:
+            - generic [ref=f3e241]: State/Province
+            - textbox [disabled] [ref=f3e244]: NJ
+          - generic [ref=f3e246]:
+            - generic [ref=f3e247]: Zip/Postal Code
+            - textbox [disabled] [ref=f3e250]: "51217"
+          - generic [ref=f3e252]:
+            - generic [ref=f3e253]: Country
+            - generic [ref=f3e255]: United States
+        - generic [ref=f3e261]:
+          - generic [ref=f3e262]: Notes
+          - textbox [disabled] [ref=f3e265]: HRM Software
+        - separator [ref=f3e266]
+        - paragraph [ref=f3e268]: "* Required"
+    - generic [ref=f3e269]:
+      - paragraph [ref=f3e270]: OrangeHRM OS 5.9
+      - paragraph [ref=f3e271]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f3e272] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

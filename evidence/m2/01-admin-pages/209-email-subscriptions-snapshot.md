@@ -1,0 +1,162 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewEmailNotification
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f32e3]:
+  - generic:
+    - complementary [ref=f32e4]:
+      - navigation "Sidepanel" [ref=f32e5]:
+        - generic [ref=f32e6]:
+          - link [ref=f32e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f32e9]
+          - text: 
+        - generic [ref=f32e10]:
+          - generic [ref=f32e11]:
+            - generic [ref=f32e12]:
+              - textbox "Search" [ref=f32e15]
+              - button "" [ref=f32e16] [cursor=pointer]
+            - separator [ref=f32e18]
+          - list [ref=f32e19]:
+            - listitem [ref=f32e20]:
+              - link "Admin" [ref=f32e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f32e25]:
+              - link "PIM" [ref=f32e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f32e41]:
+              - link "Leave" [ref=f32e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f32e46]:
+              - link "Time" [ref=f32e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f32e54]:
+              - link "Recruitment" [ref=f32e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f32e62]:
+              - link "My Info" [ref=f32e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f32e70]:
+              - link "Performance" [ref=f32e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f32e80]:
+              - link "Dashboard" [ref=f32e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f32e85]:
+              - link "Directory" [ref=f32e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f32e90]:
+              - link "Maintenance" [ref=f32e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f32e96]:
+              - link "Claim" [ref=f32e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f32e105]:
+              - link "Buzz" [ref=f32e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f32e110]:
+      - generic [ref=f32e111]:
+        - generic [ref=f32e112]:
+          - text: 
+          - generic [ref=f32e113]:
+            - heading "Admin" [level=6] [ref=f32e114]
+            - heading "/ Configuration" [level=6] [ref=f32e115]
+        - link [ref=f32e117]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f32e118] [cursor=pointer]
+        - list [ref=f32e124]:
+          - listitem [ref=f32e125]:
+            - generic [ref=f32e126] [cursor=pointer]:
+              - img "profile picture" [ref=f32e127]
+              - paragraph [ref=f32e128]: Zoë<b>x</b> Don
+              - generic [ref=f32e129]: 
+      - navigation "Topbar Menu" [ref=f32e131]:
+        - list [ref=f32e132]:
+          - listitem [ref=f32e133] [cursor=pointer]:
+            - generic [ref=f32e134]:
+              - text: User Management
+              - generic [ref=f32e135]: 
+          - listitem [ref=f32e136] [cursor=pointer]:
+            - generic [ref=f32e137]:
+              - text: Job
+              - generic [ref=f32e138]: 
+          - listitem [ref=f32e139] [cursor=pointer]:
+            - generic [ref=f32e140]:
+              - text: Organization
+              - generic [ref=f32e141]: 
+          - listitem [ref=f32e142] [cursor=pointer]:
+            - generic [ref=f32e143]:
+              - text: Qualifications
+              - generic [ref=f32e144]: 
+          - listitem [ref=f32e145] [cursor=pointer]:
+            - link "Nationalities" [ref=f32e146]:
+              - /url: "#"
+          - listitem [ref=f32e147] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f32e148]:
+              - /url: "#"
+          - listitem [ref=f32e149] [cursor=pointer]:
+            - generic [ref=f32e150]:
+              - text: Configuration
+              - generic [ref=f32e151]: 
+          - button "" [ref=f32e153] [cursor=pointer]
+  - generic [ref=f32e155]:
+    - generic [ref=f32e158]:
+      - heading "Email Subscriptions" [level=6] [ref=f32e160]
+      - generic [ref=f32e161]:
+        - separator [ref=f32e162]
+        - generic [ref=f32e163]: (5) Records Found
+      - table [ref=f32e166]:
+        - rowgroup [ref=f32e167]:
+          - row [ref=f32e168]:
+            - columnheader "Notification Type" [ref=f32e169]
+            - columnheader "Subscribers" [ref=f32e170]
+            - columnheader "Actions" [ref=f32e171]
+        - rowgroup [ref=f32e172]:
+          - row [ref=f32e174]:
+            - cell "Leave Applications" [ref=f32e175]
+            - cell [ref=f32e177]
+            - cell "" [ref=f32e178]:
+              - generic [ref=f32e179]:
+                - button "" [ref=f32e180] [cursor=pointer]
+                - checkbox [ref=f32e184]
+          - row [ref=f32e187]:
+            - cell "Leave Approvals" [ref=f32e188]
+            - cell [ref=f32e190]
+            - cell "" [ref=f32e191]:
+              - generic [ref=f32e192]:
+                - button "" [ref=f32e193] [cursor=pointer]
+                - checkbox [ref=f32e197]
+          - row [ref=f32e200]:
+            - cell "Leave Assignments" [ref=f32e201]
+            - cell [ref=f32e203]
+            - cell "" [ref=f32e204]:
+              - generic [ref=f32e205]:
+                - button "" [ref=f32e206] [cursor=pointer]
+                - checkbox [ref=f32e210]
+          - row [ref=f32e213]:
+            - cell "Leave Cancellations" [ref=f32e214]
+            - cell [ref=f32e216]
+            - cell "" [ref=f32e217]:
+              - generic [ref=f32e218]:
+                - button "" [ref=f32e219] [cursor=pointer]
+                - checkbox [ref=f32e223]
+          - row [ref=f32e226]:
+            - cell "Leave Rejections" [ref=f32e227]
+            - cell [ref=f32e229]
+            - cell "" [ref=f32e230]:
+              - generic [ref=f32e231]:
+                - button "" [ref=f32e232] [cursor=pointer]
+                - checkbox [ref=f32e236]
+    - generic [ref=f32e239]:
+      - paragraph [ref=f32e240]: OrangeHRM OS 5.9
+      - paragraph [ref=f32e241]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f32e242] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```

@@ -1,0 +1,175 @@
+# browser_snapshot
+
+args: {}
+
+### Page
+- Page URL: https://opensource-demo.orangehrmlive.com/web/index.php/admin/addTheme
+- Page Title: OrangeHRM
+### Snapshot
+```yaml
+- generic [ref=f30e3]:
+  - generic:
+    - complementary [ref=f30e4]:
+      - navigation "Sidepanel" [ref=f30e5]:
+        - generic [ref=f30e6]:
+          - link [ref=f30e7] [cursor=pointer]:
+            - /url: https://www.orangehrm.com/
+            - img "client brand banner" [ref=f30e9]
+          - text: 
+        - generic [ref=f30e10]:
+          - generic [ref=f30e11]:
+            - generic [ref=f30e12]:
+              - textbox "Search" [ref=f30e15]
+              - button "" [ref=f30e16] [cursor=pointer]
+            - separator [ref=f30e18]
+          - list [ref=f30e19]:
+            - listitem [ref=f30e20]:
+              - link "Admin" [ref=f30e21] [cursor=pointer]:
+                - /url: /web/index.php/admin/viewAdminModule
+            - listitem [ref=f30e25]:
+              - link "PIM" [ref=f30e26] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewPimModule
+            - listitem [ref=f30e41]:
+              - link "Leave" [ref=f30e42] [cursor=pointer]:
+                - /url: /web/index.php/leave/viewLeaveModule
+            - listitem [ref=f30e46]:
+              - link "Time" [ref=f30e47] [cursor=pointer]:
+                - /url: /web/index.php/time/viewTimeModule
+            - listitem [ref=f30e54]:
+              - link "Recruitment" [ref=f30e55] [cursor=pointer]:
+                - /url: /web/index.php/recruitment/viewRecruitmentModule
+            - listitem [ref=f30e62]:
+              - link "My Info" [ref=f30e63] [cursor=pointer]:
+                - /url: /web/index.php/pim/viewMyDetails
+            - listitem [ref=f30e70]:
+              - link "Performance" [ref=f30e71] [cursor=pointer]:
+                - /url: /web/index.php/performance/viewPerformanceModule
+            - listitem [ref=f30e80]:
+              - link "Dashboard" [ref=f30e81] [cursor=pointer]:
+                - /url: /web/index.php/dashboard/index
+            - listitem [ref=f30e85]:
+              - link "Directory" [ref=f30e86] [cursor=pointer]:
+                - /url: /web/index.php/directory/viewDirectory
+            - listitem [ref=f30e90]:
+              - link "Maintenance" [ref=f30e91] [cursor=pointer]:
+                - /url: /web/index.php/maintenance/viewMaintenanceModule
+            - listitem [ref=f30e96]:
+              - link "Claim" [ref=f30e97] [cursor=pointer]:
+                - /url: /web/index.php/claim/viewClaimModule
+            - listitem [ref=f30e105]:
+              - link "Buzz" [ref=f30e106] [cursor=pointer]:
+                - /url: /web/index.php/buzz/viewBuzz
+    - banner [ref=f30e110]:
+      - generic [ref=f30e111]:
+        - generic [ref=f30e112]:
+          - text: 
+          - heading "Admin" [level=6] [ref=f30e114]
+        - link [ref=f30e116]:
+          - /url: https://orangehrm.com/open-source/upgrade-to-advanced
+          - button "Upgrade" [ref=f30e117] [cursor=pointer]
+        - list [ref=f30e123]:
+          - listitem [ref=f30e124]:
+            - generic [ref=f30e125] [cursor=pointer]:
+              - img "profile picture" [ref=f30e126]
+              - paragraph [ref=f30e127]: Zoë<b>x</b> Don
+              - generic [ref=f30e128]: 
+      - navigation "Topbar Menu" [ref=f30e130]:
+        - list [ref=f30e131]:
+          - listitem [ref=f30e132] [cursor=pointer]:
+            - generic [ref=f30e133]:
+              - text: User Management
+              - generic [ref=f30e134]: 
+          - listitem [ref=f30e135] [cursor=pointer]:
+            - generic [ref=f30e136]:
+              - text: Job
+              - generic [ref=f30e137]: 
+          - listitem [ref=f30e138] [cursor=pointer]:
+            - generic [ref=f30e139]:
+              - text: Organization
+              - generic [ref=f30e140]: 
+          - listitem [ref=f30e141] [cursor=pointer]:
+            - generic [ref=f30e142]:
+              - text: Qualifications
+              - generic [ref=f30e143]: 
+          - listitem [ref=f30e144] [cursor=pointer]:
+            - link "Nationalities" [ref=f30e145]:
+              - /url: "#"
+          - listitem [ref=f30e146] [cursor=pointer]:
+            - link "Corporate Branding" [ref=f30e147]:
+              - /url: "#"
+          - listitem [ref=f30e148] [cursor=pointer]:
+            - generic [ref=f30e149]:
+              - text: Configuration
+              - generic [ref=f30e150]: 
+          - button "" [ref=f30e152] [cursor=pointer]
+  - generic [ref=f30e154]:
+    - generic [ref=f30e157]:
+      - heading "Corporate Branding" [level=6] [ref=f30e158]
+      - separator [ref=f30e159]
+      - generic [ref=f30e160]:
+        - generic [ref=f30e162]:
+          - generic [ref=f30e165]:
+            - generic [ref=f30e166]: Primary Color*
+            - generic [ref=f30e168] [cursor=pointer]
+          - generic [ref=f30e171]:
+            - generic [ref=f30e172]: Secondary Color*
+            - generic [ref=f30e174] [cursor=pointer]
+          - generic [ref=f30e177]:
+            - generic [ref=f30e178]: Primary Font Color*
+            - generic [ref=f30e180] [cursor=pointer]
+          - generic [ref=f30e183]:
+            - generic [ref=f30e184]: Secondary Font Color*
+            - generic [ref=f30e186] [cursor=pointer]
+          - generic [ref=f30e189]:
+            - generic [ref=f30e190]: Primary Gradient Color 1*
+            - generic [ref=f30e192] [cursor=pointer]
+          - generic [ref=f30e195]:
+            - generic [ref=f30e196]: Primary Gradient Color 2*
+            - generic [ref=f30e198] [cursor=pointer]
+        - separator [ref=f30e199]
+        - generic [ref=f30e201]:
+          - generic [ref=f30e203]:
+            - generic [ref=f30e204]:
+              - generic [ref=f30e205]: Client Logo
+              - generic [ref=f30e207]:
+                - button "Choose File"
+                - generic [ref=f30e208]:
+                  - generic [ref=f30e209] [cursor=pointer]: Browse
+                  - generic [ref=f30e210]: No file selected
+            - paragraph [ref=f30e211]: "Accepts jpg, .png, .gif, .svg up to 1MB. Recommended dimensions: 50px X 50px"
+          - generic [ref=f30e213]:
+            - generic [ref=f30e214]:
+              - generic [ref=f30e215]: Client Banner
+              - generic [ref=f30e217]:
+                - button "Choose File"
+                - generic [ref=f30e218]:
+                  - generic [ref=f30e219] [cursor=pointer]: Browse
+                  - generic [ref=f30e220]: No file selected
+            - paragraph [ref=f30e221]: "Accepts jpg, .png, .gif, .svg up to 1MB. Recommended dimensions: 182px X 50px"
+          - generic [ref=f30e223]:
+            - generic [ref=f30e224]:
+              - generic [ref=f30e225]: Login Banner
+              - generic [ref=f30e227]:
+                - button "Choose File"
+                - generic [ref=f30e228]:
+                  - generic [ref=f30e229] [cursor=pointer]: Browse
+                  - generic [ref=f30e230]: No file selected
+            - paragraph [ref=f30e231]: "Accepts jpg, .png, .gif, .svg up to 1MB. Recommended dimensions: 340px X 65px"
+        - generic [ref=f30e235]:
+          - paragraph [ref=f30e236]: Social Media Images
+          - checkbox [checked] [ref=f30e239]
+        - separator [ref=f30e241]
+        - generic [ref=f30e242]:
+          - paragraph [ref=f30e243]: "* Required"
+          - generic [ref=f30e244]:
+            - button "Reset to Default" [ref=f30e245] [cursor=pointer]
+            - button "Preview" [ref=f30e246] [cursor=pointer]
+            - button "Publish" [ref=f30e247] [cursor=pointer]
+    - generic [ref=f30e248]:
+      - paragraph [ref=f30e249]: OrangeHRM OS 5.9
+      - paragraph [ref=f30e250]:
+        - text: © 2005 - 2026
+        - link "OrangeHRM, Inc" [ref=f30e251] [cursor=pointer]:
+          - /url: http://www.orangehrm.com
+        - text: . All rights reserved.
+```
