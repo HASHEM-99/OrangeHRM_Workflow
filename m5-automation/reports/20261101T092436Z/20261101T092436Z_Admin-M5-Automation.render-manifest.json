@@ -1,0 +1,96 @@
+{
+ "runId": "20261101T092436Z",
+ "slug": "20261101T092436Z_Admin-M5-Automation",
+ "generated_at": "2026-11-01T11:35:13.226Z",
+ "validate": false,
+ "runOnly": true,
+ "counts": {
+  "Passed": 6,
+  "Failed": 0,
+  "Blocked": 0,
+  "Skipped": 0,
+  "Not Executed": 22
+ },
+ "replacements": {
+  "20261101T092436Z_Admin-M5-Automation.md": {
+   " (see NDC_Integration/Artifacts/Logs/)": 1,
+   "Proposed SPEC.md updates": 1,
+   "No SPEC.md updates proposed this round (Round 11's pending proposals are unchanged).": 1
+  },
+  "20261101T092436Z_Admin-M5-Automation.html": {
+   "NDC Integration - QA Execution Report": 1,
+   "Proposed SPEC.md updates": 1,
+   "No SPEC.md updates proposed this run.": 1
+  },
+  "20261101T092436Z_Admin-M5-Automation_TimeBreakdown.html": {
+   "NDC Integration - Execution Time Breakdown": 1
+  }
+ },
+ "leftover_terms": {
+  "20261101T092436Z_Admin-M5-Automation.md": [],
+  "20261101T092436Z_Admin-M5-Automation.html": [],
+  "20261101T092436Z_Admin-M5-Automation_TimeBreakdown.html": []
+ },
+ "publication_scan": "clean",
+ "screenshots": {
+  "checker": "m5-automation/scripts/screenshot-check.mjs",
+  "published": [
+   {
+    "case": "TC-AUTH-004",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-AUTH-004-ess-login-while-disabled.png",
+    "check": "masked-login"
+   },
+   {
+    "case": "TC-AUTH-004",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-AUTH-004-ess-login-after-re-enable.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-AUTH-004",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-AUTH-004-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-012",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-ADM-012-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-025",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-ADM-025-ess-session.png",
+    "check": "masked-login"
+   },
+   {
+    "case": "TC-ADM-025",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-ADM-025-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-030",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-ADM-030-ess-session.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-030",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-ADM-030-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-031",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-ADM-031-ess-session.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-031",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-ADM-031-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-148",
+    "file": "m5-automation/evidence/20261101T092436Z/TC-ADM-148-final-screen.png",
+    "check": "clean"
+   }
+  ],
+  "withheld": []
+ }
+}

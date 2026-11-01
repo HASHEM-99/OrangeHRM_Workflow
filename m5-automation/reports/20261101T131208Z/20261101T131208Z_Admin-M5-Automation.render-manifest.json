@@ -1,0 +1,151 @@
+{
+ "runId": "20261101T131208Z",
+ "slug": "20261101T131208Z_Admin-M5-Automation",
+ "generated_at": "2026-11-01T14:04:05.544Z",
+ "validate": false,
+ "runOnly": true,
+ "counts": {
+  "Passed": 20,
+  "Failed": 3,
+  "Blocked": 5,
+  "Skipped": 0,
+  "Not Executed": 0
+ },
+ "replacements": {
+  "20261101T131208Z_Admin-M5-Automation.md": {
+   " (see NDC_Integration/Artifacts/Logs/)": 1,
+   "Proposed SPEC.md updates": 1,
+   "No SPEC.md updates proposed this round (Round 11's pending proposals are unchanged).": 1
+  },
+  "20261101T131208Z_Admin-M5-Automation.html": {
+   "NDC Integration - QA Execution Report": 1,
+   "Proposed SPEC.md updates": 1,
+   "No SPEC.md updates proposed this run.": 1
+  },
+  "20261101T131208Z_Admin-M5-Automation_TimeBreakdown.html": {
+   "NDC Integration - Execution Time Breakdown": 1
+  }
+ },
+ "leftover_terms": {
+  "20261101T131208Z_Admin-M5-Automation.md": [],
+  "20261101T131208Z_Admin-M5-Automation.html": [],
+  "20261101T131208Z_Admin-M5-Automation_TimeBreakdown.html": []
+ },
+ "publication_scan": "clean",
+ "screenshots": {
+  "checker": "m5-automation/scripts/screenshot-check.mjs",
+  "published": [
+   {
+    "case": "TC-AUTH-001",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-AUTH-001-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-AUTH-002",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-AUTH-002-final-screen.png",
+    "check": "masked-login"
+   },
+   {
+    "case": "TC-NAV-001",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-NAV-001-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-NAV-002",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-NAV-002-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-NAV-003",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-NAV-003-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-001",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-001-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-002",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-002-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-009",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-009-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-010",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-010-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-011",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-011-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-013",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-013-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-015",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-015-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-016",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-016-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-017",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-017-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-023",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-023-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-041",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-041-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-044",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-044-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-140",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-140-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-141",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-141-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-142",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-142-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-143",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-143-final-screen.png",
+    "check": "clean"
+   },
+   {
+    "case": "TC-ADM-144",
+    "file": "m5-automation/evidence/20261101T131208Z/TC-ADM-144-final-screen.png",
+    "check": "clean"
+   }
+  ],
+  "withheld": []
+ }
+}

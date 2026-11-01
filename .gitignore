@@ -7,7 +7,7 @@
 **/auth-state*.json
 **/storageState*.json
 # saved login sessions of the M5 suite, whatever the file name (R5.26)
-tests/.auth/
+m5-automation/automation/.auth/
 .claude/settings.local.json
 
 # Node / Playwright
@@ -18,7 +18,7 @@ blob-report/
 playwright/.cache/
 
 # Raw MCP browser output (curated evidence is copied into evidence/mN/)
-evidence/playwright-mcp/
+.playwright-mcp/
 
 # OS / IDE
 .DS_Store
@@ -34,8 +34,8 @@ Thumbs.db
 !.vscode/extensions.json
 
 # M4 screenshot showing the demo credentials: kept unchanged as the original; the reports use the
-# .redacted.png copy (R5.1, scripts/m4/redact-screenshot.mjs)
-evidence/m4/shots/TC-AUTH-002_admin-logs-out_PASS.png
+# .redacted.png copy (R5.1, m4-manual-execution/scripts/redact-screenshot.mjs)
+m4-manual-execution/evidence/shots/TC-AUTH-002_admin-logs-out_PASS.png
 
 # M3 screenshot showing the demo credentials: kept unchanged as the original; use the .redacted.png copy (R5.2)
-evidence/m3/01-needs-review-exploration/nosession-users.png
+m3-test-design/evidence/01-needs-review-exploration/nosession-users.png

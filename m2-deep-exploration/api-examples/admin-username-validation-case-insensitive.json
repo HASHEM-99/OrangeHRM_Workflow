@@ -1,0 +1,21 @@
+{
+  "_source": "m2-deep-exploration/evidence/04-api-gets (probe username-check-case), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/validation/user-name?userName=admin",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "valid": false
+      },
+      "meta": [],
+      "rels": []
+    }
+  }
+}

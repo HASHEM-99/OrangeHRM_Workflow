@@ -1,6 +1,6 @@
 ---
 name: qa-automation-healing
-description: Reusable method for investigating and fixing failing UI automation tests (Playwright or similar) on any project. It collects evidence before touching code, classifies the root cause (application defect, data or environment, implementation, locator, timing, outdated expectation, unclear requirement), fixes only automation problems through small controlled experiments that rerun only the affected test, never weakens an assertion or expected result, and records every attempt, including rejected and unresolved ones, in docs/healing-experiments.md. Use after a run from qa-playwright-automation has produced failures and the reviewer has approved a healing session.
+description: Reusable method for investigating and fixing failing UI automation tests (Playwright or similar) on any project. It collects evidence before touching code, classifies the root cause (application defect, data or environment, implementation, locator, timing, outdated expectation, unclear requirement), fixes only automation problems through small controlled experiments that rerun only the affected test, never weakens an assertion or expected result, and records every attempt, including rejected and unresolved ones, in m5-automation/docs/healing-experiments.md. Use after a run from qa-playwright-automation has produced failures and the reviewer has approved a healing session.
 argument-hint: "[<run id> | <TC-ID> …]"
 disable-model-invocation: true
 ---
@@ -29,12 +29,12 @@ It's project-independent. Read and follow the project's instructions (`CLAUDE.md
 | Healing session approval | Chat | The reviewer names the run or failures to work on (gate H1) |
 | Failure handoff | `reports/automation/<runId>/failure-handoff.md` | From the failing run |
 | Run output | JSON results, screenshots, traces, videos, logs of that run | Present and sanitized |
-| Test design CSV | e.g. `test-data/test-cases.csv` | The expected results the tests implement (read-only here) |
-| PRD and exploration findings | e.g. `docs/PRD.md`, `docs/exploration-findings.md` | To judge expected behaviour |
-| Defect list | e.g. `docs/defects.md` | Known defects, to compare against |
-| Test data strategy | e.g. `docs/test-data-plan.md` | Approved data only, for reruns |
-| Healing log | `docs/healing-experiments.md` | Created on first use if it doesn't exist |
-| Automation code | `tests/` | The version that failed (note its state before any change) |
+| Test design CSV | e.g. `m3-test-design/test-data/test-cases.csv` | The expected results the tests implement (read-only here) |
+| PRD and exploration findings | e.g. `m1-exploration-prd/docs/PRD.md`, `m2-deep-exploration/docs/exploration-findings.md` | To judge expected behaviour |
+| Defect list | e.g. `project/defects.md` | Known defects, to compare against |
+| Test data strategy | e.g. `m3-test-design/docs/test-data-plan.md` | Approved data only, for reruns |
+| Healing log | `m5-automation/docs/healing-experiments.md` | Created on first use if it doesn't exist |
+| Automation code | `m5-automation/automation/` | The version that failed (note its state before any change) |
 
 **Stop and ask** if:
 - the session isn't approved
@@ -45,10 +45,10 @@ It's project-independent. Read and follow the project's instructions (`CLAUDE.md
 
 | Output | Location |
 |---|---|
-| One entry per experiment, plus an index | `docs/healing-experiments.md` |
-| Minimal code changes (Accepted experiments only; Rejected ones reverted) | `tests/` |
+| One entry per experiment, plus an index | `m5-automation/docs/healing-experiments.md` |
+| Minimal code changes (Accepted experiments only; Rejected ones reverted) | `m5-automation/automation/` |
 | Rerun results of the affected tests | The project's run output, in a new folder per rerun |
-| Investigated application defects (draft or record, as the project's rules say) | e.g. `docs/defects.md` |
+| Investigated application defects (draft or record, as the project's rules say) | e.g. `project/defects.md` |
 | Questions for the reviewer (expectation or requirement issues) | Chat, and the project's decision log as questions |
 | Session summary, handed back for the report | Chat, and the healing log's index |
 
@@ -153,7 +153,7 @@ A passing rerun alone is not proof. The entry must explain **why** the change fi
 - Never create, modify or delete test data outside what's approved for the affected test.
 - If unsure, leave the issue Unresolved and explain why. Don't guess a fix.
 
-### 7. Healing log: `docs/healing-experiments.md`
+### 7. Healing log: `m5-automation/docs/healing-experiments.md`
 
 At the top, keep an index with one row per experiment, newest last:
 
@@ -171,7 +171,7 @@ Then one section per experiment:
 | Field | Value |
 |---|---|
 | Experiment ID | EXP-012 |
-| Test case | TC-XXX-012 (spec: tests/specs/users.spec.ts:48) |
+| Test case | TC-XXX-012 (spec: m5-automation/automation/specs/users.spec.ts:48) |
 | Failing run | <run id>, <UTC time> |
 | Original failure | <error message, failing step or assertion> |
 | Evidence | <paths: screenshot, trace, network, console; read-only manual check result> |

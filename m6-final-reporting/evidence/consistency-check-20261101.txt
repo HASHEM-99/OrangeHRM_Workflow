@@ -1,0 +1,30 @@
+# M6 consistency check, 2026-11-01T15:40Z (read-only; nothing written)
+
+## node scripts/build-rtm.mjs --check
+OK: 96 REQ, 17 BR/NFR
+
+## node scripts/build-test-cases.mjs --check
+INFO requirements covered only by non-Yes cases: REQ-ADM-024, REQ-ADM-032, REQ-ADM-063, REQ-API-012
+OK (check only)
+
+## node scripts/m6/consistency-check.mjs
+OK   test cases: unique IDs — 149 rows
+OK   every requirement a test case cites exists in the PRD
+OK   every test case appears in docs/traceability-matrix.md
+OK   Valid in Scope = Yes — 113 (M4 summary: 113)
+OK   M4 results CSV rows = test cases — 149 vs 149
+OK   M4 counts = M4 summary (107 Passed, 5 Failed, 1 Blocked) — {"Passed":107,"Not Executed":36,"Failed":5,"Blocked":1}
+OK   M4 CSV IDs = test-case IDs
+OK   M4 executed only Valid in Scope = Yes cases
+OK   M4 defect references exist in docs/defects.md — TC-ADM-081:DEF-001, TC-ADM-144:DEF-001
+OK   cases named in DEF-001 include its M4 failures — DEF-001 names: TC-ADM-144, TC-ADM-081
+OK   M5 selection: lib.mjs = 28 — 28
+OK   M5 selection doc lists the same cases — doc table rows: 28
+OK   M5 selection rule applied to the CSV gives the same 28 — 28
+OK   spec titles: one test per selected case, no extras — 28 tests
+OK   M5 results CSV = 28 selected cases — 28
+OK   M5 latest = 25 Passed, 3 Failed (progress, M5 summary) — {"Passed":25,"Failed":3}
+OK   M5 CSV requirement IDs = test-case CSV
+OK   M5 CSV "M4 Status" = M4 results CSV
+DIFF TC-ADM-144 carries DEF-001 in the M5 CSV — Defect ID: "" (classification note for run 134209Z pending)
+exit=1 (1 = at least one DIFF)

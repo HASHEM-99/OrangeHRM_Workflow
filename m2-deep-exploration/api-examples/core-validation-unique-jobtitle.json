@@ -1,0 +1,21 @@
+{
+  "_source": "m2-deep-exploration/evidence/04-api-gets (probe unique-jobtitle), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/core/validation/unique?entityName=JobTitle&attributeName=jobTitleName&value=Account%20Assistant",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "valid": false
+      },
+      "meta": [],
+      "rels": []
+    }
+  }
+}

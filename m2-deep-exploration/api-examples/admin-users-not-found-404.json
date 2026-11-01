@@ -1,0 +1,20 @@
+{
+  "_source": "m2-deep-exploration/evidence/04-api-gets (probe users-one-missing), captured 2026-10-29 on the OrangeHRM OS 5.9 demo",
+  "_auth": "session cookie from an Admin UI login (not shown)",
+  "request": {
+    "method": "GET",
+    "url": "https://opensource-demo.orangehrmlive.com/web/index.php/api/v2/admin/users/999999",
+    "headers": {
+      "Accept": "application/json"
+    }
+  },
+  "response": {
+    "status": 404,
+    "body": {
+      "error": {
+        "status": "404",
+        "message": "Record Not Found"
+      }
+    }
+  }
+}

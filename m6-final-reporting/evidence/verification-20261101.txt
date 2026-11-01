@@ -1,0 +1,32 @@
+# M6 verification, 2026-11-01T16:44:06.094Z (node scripts/m6/verify.mjs; model fingerprint 459789019210)
+
+OK   exists: deliverables/final-submission/final-summary.md
+OK   exists: deliverables/final-submission/final-qa-report.html
+OK   exists: deliverables/final-submission/implementation-summary.xlsx
+OK   exists: deliverables/final-submission/workflow-diagram.html
+OK   workbook: sheet names and order — Milestone Summary | Milestone Steps | Deliverables | Test Results | Defects and Open Items | Decisions | About
+OK   workbook: first sheet is "Milestone Summary" (F1-3)
+OK   workbook: every cell equals the model — 4285 cells checked, 0 differences; rows per sheet: Milestone Summary 7, Milestone Steps 117, Deliverables 37, Test Results 149, Defects and Open Items 24, Decisions 71, About 36
+OK   workbook: package parts present — 14 parts, CRC-32 verified on read
+OK   Excel opens the workbook (read-only): names, order, used rows and columns, header cell — Milestone Summary 8x17, Milestone Steps 118x5, Deliverables 38x6, Test Results 150x18, Defects and Open Items 25x5, Decisions 72x6, About 37x2
+OK   report: every headline figure equals the model — 25 figures
+OK   report: consistency figures
+OK   report: per-case M4 and M5 statuses equal the model — 149 cases
+OK   summary: every headline figure equals the model
+OK   milestone statuses identical in model, report, diagram, workbook and summary — M0 Approved, M1 Approved, M2 Approved, M3 Approved, M4 Approved, M5 Approved, M6 In progress
+OK   M5 failures identical in report, workbook and summary (status stays Failed) — TC-ADM-144:Failed, TC-ADM-148:Failed, TC-ADM-023:Failed
+OK   diagram: 7 milestones, 7 flows, sequences M4 and M5
+OK   diagram: every milestone card names its skills
+OK   attribution: "Reviewer (HASHEM)" used; no other reviewer name
+OK   same data-model fingerprint in all four deliverables — 459789019210
+OK   links: every relative link and anchor resolves — 49 links
+OK   render: deliverables/final-submission/final-qa-report.html — console errors 0, external requests 0, SVG 0, text overflow 0, horizontal page scroll 1280px false, 390px false
+OK   render: deliverables/final-submission/workflow-diagram.html — console errors 0, external requests 0, SVG 11, text overflow 0, horizontal page scroll 1280px false, 390px false
+OK   secret scan: deliverables, workbook parts and model — 5 files
+OK   consistency check: 0 DIFF — 19 OK
+OK   history: every M4 execution status unchanged since commit a0ff90b — 149 rows
+OK   history: run 20261101T134209Z statuses unchanged since commit a0ff90b (classification labels only) — {"Passed":25,"Failed":3,"Blocked":0,"Skipped":0,"Not Executed":0}
+OK   history: every run's statuses unchanged since commit a0ff90b — 14 runs
+OK   history: no change to tests/ or playwright.config.ts since commit a0ff90b — no diff
+
+All checks passed (28 checks)
